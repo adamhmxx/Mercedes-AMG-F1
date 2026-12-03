@@ -218,7 +218,7 @@ window.__amgHand = (el, cls, times) => {
   return [...el.querySelectorAll('.' + cls)];
 };
 
-/* Konfigurasi animasi & interaksi stack card (diubah lewat panel kontrol ⚙ di section kartu) */
+/* Konfigurasi animasi & interaksi stack card */
 window.RC_DEFAULTS = Object.freeze({
   lift: 92, spreadLeft: 172,   /* lift: diukur dari video (kartu hover naik ±92px) */
   spreadRight: 177, driftLeft: 0.29, driftRight: 0.1,
@@ -228,7 +228,7 @@ window.RC_DEFAULTS = Object.freeze({
   glassBlur: 24, tealGlow: 0.35, cursor: true
 });
 window.RC_CFG = Object.assign({}, window.RC_DEFAULTS);
-try { Object.assign(window.RC_CFG, JSON.parse(localStorage.getItem('rc-cfg') || '{}')); } catch (e) {}
+try { localStorage.removeItem('rc-cfg'); } catch (e) {}   /* panel kontrol dihapus: selalu pakai nilai default (blur kaca 24px) */
 
 /* Podium section: 3 fase berurutan
    1) roda 320px berputar -> mengecil; garis gradient memanjang dari roda ke kiri/kanan + bendera & negara muncul
@@ -675,82 +675,6 @@ try { Object.assign(window.RC_CFG, JSON.parse(localStorage.getItem('rc-cfg') || 
   card.addEventListener('pointerleave', () => card.classList.remove('is-hover'));
 })();
 
-/* Panel kontrol animasi & interaksi stack card (tombol ⚙ muncul saat section kartu terlihat) */
-(() => {
-  const deck = document.querySelector('.frame-2095586604');
-  const C = window.RC_CFG, D = window.RC_DEFAULTS;
-  if (!deck || !C) return;
-  const EASES = {
-    'Smooth out': 'cubic-bezier(.25, .8, .25, 1)', 'Smooth in-out': 'cubic-bezier(.45, 0, .25, 1)',
-    'Expo out': 'cubic-bezier(.16, 1, .3, 1)', 'Back out': 'cubic-bezier(.34, 1.56, .64, 1)',
-    'Ease': 'ease', 'Linear': 'linear'
-  };
-  const SLIDERS = [
-    ['Hover', [['lift', 'Naik (px)', 0, 140, 1], ['spreadLeft', 'Geser kiri (px)', 0, 300, 1], ['spreadRight', 'Geser kanan (px)', 0, 300, 1],
-               ['driftLeft', 'Miring geser kiri', 0, .6, .01], ['driftRight', 'Miring geser kanan', 0, .6, .01],
-               ['hoverIn', 'Durasi masuk (s)', .1, 1.5, .05], ['hoverOut', 'Durasi keluar (s)', .1, 1.5, .05], ['zSwitch', 'Ke depan di (%)', .2, 1, .05]]],
-    ['Entrance', [['enterDur', 'Durasi tiap kartu (s)', .3, 3, .05], ['enterStagger', 'Jeda antar kartu (s)', 0, .8, .02]]],
-    ['Tampilan', [['glassBlur', 'Blur kaca (px)', 0, 48, 1], ['tealGlow', 'Glow teal', 0, 1, .05]]]
-  ];
-  const SELECTS = [['easeIn', 'Easing hover masuk'], ['easeOut', 'Easing hover keluar'], ['enterEase', 'Easing entrance']];
-  const save = () => { try { localStorage.setItem('rc-cfg', JSON.stringify(C)); } catch (e) {} };
-  const applyVars = () => {
-    deck.style.setProperty('--rc-dur', C.enterDur + 's'); deck.style.setProperty('--rc-stagger', C.enterStagger + 's');
-    deck.style.setProperty('--rc-ease', C.enterEase); deck.style.setProperty('--rc-blur', C.glassBlur + 'px');
-    deck.style.setProperty('--rc-glow', C.tealGlow);
-  };
-  applyVars();
-
-  const btn = document.createElement('button');
-  btn.type = 'button'; btn.className = 'rc-gear'; btn.setAttribute('aria-label', 'Card animation controls'); btn.setAttribute('aria-expanded', 'false');
-  btn.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>';
-  const panel = document.createElement('div');
-  panel.className = 'rc-panel'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Card animation controls'); panel.hidden = true;
-  const fmt = (k, v) => (['lift', 'spreadLeft', 'spreadRight', 'glassBlur'].includes(k) ? Math.round(v) : (+v).toFixed(2));
-  panel.innerHTML = '<div class="rc-head"><strong>Stack card</strong><button type="button" class="rc-x" aria-label="Close">×</button></div>' +
-    SLIDERS.map(([g, list]) => `<div class="rc-group">${g}</div>` + list.map(([k, l, mn, mx, st]) =>
-      `<label class="rc-row"><span>${l}</span><output data-o="${k}">${fmt(k, C[k])}</output><input type="range" data-k="${k}" min="${mn}" max="${mx}" step="${st}" value="${C[k]}"></label>`).join('')).join('') +
-    '<div class="rc-group">Easing</div>' + SELECTS.map(([k, l]) =>
-      `<label class="rc-row rc-sel"><span>${l}</span><select data-k="${k}">${Object.entries(EASES).map(([n, v]) => `<option value="${v}"${v === C[k] ? ' selected' : ''}>${n}</option>`).join('')}</select></label>`).join('') +
-    `<label class="rc-row rc-check"><input type="checkbox" data-k="cursor"${C.cursor ? ' checked' : ''}><span>Kursor "View Details"</span></label>` +
-    '<div class="rc-actions"><button type="button" data-a="replay">Replay entrance</button><button type="button" data-a="copy">Copy values</button><button type="button" data-a="reset">Reset</button></div>';
-  document.body.append(btn, panel);
-
-  const sync = () => panel.querySelectorAll('[data-k]').forEach(inp => {
-    const k = inp.dataset.k;
-    if (inp.type === 'checkbox') inp.checked = !!C[k]; else inp.value = C[k];
-    const o = panel.querySelector(`[data-o="${k}"]`); if (o) o.textContent = fmt(k, C[k]);
-  });
-  panel.addEventListener('input', e => {
-    const k = e.target.dataset.k; if (!k) return;
-    C[k] = e.target.type === 'checkbox' ? e.target.checked : (e.target.type === 'range' ? +e.target.value : e.target.value);
-    const o = panel.querySelector(`[data-o="${k}"]`); if (o) o.textContent = fmt(k, C[k]);
-    applyVars(); save();
-  });
-  panel.addEventListener('click', e => {
-    const a = e.target.dataset.a;
-    if (e.target.classList.contains('rc-x')) toggle(false);
-    if (a === 'replay') deck.__replayEntrance && deck.__replayEntrance();
-    if (a === 'reset') { Object.assign(C, D); sync(); applyVars(); save(); }
-    if (a === 'copy') {
-      const txt = JSON.stringify(C, null, 2);
-      (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(
-        () => { e.target.textContent = 'Copied!'; setTimeout(() => e.target.textContent = 'Copy values', 1200); },
-        () => { console.log(txt); e.target.textContent = 'See console'; setTimeout(() => e.target.textContent = 'Copy values', 1200); });
-    }
-  });
-  function toggle(open) {
-    panel.hidden = !open; btn.setAttribute('aria-expanded', String(open)); btn.classList.toggle('is-open', open);
-  }
-  btn.addEventListener('click', () => toggle(panel.hidden));
-  addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) toggle(false); });
-  new IntersectionObserver(es => {
-    const vis = es.some(e => e.isIntersecting);
-    btn.classList.toggle('is-visible', vis);
-    if (!vis) toggle(false);
-  }, { threshold: 0.2 }).observe(deck);
-})();
-
 /* Navbar: sembunyi saat scroll ke bawah setelah hero selesai, muncul saat scroll ke atas */
 (() => {
   const nav = document.querySelector('.site-nav');
@@ -1103,7 +1027,7 @@ try { Object.assign(window.RC_CFG, JSON.parse(localStorage.getItem('rc-cfg') || 
     ['.site-nav', 'Navbar'], ['.hero-pin', 'Hero'], ['.landing-page > .option', 'Podium races'],
     ['.frame-2095586544', 'Next races (countdown)'], ['.option-2', 'Statement (helmet)'], ['.option-3', 'Anatomy of speed'],
     ['.frame-2095586364', 'Drivers (Teams line up)'], ['.option-4', 'Steering systems'], ['.nerve-system', 'Nerve system'],
-    ['.option-5', 'Partners (Driven ecosystem)'], ['.option-6', 'Community / footer'], ['.rc-panel', 'Panel kontrol kartu']
+    ['.option-5', 'Partners (Driven ecosystem)'], ['.option-6', 'Community / footer']
   ];
   const txt = el => (el.getAttribute && (el.getAttribute('aria-label') || el.getAttribute('alt'))) || (el.textContent || '').trim().replace(/\s+/g, ' ');
   function describe(el) {
@@ -1317,7 +1241,10 @@ try { Object.assign(window.RC_CFG, JSON.parse(localStorage.getItem('rc-cfg') || 
     i.style.clipPath = `inset(0 ${r}px ${bt}px ${l}px round 0 0 6px 6px)`;
   });
   if (document.readyState === 'complete') clipIllu(); else addEventListener('load', clipIllu);
-  const show = (el, d) => setTimeout(() => el.classList.add('an-show'), d * 1000);
+  // timer tiap elemen disimpan supaya bisa dibatalkan: kalau user pindah langkah sebelum ilustrasi muncul (0,85s),
+  // timer lama tidak boleh memunculkan gambar kartu yang sudah disembunyikan (bug: gambar tertinggal)
+  const timers = new Map();
+  const show = (el, d) => { clearTimeout(timers.get(el)); timers.set(el, setTimeout(() => { timers.delete(el); el.classList.add('an-show'); }, d * 1000)); };
   // "Speed Systems": ditulis saat section tiba (video 0–0.35s)
   window.__amgHand(sec.querySelector('.speed-systems'), 'an-hand', [[0, .22], [.18, .3]]);
   const writeTitle = () => sec.querySelectorAll('.an-hand').forEach(h => h.classList.add('an-show'));
@@ -1364,7 +1291,7 @@ try { Object.assign(window.RC_CFG, JSON.parse(localStorage.getItem('rc-cfg') || 
   const top = () => sec.getBoundingClientRect().top + scrollY;
   const OFF = [20, -5, -40, -75];                  // koreksi posisi tiap langkah (registrasi ke video; kotak masih +10px saat dihitung)
   const stopY = i => OFF[i] * ZM() + (i === 0 ? top() : (() => { const r = C[i].box.getBoundingClientRect(); return scrollY + r.top + r.height / 2 - innerHeight / 2; })());
-  const hideCallout = c => ['car', 'line', 'end', 'box', 'num', 'text', 'illu'].forEach(k => c[k] && c[k].classList.remove('an-show'));
+  const hideCallout = c => ['car', 'line', 'end', 'box', 'num', 'text', 'illu'].forEach(k => { if (!c[k]) return; clearTimeout(timers.get(c[k])); timers.delete(c[k]); c[k].classList.remove('an-show'); });
   const finish = () => { writeTitle(); sec.classList.add('an-ready', 'an-car'); C.forEach(c => Object.entries(c).forEach(([k, e]) => e && e.classList && k !== 'hlEl' && e.classList.add('an-show'))); };
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || sec.getBoundingClientRect().top < innerHeight * 0.6) { finish(); return; }
   sec.classList.add('an-ready');
@@ -1481,9 +1408,11 @@ try { Object.assign(window.RC_CFG, JSON.parse(localStorage.getItem('rc-cfg') || 
   // sementara (belum ada image sequence putaran setir): sudut setir per fitur
   // kemiringan setir per fitur (diukur dari video; aset setir tunggal, tanpa image sequence)
   // feedback: setir tidak mengecil/bergeser – tetap menumpuk tepat di setir foto kokpit (posisi & ukuran intro), per fitur hanya miringnya
-  const WHEEL = 'translateY(149px) scale(1.3)';
-  const POSE = [-27, -8, 2, 12, 18].map(a => `translateY(149px) rotate(${a}deg) scale(1.3)`);
-  const COCKPIT = 'assets/aed58ca0e3e9.webp';   // aset State 1 (Figma): kokpit penuh
+  // sizing guide Figma (Steering.html): setir 758.7×450 berpusat di (720, 450) → dari kotak dasar 674×400 di (383, 128):
+  // geser 122px ke bawah, skala 1.1254. Ukuran sama di state 1 (kokpit) dan state 2 (fitur)
+  const WHEEL = 'translateY(122px) scale(1.1254)';
+  const POSE = [-27, -8, 2, 12, 18].map(a => `translateY(122px) rotate(${a}deg) scale(1.1254)`);
+  const COCKPIT = 'assets/7c79d5f20fa9.jpg';   // aset State 1 (Figma sizing guide Steering): kokpit 1440×900, setir di foto pas dengan setir overlay
   const wheel = $('[class^="magnific-generate-gambar-setirnya"]'); wheel.classList.add('sw-wheel');
   wheel.src = 'assets/2f72531108af.webp';   // aset setir baru (transparan)
   const ref = $('.overtake-button-button-ot'), rcs = getComputedStyle(ref);
@@ -1672,15 +1601,47 @@ window.__amgSeq = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
     const s = Math.max(sec.offsetWidth / W, vh / H);
     return { s, x: (sec.offsetWidth + W * s) / 2 - R, y: (vh + H * s) / 2 - B };
   };
+  // feedback: saat section masuk, sequence tetap full screen (cover); mengecil ke posisinya baru setelah section ter-pin,
+  // mengikuti scroll user (lihat shrink()). k: 1 = full screen, 0 = ukuran akhir
+  const setShrink = k => {
+    const C = cover();
+    car.style.transform = k <= 0 ? 'none' : `translate(${(C.x * k).toFixed(1)}px, ${(C.y * k).toFixed(1)}px) scale(${(1 + (C.s - 1) * k).toFixed(4)})`;
+  };
+  const HALF_F = ENTRY_F / 2;                          // masuk layar = frame 0→60, mengecil = frame 60→120
   const entry = () => {
     if (entryDone) return;
-    const p = Math.min(1, Math.max(0, 1 - sec.getBoundingClientRect().top / innerHeight)), e = 1 - Math.pow(1 - p, 2);
-    // feedback: awalnya sequence memenuhi layar (100vw × 100vh, cover) lalu mengecil mengikuti scroll ke ukuran akhir.
-    // origin kanan-bawah (1492, 861 di section): cover 1440×900 → skala 900/615, kanan di 1520.6, bawah di 900
-    const k = 1 - e, COVER = cover();
-    car.style.transform = p >= 1 ? 'none' : `translate(${(COVER.x * k).toFixed(1)}px, ${(COVER.y * k).toFixed(1)}px) scale(${(1 + (COVER.s - 1) * k).toFixed(4)})`;
-    toFrame(Math.round(p * ENTRY_F));
+    const p = Math.min(1, Math.max(0, 1 - sec.getBoundingClientRect().top / innerHeight));
+    setShrink(1); toFrame(Math.round(p * HALF_F));
   };
+  // fase mengecil saat ter-pin: wheel/touch/keyboard menggerakkan progres 0→1 (±1 layar scroll), dihaluskan per frame.
+  // resolve 1 = selesai mengecil, -1 = user scroll ke atas di awal (keluar ke atas, kembali full screen)
+  const shrink = () => new Promise(res => {
+    if (L.ff) { setShrink(0); toFrame(ENTRY_F); return res(1); }
+    const SPAN = 900;                                  // jarak scroll (px delta) untuk mengecil penuh
+    let pt = 0, pc = 0, raf = 0, ty = null, done = false;
+    const finish = d => { if (done) return; done = true; off(); cancelAnimationFrame(raf); res(d); };
+    const push = dy => {
+      if (dy < 0 && pt <= 0 && pc < 0.02) return finish(-1);
+      pt = Math.min(1, Math.max(0, pt + dy / SPAN));
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    const tick = () => {
+      pc += (pt - pc) * 0.14; if (Math.abs(pt - pc) < 0.002) pc = pt;
+      setShrink(1 - pc); toFrame(Math.round(HALF_F + pc * HALF_F));   // linear: ukuran benar-benar mengikuti jarak scroll
+      if (pc >= 1) { setShrink(0); return finish(1); }
+      raf = pc !== pt ? requestAnimationFrame(tick) : 0;
+    };
+    const onWheel = e => { if (e.cancelable) e.preventDefault(); push(e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY); };
+    const onTS = e => { ty = e.touches[0].clientY; };
+    const onTM = e => { if (ty === null) return; if (e.cancelable) e.preventDefault(); const y = e.touches[0].clientY; push((ty - y) * 1.5); ty = y; };
+    const onKey = e => {
+      if (['ArrowDown', 'PageDown', ' ', 'Spacebar'].includes(e.key)) { e.preventDefault(); push(SPAN / 4); }
+      else if (['ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); push(-SPAN / 4); }
+    };
+    const off = () => { removeEventListener('wheel', onWheel); removeEventListener('touchstart', onTS); removeEventListener('touchmove', onTM); removeEventListener('keydown', onKey); };
+    addEventListener('wheel', onWheel, { passive: false }); addEventListener('touchstart', onTS, { passive: true });
+    addEventListener('touchmove', onTM, { passive: false }); addEventListener('keydown', onKey);
+  });
   let eq = false;
   const onEntryScroll = () => { if (!eq) { eq = true; requestAnimationFrame(() => { eq = false; entry(); }); } };
   const title = $('.aero-12'), desc = $('[class^="the-w15-s-floor"]');
@@ -1730,8 +1691,8 @@ window.__amgSeq = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
   let state = 'above', intro = false, lastY = scrollY, dirY = 1;
   async function playIntro() {
     await L.to(top(), 450);
-    entryDone = true; removeEventListener('scroll', onEntryScroll);
-    car.style.transition = 'transform .45s cubic-bezier(.33, 0, .2, 1)'; car.style.transform = 'none'; toFrame(ENTRY_F);
+    entryDone = true; removeEventListener('scroll', onEntryScroll); setShrink(1);
+    if (await shrink() < 0) return false;               // scroll ke atas sebelum mengecil: keluar ke atas
     sec.classList.add('ae-in');
     await L.wait(0.5);
     title.classList.add('is-in');                              // AERO-12 blur → tajam
@@ -1743,10 +1704,15 @@ window.__amgSeq = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
     await L.wait(1.1);
     vi = 0; setVal(0, true); desc.classList.add('is-in');      // 5.0G
     await L.wait(0.6);
+    return true;
   }
   async function run() {
     state = 'active';
-    intro = true; await playIntro();
+    intro = true;
+    if (!await playIntro()) {                          // batal di fase mengecil → kembali ke atas, siap masuk lagi
+      entryDone = false; addEventListener('scroll', onEntryScroll, { passive: true });
+      await L.to(Math.max(0, top() - innerHeight * 0.75), 700); L.release(); entry(); state = 'above'; return;
+    }
     for (;;) {
       const d = await L.dir();
       if (d > 0 && vi < DATA.length - 1) { vi++; setVal(vi); toFrame(ENTRY_F + vi * STEP_F); await L.wait(0.6); continue; }

@@ -1464,35 +1464,6 @@ p, h1, h2, h3, h4, h5, h6 { margin: 0; }
 .frame-2095586604 [class^="frame-2095586401"] h1 { width: auto !important; }
 .frame-2095586604 [class^="frame-2095586401"] img { left: 0 !important; top: 0 !important; width: 40px !important; height: 54px !important; transform-origin: 0 0; transform: matrix(1, -.2867, 0, 1, 0, 0); }
 .frame-2095586604 .image-90-2 { height: 41px !important; top: 6px !important; }
-/* Panel kontrol stack card */
-.rc-gear {
-  position: fixed; right: 24px; bottom: 24px; z-index: 2000; width: 44px; height: 44px; border-radius: 50%;
-  display: grid; place-items: center; cursor: pointer; color: #fff; border: 1px solid rgba(255,255,255,.14);
-  background: rgba(20,20,20,.72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .25s ease, transform .25s ease, border-color .2s ease, color .2s ease;
-}
-.rc-gear.is-visible { opacity: 1; pointer-events: auto; transform: none; }
-.rc-gear:hover, .rc-gear.is-open { color: #00F5D0; border-color: rgba(0,245,208,.5); }
-.rc-gear svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
-.rc-panel {
-  position: fixed; right: 24px; bottom: 80px; z-index: 2000; width: 300px; max-height: 72vh; overflow: auto; padding: 14px 16px 16px;
-  color: #fff; font: 12px/1.4 "Geist", system-ui, sans-serif; border-radius: 14px; border: 1px solid rgba(255,255,255,.12);
-  background: rgba(16,16,16,.86); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 20px 50px rgba(0,0,0,.5);
-}
-.rc-panel[hidden] { display: none; }
-.rc-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 13px; }
-.rc-x { background: none; border: 0; color: rgba(255,255,255,.6); font-size: 20px; line-height: 1; cursor: pointer; padding: 2px 6px; }
-.rc-x:hover { color: #fff; }
-.rc-group { margin: 12px 0 4px; color: #00F5D0; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
-.rc-row { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; align-items: center; margin: 6px 0; color: rgba(255,255,255,.75); }
-.rc-row output { color: #fff; font-variant-numeric: tabular-nums; }
-.rc-row input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: #00F5D0; }
-.rc-sel select { grid-column: 1 / -1; width: 100%; background: #1d1d1d; color: #fff; border: 1px solid rgba(255,255,255,.14); border-radius: 6px; padding: 4px 6px; font: inherit; }
-.rc-check { grid-template-columns: auto 1fr; }
-.rc-check input { accent-color: #00F5D0; }
-.rc-actions { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
-.rc-actions button { flex: 1; padding: 7px 8px; border-radius: 8px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.06); color: #fff; font: inherit; cursor: pointer; }
-.rc-actions button:hover { border-color: #00F5D0; color: #00F5D0; }
 /* Kartu race: semua sejajar (tidak ada yang terangkat) sampai di-hover */
 .frame-2095586604 > .frame-2095586505 { top: 16.452542%; }
 .frame-2095586604 { left: 78px; }
@@ -1686,9 +1657,9 @@ body.cm-on .cm-hint.is-on { display: block; }
 .option-3 [class^="scanner"] [class^="glow"], .option-3 [class^="scanner"] .blur, .option-3 [class^="scanner"] .blur-2 { opacity: .25; }
 .option-3 .hl-fx { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 .option-3 .hl-glow { filter: url(#hl-glow); opacity: 1; }
-.option-3 .hl-spot { opacity: 1;   /* sorotan terang yang berputar mengelilingi bagian (sudut --hl-a diputar JS) */
-  -webkit-mask-image: conic-gradient(from var(--hl-a, 0deg), transparent 0deg, rgba(0,0,0,.35) 25deg, #000 70deg, rgba(0,0,0,.35) 115deg, transparent 140deg, transparent 360deg);
-  mask-image: conic-gradient(from var(--hl-a, 0deg), transparent 0deg, rgba(0,0,0,.35) 25deg, #000 70deg, rgba(0,0,0,.35) 115deg, transparent 140deg, transparent 360deg); }
+.option-3 .hl-spot { opacity: 1; filter: url(#hl-outer);   /* outer glow putih yang berputar terus mengelilingi bentuk masking (sudut --hl-a diputar JS) */
+  -webkit-mask-image: conic-gradient(from var(--hl-a, 0deg), transparent 0deg, rgba(0,0,0,.4) 35deg, #000 90deg, rgba(0,0,0,.4) 145deg, transparent 180deg, transparent 360deg);
+  mask-image: conic-gradient(from var(--hl-a, 0deg), transparent 0deg, rgba(0,0,0,.4) 35deg, #000 90deg, rgba(0,0,0,.4) 145deg, transparent 180deg, transparent 360deg); }
 .option-3 .an-outline { position: absolute; inset: 0; overflow: visible; }
 .option-3 .an-outline path { fill: none; stroke: rgba(255, 255, 255, .35); stroke-width: 2; }
 /* teks kartu (video): judul 1 baris, deskripsi langsung di bawahnya (jarak 8px) */
@@ -1747,13 +1718,13 @@ body.cm-on .cm-hint.is-on { display: block; }
 .option-4 .sw-cockpit::before { top: 0; height: 160px; background: linear-gradient(rgba(11, 11, 11, .85), rgba(11, 11, 11, 0)); }
 .option-4 .sw-cockpit::after { bottom: 0; height: 200px; background: linear-gradient(rgba(11, 11, 11, 0), rgba(11, 11, 11, .7) 60%, rgb(11, 11, 11)); }
 /* State 1 Figma: foto kokpit penuh (1500px lebar, rata atas → strip abu di bawah foto terpotong) */
-.option-4 .sw-cockpit img { position: absolute; left: -30px; top: -20px; width: 1500px; height: auto; filter: none; opacity: 1; transition: filter .8s ease, opacity .8s ease; }
+.option-4 .sw-cockpit img { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; object-fit: fill;   /* sizing guide Figma: kokpit 1440×900 penuh */ filter: none; opacity: 1; transition: filter .8s ease, opacity .8s ease; }
 /* keluar dari intro (video): cincin & label hilang dulu, lalu kokpit blur + memudar, setir masih di tempat */
 .option-4.sw-out .sw-ring, .option-4.sw-out .sw-label { opacity: 0 !important; transition-duration: .35s; }
 .option-4.sw-out .sw-cockpit img { filter: blur(60px) brightness(.35); opacity: 0; }
 .option-4.sw-intro .sw-cockpit { opacity: 1; }
 .option-4 .sw-wheel { transition: transform 1s cubic-bezier(.65, 0, .35, 1), filter .9s ease; transform-origin: 50% 50%; will-change: transform; }
-.option-4.sw-intro .sw-wheel { transform: translateY(149px) scale(1.3); }   /* tepat di atas setir pada foto kokpit (State 1) */   /* video: setir ±60% lebar layar */
+.option-4.sw-intro .sw-wheel { transform: translateY(122px) scale(1.1254); }   /* sizing guide Figma: 758.7×450 di (341, 225) */   /* tepat di atas setir pada foto kokpit (State 1) */   /* video: setir ±60% lebar layar */
 .option-4 .sw-ring { position: absolute; left: 50%; top: calc(50% - 2px); width: 900px; height: 900px; transform: translate(-50%, -50%); z-index: 2; pointer-events: none; opacity: 0; transition: opacity .5s ease; overflow: visible; }
 .option-4.sw-intro .sw-ring { opacity: 1; }
 /* video: lingkaran tipis + busur putih yang tumbuh searah jarum jam dari atas (0 → 100% mengikuti scroll);
