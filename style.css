@@ -1685,7 +1685,7 @@ body.cm-on .cm-hint.is-on { display: block; }
 @property --hl-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
 .option-3 [class^="scanner"] [class^="glow"], .option-3 [class^="scanner"] .blur, .option-3 [class^="scanner"] .blur-2 { opacity: .25; }
 .option-3 .hl-fx { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
-.option-3 .hl-glow { filter: url(#hl-glow); opacity: .85; }
+.option-3 .hl-glow { filter: url(#hl-glow); opacity: 1; }
 .option-3 .hl-spot { opacity: 1;   /* sorotan terang yang berputar mengelilingi bagian (sudut --hl-a diputar JS) */
   -webkit-mask-image: conic-gradient(from var(--hl-a, 0deg), transparent 0deg, rgba(0,0,0,.35) 25deg, #000 70deg, rgba(0,0,0,.35) 115deg, transparent 140deg, transparent 360deg);
   mask-image: conic-gradient(from var(--hl-a, 0deg), transparent 0deg, rgba(0,0,0,.35) 25deg, #000 70deg, rgba(0,0,0,.35) 115deg, transparent 140deg, transparent 360deg); }

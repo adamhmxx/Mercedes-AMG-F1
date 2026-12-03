@@ -25,7 +25,7 @@
       addEventListener('DOMContentLoaded', function () { if (set()) dispatchEvent(new Event('resize')); });
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=20261203p">
+  <link rel="stylesheet" href="style.css?v=20261203q">
 </head>
 <body>
 <div class="ld" role="status" aria-live="polite" aria-label="Loading">
@@ -41,13 +41,16 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <defs>
   <filter id="hl-glow" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
-    <!-- garis tepi tegas + pendaran lembut di luar bentuk part (Front Line Figma) -->
-    <feGaussianBlur in="SourceAlpha" stdDeviation="1.2" result="e"/>
-    <feComponentTransfer in="e" result="ring"><feFuncA type="table" tableValues="0 1 1 1 0"/></feComponentTransfer>
-    <feGaussianBlur in="SourceAlpha" stdDeviation="12" result="g"/>
-    <feComposite in="g" in2="SourceAlpha" operator="out" result="go"/>
-    <feComponentTransfer in="go" result="halo"><feFuncA type="linear" slope="1.8"/></feComponentTransfer>
-    <feMerge result="m"><feMergeNode in="halo"/><feMergeNode in="ring"/></feMerge>
+    <!-- Figma (Anatomy 2337:574): bagian aktif lebih terang di dalam bentuknya + pendaran putih lembut di sisi dalam tepi,
+         sedikit bloom di luar tepi; tanpa garis tegas -->
+    <feGaussianBlur in="SourceAlpha" stdDeviation="10" result="b"/>
+    <feComposite in="SourceAlpha" in2="b" operator="arithmetic" k2="1" k3="-1" result="edge"/>
+    <feComponentTransfer in="edge" result="inner"><feFuncA type="linear" slope="2.4"/></feComponentTransfer>
+    <feComponentTransfer in="SourceAlpha" result="tint"><feFuncA type="linear" slope=".16"/></feComponentTransfer>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="o"/>
+    <feComposite in="o" in2="SourceAlpha" operator="out" result="oo"/>
+    <feComponentTransfer in="oo" result="outer"><feFuncA type="linear" slope=".55"/></feComponentTransfer>
+    <feMerge result="m"><feMergeNode in="tint"/><feMergeNode in="inner"/><feMergeNode in="outer"/></feMerge>
     <feFlood flood-color="#fff"/><feComposite in2="m" operator="in"/>
   </filter>
   <filter id="pblur-9315-1618-0" filterUnits="userSpaceOnUse" x="-3" y="-3" width="206" height="7" color-interpolation-filters="sRGB">
@@ -1543,6 +1546,6 @@
 <div class="cm-panel cm-ui" role="dialog" aria-label="Komentar"><header><b class="cm-total"></b><button type="button" class="cm-copy" title="Salin semua untuk Claude, lalu kosongkan">Copy</button></header><div class="cm-list"></div></div>
 <div class="cm-editor cm-ui" role="dialog" aria-label="Tulis komentar"><button type="button" class="cm-icon cm-remove" title="Hapus komentar" aria-label="Hapus komentar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button><textarea rows="1" placeholder="Tambah komentar…" aria-label="Komentar"></textarea><button type="button" class="cm-icon cm-send" title="Kirim (Enter)" aria-label="Kirim"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div>
 <div class="cm-toast cm-ui" role="status"><span></span><button type="button"></button></div>
-<script src="script.js?v=20261203p"></script>
+<script src="script.js?v=20261203q"></script>
 </body>
 </html>
