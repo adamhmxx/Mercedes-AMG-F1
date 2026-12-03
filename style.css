@@ -1737,7 +1737,10 @@ body.cm-on .cm-hint.is-on { display: block; }
 .option-4.sw-intro .sw-cockpit { opacity: 1; }
 .option-4 .sw-wheel { transition: transform 1s cubic-bezier(.65, 0, .35, 1), filter .9s ease; transform-origin: 50% 50%; will-change: transform; }
 .option-4.sw-intro .sw-wheel { transform: translateY(122px) scale(1.1254); }   /* sizing guide Figma: 758.7×450 di (341, 225) */   /* tepat di atas setir pada foto kokpit (State 1) */   /* video: setir ±60% lebar layar */
-.option-4 .sw-ring { position: absolute; left: 50%; top: calc(50% - 2px); width: 900px; height: 900px; transform: translate(-50%, -50%); z-index: 2; pointer-events: none; opacity: 0; transition: opacity .5s ease; overflow: visible; }
+/* feedback 3/12: cincin + label dalam bingkai 900px, diskalakan --swk agar muat tinggi section (tidak terpotong di layar besar) */
+.option-4 .sw-ringwrap { position: absolute; left: 50%; top: calc(50% - 2px); width: 900px; height: 900px; transform: translate(-50%, -50%) scale(var(--swk, 1)); z-index: 2; pointer-events: none; }
+html.is-scaled .option-4 > .sw-ringwrap { margin-top: 0; }
+.option-4 .sw-ring { position: absolute; left: 0; top: 0; width: 900px; height: 900px; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .5s ease; overflow: visible; }
 .option-4.sw-intro .sw-ring { opacity: 1; }
 /* video: lingkaran tipis + busur putih yang tumbuh searah jarum jam dari atas (0 → 100% mengikuti scroll);
    12 garis kecil (tiap 30°) di dalam lingkaran menyala saat dilewati busur. Lingkaran di belakang setir. */
@@ -1747,8 +1750,8 @@ body.cm-on .cm-hint.is-on { display: block; }
 .option-4 .sw-ring line { stroke: rgba(255, 255, 255, .22); stroke-width: 1.5; transition: stroke .25s ease; }
 .option-4 .sw-ring line.is-on { stroke: rgba(255, 255, 255, .9); }
 .option-4 .sw-label { position: absolute; left: 0; width: 100%; text-align: center; z-index: 3; pointer-events: none; font: 400 12px/1.4 "Geist", "Helvetica Neue", sans-serif; color: rgba(255, 255, 255, .85); opacity: 0; transition: opacity .5s ease; }
-.option-4 .sw-hint { top: 187px; transition: opacity .4s ease; }
-.option-4 .sw-pct { top: 754px; }
+.option-4 .sw-hint { top: 189px; transition: opacity .4s ease; }
+.option-4 .sw-pct { top: 724px; }   /* feedback 3/12: jauh dari garis tick bawah cincin (y 803) */
 .option-4.sw-intro .sw-hint.is-gone { opacity: 0; }
 .option-4.sw-intro .sw-label { opacity: 1; }
 .option-4 .overtake-button-button-ot, .option-4 .differential-dials-rotary-switches, .option-4 .brake-balance-toggle-bbal { display: none !important; }
@@ -2011,3 +2014,9 @@ html.hero-anim .hero-secition > .hero-races { transition: opacity .8s ease 1.1s,
 .ft-link.lk-play .lk-c { animation: lk-in .5s cubic-bezier(.16, 1, .3, 1) calc(var(--r) * .035s) both; }
 @keyframes lk-in { from { opacity: 0; filter: blur(6px); transform: translateX(6px); } to { opacity: 1; filter: blur(0); transform: none; } }
 @media (prefers-reduced-motion: reduce) { .ft-link.lk-play .lk-c { animation: none; } }
+
+/* Aero (feedback 3/12): gradient di tepi atas & bawah section supaya tidak ada patahan dengan Steering dan Driven */
+.nerve-system::before, .nerve-system::after { content: ''; position: absolute; left: 0; right: 0; height: 160px; z-index: 2; pointer-events: none; }
+.nerve-system::before { top: 0; background: linear-gradient(rgb(11, 11, 11), rgba(11, 11, 11, 0)); }
+.nerve-system::after { bottom: 0; background: linear-gradient(rgba(11, 11, 11, 0), rgb(11, 11, 11)); }
+html.is-scaled .nerve-system::before, html.is-scaled .nerve-system::after { margin-top: 0; }

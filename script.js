@@ -1390,14 +1390,19 @@ try { localStorage.removeItem('rc-cfg'); } catch (e) {}   /* panel kontrol dihap
   const gPts = $('.frame-2095586390'), kPts = $('.frame-2095586389');
   // "Our Drivers": tiap baris ditulis kiri → kanan
   const hands = window.__amgHand(our, 'tl-hand', [[.45, .2], [.65, .3]]);
-  [title, george, kimi].forEach(e => e && e.classList.add('tl-p', 'tl-blur'));
+  // feedback 3/12: kaca (backdrop blur) harus muncul bersamaan dengan kartu. filter blur di pembungkus kartu mematikan
+  // backdrop-filter kaca sampai filter selesai (kotak dulu, blur menyusul = glitch) → blur hanya di foto, kaca cukup fade
+  const gGlass = george && george.querySelector('.union-13'), kGlass = kimi && kimi.querySelector('.union-14');
+  const gPhoto = george && george.querySelector('.frame-2095586351'), kPhoto = kimi && kimi.querySelector('.frame-2095586350');
+  [title, gPhoto, kPhoto].forEach(e => e && e.classList.add('tl-p', 'tl-blur'));
+  [gGlass, kGlass].forEach(e => e && e.classList.add('tl-p'));
   [gName, kName].forEach(e => e && e.classList.add('tl-p', 'tl-up'));
   [gPts, kPts].forEach(e => e && e.classList.add('tl-p', 'tl-blur'));            // video: poin muncul dari blur sambil scramble
   [gSign, kSign].forEach(e => e && e.classList.add('tl-sign'));
   const at = (el, d, extra) => { if (!el) return; el.style.setProperty('--d', d + 's'); if (extra) el.style.setProperty('--sd', extra + 's'); el.classList.add('tl-show'); };
   const arrive = () => { sec.classList.add('tl-in'); at(title, 0.15); hands.forEach(h => h.classList.add('tl-show')); };
   const drivers = () => {                              // timing dari video (George dulu, lalu Kimi)
-    at(george, 0); at(kimi, 0.1);                    // video (0 = scroll): foto dari blur ±0.5s
+    at(gGlass, 0); at(gPhoto, 0); at(kGlass, 0.1); at(kPhoto, 0.1);   // video (0 = scroll): kaca + foto dari blur ±0.5s
     at(gSign, 0.8, 0.6);                               // tanda tangan George 0.8–1.4
     at(gPts, 1.2); L.scramble(gPts && gPts.querySelector('h1'), 1.2, 0.5); at(gName, 1.35);
     at(kPts, 1.3); L.scramble(kPts && kPts.querySelector('h1'), 1.3, 0.7);
@@ -1434,7 +1439,7 @@ try { localStorage.removeItem('rc-cfg'); } catch (e) {}   /* panel kontrol dihap
   })();
 })();
 
-/* ===== Steering Systems: intro kokpit di-scrub 0→100% (saat terkunci), lalu 5 fitur step per scroll ===== */
+/* ===== Steering Systems: intro kokpit (cincin 0→100% otomatis 3 detik, terkunci), lalu 5 fitur step per scroll (pinned) ===== */
 (() => {
   const sec = document.querySelector('.option-4'), L = window.__amgLock;
   if (!sec || !L) return;
@@ -1506,33 +1511,26 @@ try { localStorage.removeItem('rc-cfg'); } catch (e) {}   /* panel kontrol dihap
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || sec.getBoundingClientRect().top < innerHeight * 0.6) { finish(); return; }
   sec.classList.add('sw-intro'); ui.forEach(e => e.classList.add('sw-hidden'));
   setFeature(0, true); track.style.transform += ' translateX(160px)';
-  // scrub 0→100% selama terkunci (feedback): penuh dalam 3 gerakan scroll. Satu gerakan = rangkaian event wheel tanpa
-  // jeda > 200ms (termasuk inersia trackpad), satu swipe, atau satu tombol → +1/3 (scroll ke atas −1/3), isi dianimasikan halus
-  const scrub = () => new Promise(res => {
-    const STEPS = 3;
-    let p = 0, goal = 0, raf = 0, lastT = 0, ty = null, swiped = false;
-    const render = () => { fg.style.strokeDashoffset = (1 - p).toFixed(4); tickEls.forEach(t => t.classList.toggle('is-on', p > 0 && +t.dataset.a <= p * 360 + 0.5)); hint.classList.toggle('is-gone', goal > 0); pct.textContent = `(${Math.round(p * 100)}%)`; };
-    const tick = () => {
-      p += (goal - p) * 0.09; if (Math.abs(goal - p) < 0.002) p = goal;
-      render();
-      if (p !== goal) raf = requestAnimationFrame(tick); else { raf = 0; if (p >= 1) { off(); res(); } }
-    };
-    const step = d => { goal = Math.max(0, Math.min(1, Math.round((goal + d / STEPS) * STEPS) / STEPS)); if (!raf) raf = requestAnimationFrame(tick); };
-    const onWheel = e => { if (e.cancelable) e.preventDefault(); if (Math.abs(e.deltaY) < 2) return; const now = performance.now(); if (now - lastT > 200) step(e.deltaY > 0 ? 1 : -1); lastT = now; };
-    const onTS = e => { ty = e.touches[0].clientY; swiped = false; };
-    const onTM = e => { if (ty === null || swiped) return; const d = ty - e.touches[0].clientY; if (Math.abs(d) > 30) { swiped = true; step(d > 0 ? 1 : -1); } };
-    const onKey = e => { if (['ArrowDown', 'PageDown', ' ', 'Spacebar'].includes(e.key)) step(1); else if (['ArrowUp', 'PageUp'].includes(e.key)) step(-1); };
-    const off = () => { removeEventListener('wheel', onWheel); removeEventListener('touchstart', onTS); removeEventListener('touchmove', onTM); removeEventListener('keydown', onKey); };
-    addEventListener('wheel', onWheel, { passive: false }); addEventListener('touchstart', onTS, { passive: true });
-    addEventListener('touchmove', onTM, { passive: true }); addEventListener('keydown', onKey);
+  // feedback 3/12: cincin kokpit bukan scroll animation lagi. Begitu user tiba, cincin terisi 0→100% sendiri selama 3 detik
+  // (scroll tetap terkunci), lalu lanjut ke fitur steering (pinned)
+  const fillRing = () => new Promise(res => {
+    const render = p => { fg.style.strokeDashoffset = (1 - p).toFixed(4); tickEls.forEach(t => t.classList.toggle('is-on', p > 0 && +t.dataset.a <= p * 360 + 0.5)); pct.textContent = `(${Math.round(p * 100)}%)`; };
+    if (L.ff) { render(1); return res(); }
+    const DUR = 3000, t0 = performance.now(), ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    hint.classList.add('is-gone');
+    (function tick(now) { const t = Math.min(1, (now - t0) / DUR); render(ease(t)); if (t < 1) requestAnimationFrame(tick); else res(); })(t0);
   });
-  // alur (video): masuk & terkunci → scrub 0→100% → cincin hilang → kokpit blur & memudar (setir diam) → setir naik ke
+  // cincin + label dalam bingkai 900px yang diskalakan agar muat tinggi section (layar besar: dulu terpotong atas/bawah)
+  const ringWrap = document.createElement('div'); ringWrap.className = 'sw-ringwrap'; sec.appendChild(ringWrap); ringWrap.append(ring, hint, pct);
+  const fitRing = () => ringWrap.style.setProperty('--swk', Math.min(1, (sec.offsetHeight - 40) / 900).toFixed(4));
+  fitRing(); addEventListener('resize', fitRing);
+  // alur (video): masuk & terkunci → cincin 0→100% (3 dtk) → cincin hilang → kokpit blur & memudar (setir diam) → setir naik ke
   // tengah (ukuran sama, tanpa putar) → setir miring ke pose fitur 01 + judul/konten → fitur per scroll, dua arah
   const top = () => sec.getBoundingClientRect().top + scrollY;
   let state = 'above', intro = false, lastY = scrollY, dirY = 1;
   async function playIntro() {
     await L.to(top());                                         // masuk: terkunci, tampilan kokpit
-    await scrub();                                             // "Scroll now" 0% → 100%
+    await fillRing();                                          // cincin 0% → 100% (3 detik, otomatis)
     sec.classList.add('sw-out');                               // video 2.6s: cincin & label hilang
     await L.wait(0.35);
     sec.classList.remove('sw-intro');                          // video 2.8–3.4s: kokpit blur + memudar
@@ -1554,19 +1552,31 @@ try { localStorage.removeItem('rc-cfg'); } catch (e) {}   /* panel kontrol dihap
     hands.forEach(h => h.classList.add('is-in')); ui.forEach(e => e.classList.remove('sw-hidden'));
     setFeature(i, true);
   }
-  // feedback: fitur tidak lagi di-pin per scroll – dipilih dengan klik 5 thumbnail. Intro kokpit (terkunci, cincin 3 scroll)
-  // hanya sekali saat datang dari atas; setelah itu (dan saat datang dari bawah) section bebas di-scroll.
+  // feedback 3/12: fitur kembali di-pin, satu fitur per scroll (bawah → berikutnya, atas → sebelumnya). Setelah fitur 05 →
+  // lanjut ke Aero. Dari fitur 01 scroll ke atas → keluar ke Teams; masuk lagi dari atas → pin lagi (tanpa intro kokpit).
+  // Pin hanya nonaktif setelah user menyelesaikan section ini lalu kembali lagi (dari bawah atau atas): fitur dipilih lewat klik.
+  let introDone = false;
+  async function features() {
+    for (;;) {
+      const d = await L.dir();
+      if (d > 0 && cur < FEAT.length - 1) { setFeature(cur + 1); await L.wait(0.7); continue; }
+      if (d < 0 && cur > 0) { setFeature(cur - 1); await L.wait(0.7); continue; }
+      return d;
+    }
+  }
   async function run() {
     state = 'active';
-    intro = true; await playIntro();
-    L.release(); state = 'done';
+    if (!introDone) { await playIntro(); introDone = true; }
+    else { await L.to(top(), 600); showFeatures(0); }
+    if (await features() > 0) { L.release(); state = 'done'; return; }
+    await L.to(Math.max(0, top() - innerHeight * 0.75), 700); L.release(); state = 'above';
   }
   addEventListener('scroll', () => {
     const y = scrollY; if (y !== lastY) dirY = y > lastY ? 1 : -1; lastY = y;
     if (L.y !== null || state !== 'above') return;
     const r = sec.getBoundingClientRect();
     if (dirY > 0 && r.top <= innerHeight * 0.6 && r.top > -innerHeight * 0.5) run();
-    else if (dirY < 0 && r.top > -innerHeight && r.top < innerHeight * 0.5) { state = 'done'; showFeatures(0); }   // dari bawah: langsung menu
+    else if (dirY < 0 && r.top > -innerHeight && r.top < innerHeight * 0.5) { state = 'done'; showFeatures(0); }   // belum pernah masuk, datang dari bawah: tanpa pin
   }, { passive: true });
   if (sec.getBoundingClientRect().top <= innerHeight * 0.6) run();
 })();
@@ -1603,11 +1613,12 @@ window.__amgSeq = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
     raf = requestAnimationFrame(tick);
   }
   const play = () => { if (on) return; load(); on = true; t0 = performance.now(); raf = requestAnimationFrame(tick); };
+  const restart = () => { t0 = performance.now(); };          // putar ulang dari frame awal (tetap berjalan)
   const stop = () => { on = false; cancelAnimationFrame(raf); };
   new IntersectionObserver(es => es.forEach(e => e.isIntersecting && load()), { rootMargin: '1500px 0px' }).observe(img);
   new IntersectionObserver(es => es.forEach(e => (e.isIntersecting ? (c.dataset.auto && play()) : stop())), { rootMargin: '200px 0px' }).observe(img.parentElement);
   // frame(i): tampilkan frame tertentu (mode scrub, tanpa putar otomatis)
-  return { canvas: c, play: () => { c.dataset.auto = 1; play(); }, stop, load, frame: i => { want = Math.max(0, Math.min(n - 1, i)); draw(want); } };
+  return { canvas: c, play: () => { c.dataset.auto = 1; play(); }, stop, load, restart, frame: i => { want = Math.max(0, Math.min(n - 1, i)); draw(want); } };
 };
 
 /* ===== Aero-12: masuk → mobil mengecil ke posisinya → judul → tulisan tangan → gauge → 5 nilai step per scroll ===== */
@@ -1627,14 +1638,11 @@ window.__amgSeq = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
   // sequence + gradient pembaur = satu aset: dibungkus satu kotak, ikut mengecil ke pojok kanan bawah bersama-sama
   const car = document.createElement('div'); car.className = 'ae-asset';
   seq.canvas.before(car); car.append(seq.canvas); const grad = $('.rectangle-33'); if (grad) car.append(grad);
-  // scroll → sequence: section masuk layar = frame 0→120, tiap langkah nilai (5) = +24 frame (sampai 239), ditween halus
+  // feedback 3/12: sequence TIDAK lagi digerakkan scroll (dulu sudah jalan sendiri saat user masih di Steering dan tiba
+  // di frame terakhir). Sekarang diputar terus berulang selama terlihat, dan mulai dari awal saat user tiba di section.
   const ENTRY_F = 120, STEP_F = 24;
-  let fCur = 0, fTarget = 0, fRaf = 0;
-  const tweenFrame = () => {
-    fCur += (fTarget - fCur) * 0.12; if (Math.abs(fTarget - fCur) < 0.3) fCur = fTarget;
-    seq.frame(Math.round(fCur)); fRaf = fCur !== fTarget ? requestAnimationFrame(tweenFrame) : 0;
-  };
-  const toFrame = f => { fTarget = Math.max(0, Math.min(239, f)); if (!fRaf) fRaf = requestAnimationFrame(tweenFrame); };
+  const toFrame = () => {};                            // (dulu: scrub frame per scroll)
+  seq.play();
   // mobil + asap mengecil ke posisinya mengikuti scroll saat section masuk (0 = section baru muncul di bawah, 1 = pas di layar)
   let entryDone = false;
   const cover = () => {                                // transform awal supaya kotak sequence menutupi seluruh layar
@@ -1720,7 +1728,7 @@ window.__amgSeq = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
     if (first) swap(); else { desc.classList.add('is-out'); setTimeout(() => { swap(); desc.classList.remove('is-out'); }, 350); }
   }
   let vi = 0;
-  const finish = () => { entryDone = true; car.style.transform = 'none'; seq.load(); seq.frame(239); sec.classList.add('ae-ready', 'ae-in'); [title, desc, ...vals, ...arcs].forEach(e => e.classList.add('is-in')); hands.forEach(h => h.classList.add('is-in')); setVal(DATA.length - 1, true); };
+  const finish = () => { entryDone = true; car.style.transform = 'none'; seq.play(); sec.classList.add('ae-ready', 'ae-in'); [title, desc, ...vals, ...arcs].forEach(e => e.classList.add('is-in')); hands.forEach(h => h.classList.add('is-in')); setVal(DATA.length - 1, true); };
   // feedback: pin 5 langkah hanya saat pertama datang dari atas; dari bawah / setelahnya section bebas di-scroll dan
   // nilai 5.0G, 30s, … bisa diklik untuk mengganti deskripsi
   vals.forEach((v, k) => {
@@ -1737,6 +1745,7 @@ window.__amgSeq = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
   const top = () => sec.getBoundingClientRect().top + scrollY;
   let state = 'above', intro = false, lastY = scrollY, dirY = 1;
   async function playIntro() {
+    seq.restart();                                             // feedback 3/12: sequence mulai dari awal saat tiba
     await L.to(top(), 450);
     entryDone = true; removeEventListener('scroll', onEntryScroll); setShrink(1);
     if (await shrink() < 0) return false;               // scroll ke atas sebelum mengecil: keluar ke atas
@@ -1787,24 +1796,29 @@ window.__amgSeq = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
   // (isi diulang 3× → kolom selalu lebih tinggi dari area tampil di posisi mana pun, tanpa celah kosong)
   ['.frame-2095586622', '.frame-2095586624'].forEach(q => { const c = $(q); if (!c) return; const orig = [...c.children];
     for (let k = 0; k < 2; k++) orig.forEach(ch => { const d = ch.cloneNode(true); d.setAttribute('aria-hidden', 'true'); c.appendChild(d); }); });
-  // guliran tanpa batas sesuai arah munculnya: kolom kiri terus turun, kolom kanan terus naik; scroll user ikut mendorong
+  // guliran tanpa batas sesuai arah munculnya: kolom kiri terus turun, kolom kanan terus naik
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const cols = [[$('.frame-2095586622'), 1, 32], [$('.frame-2095586624'), -1, 28]].filter(c => c[0]);   // [kolom, arah, px/detik]
     const off = cols.map(() => 0);
-    let last = 0, lastY = 0, visible = false, raf = 0;
+    // feedback 3/12: saat user scroll, kecepatan kedua kolom naik 20% lalu perlahan kembali ke kecepatan normal
+    let last = 0, visible = false, raf = 0, boost = 1, act = -1e9;
+    const poke = () => { act = performance.now(); };
+    ['wheel', 'scroll', 'touchmove'].forEach(t => addEventListener(t, poke, { passive: true }));
     function loop(now) {                               // jalan hanya selama section terlihat
       if (!visible) { raf = 0; return; }
-      const dt = Math.min(0.1, (now - last) / 1000), dy = Math.abs(scrollY - lastY); last = now; lastY = scrollY;
+      const dt = Math.min(0.1, (now - last) / 1000); last = now;
+      const goal = now - act < 160 ? 1.2 : 1;          // masih scroll → menuju +20% (cepat); berhenti → kembali pelan
+      boost += (goal - boost) * (1 - Math.exp(-dt / (goal > boost ? 0.25 : 1.4)));
       cols.forEach(([c, dir, v], k) => {
         const half = c.scrollHeight / 3; if (!half) return;   // satu periode = satu set logo
-        off[k] = (off[k] + v * dt + dy * 0.6) % half;
+        off[k] = (off[k] + v * boost * dt) % half;
         c.style.transform = `translate3d(0, ${(dir > 0 ? off[k] - half : -off[k]).toFixed(1)}px, 0)`;
       });
       raf = requestAnimationFrame(loop);
     }
     new IntersectionObserver(es => {
       visible = es.some(e => e.isIntersecting);
-      if (visible && !raf) { last = performance.now(); lastY = scrollY; raf = requestAnimationFrame(loop); }
+      if (visible && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); }
     }, { rootMargin: '200px 0px' }).observe(sec);
   }
   const title = $('.driven-ecosystem'), stat = $('.frame-2095586405-3'), text = $('[class^="a-showcase-of-confidence"]'), logos = $('.frame-2095586625');
