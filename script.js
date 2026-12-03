@@ -95,7 +95,7 @@ const ZM = () => window.__amgZ || 1;
   // jajargenjang berjalan kiri → kanan: item k berkedip 3× (SEG ms) lalu menyala, baru item berikutnya mulai.
   // Item baru selesai di akhir satu siklus kedip setelah loading asli mencapai 20(k+1)%; persen tampil sinkron dengan item.
   const SEG = 800;
-  let shown = 0, lastPct = -1, seg = 0, segT = 0, segEnd = 0;
+  let shown = 0, disp = 0, lastT = 0, lastPct = -1, seg = 0, segT = 0, segEnd = 0;
   function tick() {
     const now = performance.now(), real = actual() * 100;
     if (seg < polys.length) {
@@ -110,10 +110,13 @@ const ZM = () => window.__amgZ || 1;
       }
     }
     const segP = seg >= polys.length ? 100 : 20 * seg + 20 * Math.min(1, (now - segT) / SEG);
-    shown = Math.max(shown, Math.min(real, segP));
-    const p = seg >= polys.length ? 100 : Math.min(99, Math.floor(shown));
+    shown = Math.max(shown, seg >= polys.length ? 100 : Math.min(real, segP));
+    // garis & persen mengejar `shown` dengan kecepatan terbatas → selalu mengalir 0→100, tidak pernah melompat
+    const dt = Math.min(64, now - (lastT || now)); lastT = now;
+    disp = Math.min(shown, disp + dt * (20 / SEG) * 1.6);
+    const p = disp >= 100 ? 100 : Math.min(99, Math.floor(disp));
     if (p !== lastPct) { pctEl.textContent = p; lastPct = p; }
-    line.style.setProperty('--p', (p >= 100 ? 1 : shown / 100).toFixed(4));
+    line.style.setProperty('--p', (disp / 100).toFixed(4));
     if (p >= 100) exit(); else requestAnimationFrame(tick);
   }
   async function exit() {

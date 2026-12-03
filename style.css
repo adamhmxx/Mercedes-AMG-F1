@@ -1928,7 +1928,7 @@ html.is-scaled .option-5 { height: calc(100vh / var(--z)); min-height: 0; }
 .ld-ui { position: absolute; inset: 0; zoom: var(--z, 1); color: #fff; font-family: "Geist", "Helvetica Neue", sans-serif;
   transition: opacity .45s ease, filter .45s ease; }
 .ld.is-clear .ld-ui { opacity: 0; filter: blur(6px); }
-.ld-wait, .ld-desc { position: absolute; margin: 0; font-size: 20px; font-weight: 400; line-height: 1.4; letter-spacing: -.01em; white-space: nowrap; }
+.ld-wait, .ld-desc { position: absolute; margin: 0; font-size: 16px; font-weight: 400; line-height: 1.4; letter-spacing: -.01em; white-space: nowrap; }
 .ld-wait { left: 40px; bottom: calc(50% + 32px); }
 .ld-desc { left: calc(100% - 300px); top: calc(50% + 194px); width: 260px; white-space: normal; transition: opacity .4s ease; }
 .ld-desc.is-swap { opacity: 0; }
