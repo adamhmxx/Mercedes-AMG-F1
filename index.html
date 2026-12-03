@@ -18,13 +18,26 @@
         return true;
       }
       set();
+      /* loading screen: halaman dikunci di atas sampai aset hero siap, hero dalam state awal (sebelum appear) */
+      d.classList.add('is-loading', 'hero-pre');
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
       addEventListener('resize', set);
       addEventListener('DOMContentLoaded', function () { if (set()) dispatchEvent(new Event('resize')); });
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=20261203d">
+  <link rel="stylesheet" href="style.css?v=20261203e">
 </head>
 <body>
+<div class="ld" role="status" aria-live="polite" aria-label="Loading">
+  <div class="ld-bg" aria-hidden="true"></div>
+  <div class="ld-ui">
+    <p class="ld-wait">Please wait....</p>
+    <svg class="ld-segs" viewBox="0 0 223 32" aria-hidden="true"><polygon points="23,1 63,1 40,31 0,31"/><polygon points="63,1 103,1 80,31 40,31"/><polygon points="103,1 143,1 120,31 80,31"/><polygon points="143,1 183,1 160,31 120,31"/><polygon points="183,1 223,1 200,31 160,31"/></svg>
+    <div class="ld-line" aria-hidden="true"><b></b></div>
+    <p class="ld-desc">Fonts</p>
+    <p class="ld-pct"><span>0</span>%</p>
+  </div>
+</div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <defs>
   <filter id="hl-glow" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
@@ -1513,6 +1526,6 @@
 <div class="cm-panel cm-ui" role="dialog" aria-label="Komentar"><header><b class="cm-total"></b><button type="button" class="cm-copy" title="Salin semua untuk Claude, lalu kosongkan">Copy</button></header><div class="cm-list"></div></div>
 <div class="cm-editor cm-ui" role="dialog" aria-label="Tulis komentar"><button type="button" class="cm-icon cm-remove" title="Hapus komentar" aria-label="Hapus komentar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button><textarea rows="1" placeholder="Tambah komentar…" aria-label="Komentar"></textarea><button type="button" class="cm-icon cm-send" title="Kirim (Enter)" aria-label="Kirim"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div>
 <div class="cm-toast cm-ui" role="status"><span></span><button type="button"></button></div>
-<script src="script.js?v=20261203d"></script>
+<script src="script.js?v=20261203e"></script>
 </body>
 </html>

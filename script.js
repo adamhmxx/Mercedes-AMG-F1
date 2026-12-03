@@ -1,6 +1,110 @@
 /* Skala layar besar: desain 1440px diperbesar (CSS zoom) mengikuti lebar layar; --z diset di <head> index.html */
 const ZM = () => window.__amgZ || 1;
 
+/* ===== Loading screen: persen = frame hero + gambar halaman + font yang sudah ter-load (aset lain tetap di-load di belakang).
+   Jajargenjang ke-k berkedip saat persen di rentang 20k–20(k+1), lalu menyala. 100% → konten loader hilang →
+   potongan jajargenjang latar naik bergantian → appear hero (mobil, SILVER/ARROWS per huruf, nav, kartu). ===== */
+(() => {
+  const root = document.documentElement, ld = document.querySelector('.ld');
+  if (!ld) { root.classList.remove('is-loading', 'hero-pre'); return; }
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const loading = () => root.classList.contains('is-loading');
+  scrollTo(0, 0);
+  // selama loading halaman tetap di atas (scrollbar tetap ada supaya lebar layar / skala tidak berubah setelahnya)
+  const KEYS = new Set(['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ', 'Spacebar']);
+  const stop = e => { if (!loading() || (e.type === 'keydown' && !KEYS.has(e.key))) return; e.preventDefault(); e.stopImmediatePropagation(); };
+  ['wheel', 'touchmove', 'keydown'].forEach(t => addEventListener(t, stop, { capture: true, passive: false }));
+  addEventListener('scroll', () => { if (loading() && scrollY) scrollTo(0, 0); });
+
+  // SILVER & ARROWS dipecah per huruf untuk animasi appear (teks asli dikembalikan setelahnya → kerning tetap)
+  const split = (el, d0) => {
+    if (!el) return null;
+    const t = el.textContent; el.textContent = '';
+    [...t].forEach((ch, i) => {
+      const s = document.createElement('span'); s.className = 'hl-ch'; s.textContent = ch;
+      s.style.setProperty('--d', (d0 + i * 0.05).toFixed(2) + 's'); el.appendChild(s);
+    });
+    return () => { el.textContent = t; };
+  };
+  const restore = [split(document.querySelector('.april-16th__j8ctig'), 0.2), split(document.querySelector('.saudi-arabia'), 0.35)];
+
+  // latar loader = potongan jajargenjang (miring sama dengan indikator: 23px per 32px) yang menutup layar
+  const bg = ld.querySelector('.ld-bg'), N = 8, TAN = 23 / 32, STAG = 0.07;
+  function slices() {
+    const W = innerWidth, off = innerHeight * TAN, step = (W + off) / N;
+    bg.innerHTML = '';
+    for (let i = 0; i < N; i++) {
+      const e = document.createElement('i');
+      e.style.left = (i * step - off / 2 - 1).toFixed(1) + 'px'; e.style.width = (step + 2).toFixed(1) + 'px';
+      e.style.transitionDelay = (i * STAG).toFixed(2) + 's'; bg.appendChild(e);
+    }
+  }
+  slices();
+  const onResize = () => { if (!ld.classList.contains('is-out')) slices(); };
+  addEventListener('resize', onResize);
+
+  // progres
+  const imgs = [...document.images];
+  let imgDone = 0, fontsDone = 0;
+  imgs.forEach(im => {
+    if (im.complete) { imgDone++; return; }
+    const f = () => { imgDone++; im.removeEventListener('load', f); im.removeEventListener('error', f); };
+    im.addEventListener('load', f); im.addEventListener('error', f);
+  });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { fontsDone = 1; });
+  const FW = 10, MAX_WAIT = 30000, t0 = performance.now();          // font = 10 unit; batas tunggu 30 dtk
+  const pctEl = ld.querySelector('.ld-pct span'), desc = ld.querySelector('.ld-desc'), line = ld.querySelector('.ld-line');
+  const polys = [...ld.querySelectorAll('.ld-segs polygon')];
+  function actual() {
+    const H = window.__amgHero || { total: 301, done: 0 }, hd = Math.min(H.done, H.total);
+    const tot = H.total + imgs.length + FW, a = (hd + imgDone + fontsDone * FW) / tot;
+    // teks mengikuti persen yang tampil: unit dibagi berurutan font → frame hero → gambar
+    let u = shown / 100 * tot;
+    const f = Math.min(u, fontsDone * FW); u -= f;
+    const h = Math.min(u, hd); u -= h;
+    const m = Math.min(u, imgDone);
+    const text = f < FW ? 'Fonts'
+      : h < H.total ? `Hero sequence ${Math.floor(h)}/${H.total}`
+      : m < imgs.length ? `Images ${Math.floor(m)}/${imgs.length}` : 'Ready';
+    return [performance.now() - t0 > MAX_WAIT ? 1 : a, text];
+  }
+  let shown = 0, lastPct = -1, lastText = '';
+  function tick() {
+    const [a, text] = actual(), target = a * 100, gap = target - shown;
+    if (gap > 0) shown += Math.min(gap, Math.max(0.3, gap * 0.12), 1.6);   // maks 1,6% per frame → minimal ±1 dtk
+    const p = shown >= 99.95 ? 100 : Math.floor(shown);
+    if (p !== lastPct) { pctEl.textContent = p; lastPct = p; }
+    line.style.setProperty('--p', (shown / 100).toFixed(4));
+    polys.forEach((g, k) => {
+      const on = p >= 20 * (k + 1), fill = !on && p >= 20 * k;
+      if (g.classList.contains('is-on') !== on) g.classList.toggle('is-on', on);
+      if (g.classList.contains('is-fill') !== fill) g.classList.toggle('is-fill', fill);
+    });
+    if (text !== lastText) { desc.textContent = text; lastText = text; }
+    if (p >= 100) exit(); else requestAnimationFrame(tick);
+  }
+  async function exit() {
+    desc.textContent = 'Ready';
+    ld.classList.add('is-done');                                       // semua jajargenjang berkedip
+    await wait(600);
+    ld.classList.add('is-clear');                                      // konten loader hilang
+    await wait(400);
+    ld.classList.add('is-out');                                        // potongan jajargenjang naik bergantian
+    await wait(reduced ? 400 : 900 + (N - 1) * STAG * 1000 - 200);
+    root.classList.remove('is-loading');
+    removeEventListener('resize', onResize);
+    if (reduced) { root.classList.remove('hero-pre'); restore.forEach(f => f && f()); ld.classList.add('is-gone'); return; }
+    root.classList.add('hero-anim');                                   // appear hero
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('hero-pre')));
+    await wait(300);
+    ld.classList.add('is-gone');
+    await wait(2200);
+    root.classList.remove('hero-anim'); restore.forEach(f => f && f());
+  }
+  requestAnimationFrame(tick);
+})();
+
 /* ===== Kunci scroll bersama (Podium, Statement, Anatomy, Teams, Steering, Aero, Footer) =====
    L.to(y): geser halus lalu kunci • L.release() • L.dir(): tunggu satu gerakan scroll (1 bawah / -1 atas) ===== */
 (() => {
@@ -634,6 +738,7 @@ try { Object.assign(window.RC_CFG, JSON.parse(localStorage.getItem('rc-cfg') || 
   const ctx = canvas.getContext('2d');
   const movers = [...document.querySelectorAll('.hero-move')];
   const W = 1440, H = 900, imgs = [];
+  const HL = window.__amgHero = { total: FRAMES, done: 0 };   // progres loading untuk loading screen
   let current = -1;
 
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -657,6 +762,7 @@ try { Object.assign(window.RC_CFG, JSON.parse(localStorage.getItem('rc-cfg') || 
 
   function findBase(k) {
     if (k >= CANDIDATES.length) {
+      HL.done = HL.total;                               // loader tidak menunggu frame yang tidak ada
       showError('Frame image sequence tidak ditemukan. Pastikan file frame_0001.webp ... frame_0301.webp ada di folder frame/ (sejajar dengan index.html).');
       return;
     }
@@ -670,7 +776,8 @@ try { Object.assign(window.RC_CFG, JSON.parse(localStorage.getItem('rc-cfg') || 
     for (let i = 1; i <= FRAMES; i++) {
       const img = new Image();
       img.src = base + name(i);
-      img.onload = () => { if (i === 1 || i - 1 === current) update(true); };
+      img.onload = () => { HL.done++; if (i === 1 || i - 1 === current) update(true); };
+      img.onerror = () => { HL.done++; };
       imgs.push(img);
     }
     update(true);

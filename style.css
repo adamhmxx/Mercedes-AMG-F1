@@ -1915,3 +1915,49 @@ html.is-scaled .nerve-system { height: calc(100vh / var(--z)); min-height: 0; }
 html.is-scaled .nerve-system > * { margin-top: calc((100vh / var(--z) - 900px) / 2); }
 /* Driven: setinggi layar seperti di 1440×900 (konten flex tetap di tengah) */
 html.is-scaled .option-5 { height: calc(100vh / var(--z)); min-height: 0; }
+
+/* ===== Loading screen: persen = aset hero (frame sequence) + gambar halaman + font yang sudah ter-load =====
+   5 jajargenjang terisi tiap 20% (yang sedang terisi berkedip ala game), garis putih = persen.
+   Keluar: konten loader hilang → latar (potongan jajargenjang) naik bergantian → animasi appear hero. */
+.ld { position: fixed; inset: 0; z-index: 9000; pointer-events: auto; }
+.ld.is-gone { display: none; }
+.ld-bg { position: absolute; inset: 0; overflow: hidden; }
+.ld-bg i { position: absolute; top: 0; height: 100%; background: rgb(11, 11, 11); transform: skewX(-35.7deg);
+  transition: transform .9s cubic-bezier(.7, 0, .2, 1); }
+.ld.is-out .ld-bg i { transform: translateY(-105%) skewX(-35.7deg); }
+.ld-ui { position: absolute; inset: 0; zoom: var(--z, 1); color: #fff; font-family: "Geist", "Helvetica Neue", sans-serif;
+  transition: opacity .35s ease, filter .35s ease; }
+.ld.is-clear .ld-ui { opacity: 0; filter: blur(6px); }
+.ld-wait, .ld-desc { position: absolute; margin: 0; font-size: 20px; font-weight: 400; line-height: 1.4; letter-spacing: -.01em; white-space: nowrap; }
+.ld-wait { left: 40px; bottom: calc(50% + 32px); }
+.ld-desc { left: calc(100% - 300px); top: calc(50% + 194px); font-variant-numeric: tabular-nums; }
+.ld-segs { position: absolute; right: 40px; bottom: calc(50% + 24px); width: 223px; height: 32px; overflow: visible; }
+.ld-segs polygon { fill: transparent; stroke: rgba(255, 255, 255, .14); stroke-width: 1; }
+.ld-segs polygon.is-fill { animation: ld-blink .24s steps(1, end) infinite; }
+.ld-segs polygon.is-on { fill: #00F5D0; stroke: #00F5D0; animation: ld-pop .36s steps(1, end); }
+.ld.is-done .ld-segs polygon { animation: ld-pop .5s steps(1, end); }
+@keyframes ld-blink { 0% { fill: #00F5D0; stroke: #00F5D0; } 50% { fill: transparent; stroke: rgba(255, 255, 255, .14); } }
+@keyframes ld-pop { 0% { fill: #fff; stroke: #fff; } 25% { fill: transparent; } 50% { fill: #fff; stroke: #fff; } 75% { fill: #00F5D0; } }
+.ld-line { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(255, 255, 255, .14); }
+.ld-line b { position: absolute; left: 0; top: -.5px; height: 2px; width: 100%; background: #fff; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+.ld-pct { position: absolute; left: 40px; bottom: 40px; margin: 0; font: 400 240px/0.9 "SCHABO", "Anton", Impact, sans-serif; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+
+/* Appear hero setelah loader: mobil zoom-out & terang, SILVER/ARROWS naik per huruf dari balik mask, nav & kartu fade-up */
+.hl-ch { display: inline-block; }
+html.hero-pre .hero-canvas { scale: 1.08; filter: brightness(.35); }
+html.hero-pre .hero-secition > .hero-move:not(.hero-races) { clip-path: inset(-20% -6% 0 -6%); }
+html.hero-pre .hl-ch { translate: 0 110%; }
+html.hero-pre .site-nav > .group-2, html.hero-pre .site-nav > .frame-2095586474 { opacity: 0; translate: 0 -14px; }
+html.hero-pre .hero-secition > .hero-races { opacity: 0 !important; translate: 0 24px; }
+html.hero-anim .hero-canvas { transition: scale 1.8s cubic-bezier(.16, 1, .3, 1), filter 1.4s ease; }
+html.hero-anim .hero-secition > .hero-move:not(.hero-races) { clip-path: inset(-20% -6% 0 -6%); }
+html.hero-anim .hl-ch { transition: translate 1s cubic-bezier(.16, 1, .3, 1) var(--d, 0s); }
+html.hero-anim .site-nav > .group-2, html.hero-anim .site-nav > .frame-2095586474 { transition: opacity .8s ease var(--d, .9s), translate .8s cubic-bezier(.16, 1, .3, 1) var(--d, .9s); }
+html.hero-anim .site-nav > .frame-2095586474 { --d: 1s; }
+html.hero-anim .hero-secition > .hero-races { transition: opacity .8s ease 1.1s, translate .9s cubic-bezier(.16, 1, .3, 1) 1.1s; }
+@media (prefers-reduced-motion: reduce) {
+  .ld-bg i { transition: none; }
+  .ld.is-out { opacity: 0; transition: opacity .4s ease; }
+  .ld.is-out .ld-bg i { transform: skewX(-35.7deg); }
+  html.hero-pre .hl-ch, html.hero-pre .hero-canvas { translate: none; scale: none; filter: none; }
+}
