@@ -52,7 +52,7 @@ const ZM = () => window.__amgZ || 1;
   addEventListener('resize', onResize);
 
   // progres
-  const imgs = [...document.images];
+  const imgs = [...document.images].filter(im => im.loading !== 'lazy');   // hanya gambar hero/nav; sisanya lazy (dimuat di latar)
   let imgDone = 0, fontsDone = 0;
   imgs.forEach(im => {
     if (im.complete) { imgDone++; return; }
@@ -124,6 +124,17 @@ const ZM = () => window.__amgZ || 1;
     line.style.setProperty('--p', (disp / 100).toFixed(4));
     if (p >= 100) exit(); else requestAnimationFrame(tick);
   }
+  // gambar lazy (di bawah hero) dimuat bertahap di latar setelah halaman tampil: pembukaan pertama ringan, tapi gambar
+  // sudah siap sebelum user sampai di section-nya (6 sekaligus, batch berikutnya setelah batch sebelumnya selesai)
+  function warmUp() {
+    const rest = [...document.images].filter(im => im.loading === 'lazy' && !im.complete);
+    const next = () => {
+      const batch = rest.splice(0, 6); if (!batch.length) return;
+      Promise.all(batch.map(im => new Promise(r => { if (im.complete) return r(); im.addEventListener('load', r, { once: true }); im.addEventListener('error', r, { once: true }); im.loading = 'eager'; })))
+        .then(() => (window.requestIdleCallback || setTimeout)(next));
+    };
+    setTimeout(next, 1200);
+  }
   async function exit() {
     sideMeasures.forEach(m => m());                                    // ukur ulang lebar teks (font sudah ter-load)
     ld.classList.add('is-done');                                       // semua jajargenjang berkedip
@@ -134,6 +145,7 @@ const ZM = () => window.__amgZ || 1;
     await wait(reduced ? 360 : 820 + (N - 1) * STAG * 1000 - 180);
     root.classList.remove('is-loading');
     removeEventListener('resize', onResize);
+    warmUp();
     if (reduced) { root.classList.remove('hero-pre'); restore.forEach(f => f && f()); ld.classList.add('is-gone'); return; }
     root.classList.add('hero-anim');                                   // appear hero
     requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('hero-pre')));
@@ -705,7 +717,7 @@ try { localStorage.removeItem('rc-cfg'); } catch (e) {}   /* panel kontrol dihap
 
 /* Hero image sequence: 301 frame diputar sesuai scroll */
 (() => {
-  const FRAMES = 301, EXT = '.webp';                  // sequence HD (301 frame)
+  const FRAMES = 301, EXT = '.avif';                  // sequence HD (301 frame)
   // dicoba berurutan sampai frame pertama ketemu
   const CANDIDATES = ['frame/', 'assets/frame/', 'assets/hero-sequence/'];
   const pin = document.querySelector('.hero-pin');
@@ -740,7 +752,7 @@ try { localStorage.removeItem('rc-cfg'); } catch (e) {}   /* panel kontrol dihap
   function findBase(k) {
     if (k >= CANDIDATES.length) {
       HL.done = HL.total;                               // loader tidak menunggu frame yang tidak ada
-      showError('Frame image sequence tidak ditemukan. Pastikan file frame_0001.webp ... frame_0301.webp ada di folder frame/ (sejajar dengan index.html).');
+      showError('Frame image sequence tidak ditemukan. Pastikan file frame_0001.avif ... frame_0301.avif ada di folder frame/ (sejajar dengan index.html).');
       return;
     }
     const test = new Image();
@@ -841,10 +853,13 @@ try { localStorage.removeItem('rc-cfg'); } catch (e) {}   /* panel kontrol dihap
   const L = stage.querySelector('.st-left'), R = stage.querySelector('.st-right');
   const v1 = stage.querySelector('.st-v1'), v2 = stage.querySelector('.st-v2');
   const N = 180, frames = [];
-  for (let i = 1; i <= N; i++) { const im = new Image(); im.decoding = 'async'; im.src = `helmet/frame_${String(i).padStart(4, '0')}.webp`; frames.push(im); }
+  // frame helmet dimuat saat section mendekat (bukan saat halaman dibuka, supaya tidak berebut dengan frame hero)
+  const loadFrames = () => { if (frames.length) return; for (let i = 1; i <= N; i++) { const im = new Image(); im.decoding = 'async'; im.src = `helmet/frame_${String(i).padStart(4, '0')}.avif`; frames.push(im); } frames[0].onload = () => render(cur); };
+  const fio = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { fio.disconnect(); loadFrames(); } }, { rootMargin: '2500px 0px' });
+  fio.observe(sec);
   let lastFrame = -1;
   function draw(i) {
-    for (let k = i; k >= 0; k--) { const im = frames[k]; if (im.complete && im.naturalWidth) { if (k !== lastFrame) { g.drawImage(im, 0, 0, 1280, 720); lastFrame = k; } return; } }
+    for (let k = i; k >= 0; k--) { const im = frames[k]; if (im && im.complete && im.naturalWidth) { if (k !== lastFrame) { g.drawImage(im, 0, 0, 1280, 720); lastFrame = k; } return; } }
   }
   const clamp = v => Math.min(1, Math.max(0, v));
   const seg = (p, a, b) => clamp((p - a) / (b - a));
@@ -948,7 +963,6 @@ try { localStorage.removeItem('rc-cfg'); } catch (e) {}   /* panel kontrol dihap
     [v1, v2].forEach(el => { el.style.clipPath = 'none'; el.classList.add('is-done'); });
     return;
   }
-  frames[0].onload = () => render(cur);
   alignCanvas();
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', () => { alignCanvas(); onScroll(); });
@@ -1453,14 +1467,13 @@ try { localStorage.removeItem('rc-cfg'); } catch (e) {}   /* panel kontrol dihap
   ];
   // sementara (belum ada image sequence putaran setir): sudut setir per fitur
   // kemiringan setir per fitur (diukur dari video; aset setir tunggal, tanpa image sequence)
-  // feedback: setir tidak mengecil/bergeser – tetap menumpuk tepat di setir foto kokpit (posisi & ukuran intro), per fitur hanya miringnya
-  // sizing guide Figma (Steering.html): setir 758.7×450 berpusat di (720, 450) → dari kotak dasar 674×400 di (383, 128):
-  // geser 122px ke bawah, skala 1.1254. Ukuran sama di state 1 (kokpit) dan state 2 (fitur)
-  const WHEEL = 'translateY(122px) scale(1.1254)';
-  const POSE = [-27, -8, 2, 12, 18].map(a => `translateY(122px) rotate(${a}deg) scale(1.1254)`);
-  const COCKPIT = 'assets/7c79d5f20fa9.jpg';   // aset State 1 (Figma sizing guide Steering): kokpit 1440×900, setir di foto pas dengan setir overlay
+  // ukuran dari video (diukur per piksel, 1440×900): state 1 setir ±874×519 berpusat (720, 468) → kotak dasar 674×400 di
+  // (383, 128) digeser 140px & skala 1.2967; state 2 kembali ke kotak dasar (720, 328) lalu miring per fitur
+  const WHEEL = 'translateY(var(--swy, 140px)) scale(calc(1.2967 * var(--swk, 1)))';
+  const POSE = [-27, -8, 2, 12, 18].map(a => `rotate(${a}deg)`);   // video state 2: kotak Figma 674×400 berpusat (720, 328)
+  const COCKPIT = 'assets/7c79d5f20fa9.avif';   // aset State 1 (Figma sizing guide Steering): kokpit 1440×900, setir di foto pas dengan setir overlay
   const wheel = $('[class^="magnific-generate-gambar-setirnya"]'); wheel.classList.add('sw-wheel');
-  wheel.src = 'assets/2f72531108af.webp';   // aset setir baru (transparan)
+  wheel.src = 'assets/2f72531108af.avif';   // aset setir baru (transparan)
   const ref = $('.overtake-button-button-ot'), rcs = getComputedStyle(ref);
   // judul 5 fitur dalam satu baris (carousel)
   const track = document.createElement('div'); track.className = 'sw-track sw-fade';
@@ -1522,7 +1535,14 @@ try { localStorage.removeItem('rc-cfg'); } catch (e) {}   /* panel kontrol dihap
   });
   // cincin + label dalam bingkai 900px yang diskalakan agar muat tinggi section (layar besar: dulu terpotong atas/bawah)
   const ringWrap = document.createElement('div'); ringWrap.className = 'sw-ringwrap'; sec.appendChild(ringWrap); ringWrap.append(ring, hint, pct);
-  const fitRing = () => ringWrap.style.setProperty('--swk', Math.min(1, (sec.offsetHeight - 40) / 900).toFixed(4));
+  // seluruh komposisi state 1 (cincin, setir, kokpit) diskalakan k dari pusat section → layar pendek (mis. 1920×1080 = tinggi
+  // 810px desain) tetap sama seperti video: setir 18px·k di bawah pusat cincin, lebar 874px·k
+  const fitRing = () => {
+    const H = sec.offsetHeight, k = Math.min(1, H / 900), yc = H / 2 + 18 * k;
+    sec.style.setProperty('--swk', k.toFixed(4));
+    sec.style.setProperty('--swy', (yc - 328).toFixed(1) + 'px');      // pusat kotak dasar setir di y 328
+    sec.style.setProperty('--scy', (yc - 450).toFixed(1) + 'px');      // pusat setir di foto kokpit di y 450
+  };
   fitRing(); addEventListener('resize', fitRing);
   // alur (video): masuk & terkunci → cincin 0→100% (3 dtk) → cincin hilang → kokpit blur & memudar (setir diam) → setir naik ke
   // tengah (ukuran sama, tanpa putar) → setir miring ke pose fitur 01 + judul/konten → fitur per scroll, dua arah
@@ -1591,7 +1611,7 @@ window.__amgSeq = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
   let loaded = false, on = false, raf = 0, t0 = 0;
   const load = () => {
     if (loaded) return; loaded = true;
-    for (let i = 1; i <= n; i++) { const im = new Image(); im.decoding = 'async'; im.src = `${dir}/frame_${String(i).padStart(4, '0')}.webp`; frames.push(im); }
+    for (let i = 1; i <= n; i++) { const im = new Image(); im.decoding = 'async'; im.src = `${dir}/frame_${String(i).padStart(4, '0')}.avif`; frames.push(im); }
     frames[0].onload = () => { draw(want); c.style.visibility = ''; img.style.visibility = 'hidden'; };
     frames.forEach((im, k) => { if (k) im.onload = () => { if (k === want && !on) draw(k); }; });
   };
@@ -1616,9 +1636,10 @@ window.__amgSeq = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
   const restart = () => { t0 = performance.now(); };          // putar ulang dari frame awal (tetap berjalan)
   const stop = () => { on = false; cancelAnimationFrame(raf); };
   new IntersectionObserver(es => es.forEach(e => e.isIntersecting && load()), { rootMargin: '1500px 0px' }).observe(img);
-  new IntersectionObserver(es => es.forEach(e => (e.isIntersecting ? (c.dataset.auto && play()) : stop())), { rootMargin: '200px 0px' }).observe(img.parentElement);
+  let vis = false;                                           // putar otomatis hanya selama terlihat (frame tidak dimuat saat halaman dibuka)
+  new IntersectionObserver(es => es.forEach(e => { vis = e.isIntersecting; vis ? (c.dataset.auto && play()) : stop(); }), { rootMargin: '200px 0px' }).observe(img.parentElement);
   // frame(i): tampilkan frame tertentu (mode scrub, tanpa putar otomatis)
-  return { canvas: c, play: () => { c.dataset.auto = 1; play(); }, stop, load, restart, frame: i => { want = Math.max(0, Math.min(n - 1, i)); draw(want); } };
+  return { canvas: c, play: () => { c.dataset.auto = 1; if (vis) play(); }, stop, load, restart, ready: i => ok(frames[i]), frame: i => { want = Math.max(0, Math.min(n - 1, i)); draw(want); } };
 };
 
 /* ===== Aero-12: masuk → mobil mengecil ke posisinya → judul → tulisan tangan → gauge → 5 nilai step per scroll ===== */
@@ -1858,7 +1879,30 @@ window.__amgSeq = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
   const hands = window.__amgHand($('.join-our-community'), 'jc-hand', [[0, .4], [.35, .55]]);
   const at = (e, d) => { if (!e) return; e.style.setProperty('--d', d + 's'); e.classList.add('is-in'); };
   let played = false;
-  const play = () => { played = true; at(push, 0); at(move, 0.2); hands.forEach(h => setTimeout(() => h.classList.add('is-in'), 550)); at(news, 1.1); at(form, 1.25); };
+  // PUSHING di belakang mobil: mask dari frame terakhir sequence (latar frame rata luminance 13). Per kolom dicari tepi atas
+  // mobil; teks hanya terlihat di atas tepi itu, jadi bodi & sayap mobil menutupi huruf seperti di video
+  const maskPush = () => {
+    if (!push || push.dataset.mask) return;
+    if (!seq.ready(179)) return void setTimeout(maskPush, 250);   // frame terakhir belum dimuat
+    seq.frame(179);
+    try {
+      const W = 720, H = 600, cs = getComputedStyle(car), k = parseFloat(cs.width) / car.width;   // mask 1/2 resolusi section
+      const ox = parseFloat(cs.left), oy = parseFloat(cs.top), src = car.getContext('2d').getImageData(0, 0, car.width, car.height).data;
+      const lum = (x, y) => { const i = (y * car.width + x) * 4; return (src[i] + src[i + 1] + src[i + 2]) / 3; };
+      const m = document.createElement('canvas'); m.width = W; m.height = H; const g = m.getContext('2d'); g.fillStyle = '#000';
+      for (let X = 0; X < W; X++) {
+        const x = Math.round((X * 2 - ox) / k); let top = H;
+        if (x >= 0 && x < car.width) for (let Y = 0; Y < H; Y++) {
+          const y = Math.round((Y * 2 - oy) / k); if (y < 0 || y >= car.height - 1) continue;
+          if (Math.abs(lum(x, y) - 13) > 3 && Math.abs(lum(x, y + 1) - 13) > 3) { top = Y; break; }
+        }
+        g.fillRect(X, 0, 1, top);
+      }
+      const url = `url(${m.toDataURL()}) ${-push.offsetLeft}px ${-push.offsetTop}px / 1440px 1200px no-repeat`;
+      push.style.cssText += `;-webkit-mask:${url};mask:${url}`; push.dataset.mask = 1;
+    } catch (e) {}                                     // gagal (mis. file://): tetap pakai mask CSS gambar Figma
+  };
+  const play = () => { maskPush(); played = true; at(push, 0); at(move, 0.2); hands.forEach(h => setTimeout(() => h.classList.add('is-in'), 550)); at(news, 1.1); at(form, 1.25); };
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduced || sec.getBoundingClientRect().top < innerHeight * 0.2) { seq.load(); seq.frame(179); play(); [foot, foot2].forEach(e => at(e, 0)); return; }
   sec.classList.add('jc-ready');
@@ -1978,13 +2022,13 @@ window.__amgSeq = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
   }));
 })();
 
-/* Footer (feedback 3/12): hover link teks → huruf dissolve blur, muncul lagi dari kanan ke kiri sampai utuh */
+/* Link teks (footer + menu): hover → huruf dissolve blur, muncul lagi dari kiri ke kanan sampai utuh (feedback: arah dibalik) */
 (() => {
-  const links = document.querySelectorAll('.option-6 .subscribe, .option-6 .frame-2095586584 > h5, .option-6 .frame-2095586438 > div > div > h5');
+  const links = document.querySelectorAll('.option-6 .subscribe, .option-6 .frame-2095586584 > h5, .option-6 .frame-2095586438 > div > div > h5, .nm-list a');
   links.forEach(el => {
-    const t = el.textContent, n = t.length;
+    const t = el.textContent;
     el.setAttribute('aria-label', t.trim());
-    el.innerHTML = [...t].map((ch, i) => `<span class="lk-c" aria-hidden="true" style="--r:${n - 1 - i}">${ch}</span>`).join('');
+    el.innerHTML = [...t].map((ch, i) => `<span class="lk-c" aria-hidden="true" style="--r:${i}">${ch}</span>`).join('');
     el.classList.add('ft-link');
     el.addEventListener('mouseenter', () => { el.classList.remove('lk-play'); void el.offsetWidth; el.classList.add('lk-play'); });
   });
