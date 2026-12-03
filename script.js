@@ -18,16 +18,23 @@ const ZM = () => window.__amgZ || 1;
   addEventListener('scroll', () => { if (loading() && scrollY) scrollTo(0, 0); });
 
   // SILVER & ARROWS dipecah per huruf untuk animasi appear (teks asli dikembalikan setelahnya → kerning tetap)
-  const split = (el, d0) => {
-    if (!el) return null;
+  // feedback: huruf masuk dari samping sesuai posisinya (SILVER dari kanan, ARROWS dari kiri) dari balik mask kotak teksnya;
+  // huruf terdepan bergerak duluan supaya tidak saling tumpuk
+  const sideMeasures = [];
+  const split = (el, box, d0, fromRight) => {
+    if (!el || !box) return null;
     const t = el.textContent; el.textContent = '';
+    const n = t.length;
     [...t].forEach((ch, i) => {
       const s = document.createElement('span'); s.className = 'hl-ch'; s.textContent = ch;
-      s.style.setProperty('--d', (d0 + i * 0.05).toFixed(2) + 's'); el.appendChild(s);
+      s.style.setProperty('--d', (d0 + (fromRight ? i : n - 1 - i) * 0.06).toFixed(2) + 's'); el.appendChild(s);
     });
-    return () => { el.textContent = t; };
+    const measure = () => box.style.setProperty('--w', (fromRight ? 1 : -1) * Math.ceil(box.offsetWidth + 8) + 'px');
+    measure(); sideMeasures.push(measure);
+    return () => { el.textContent = t; box.style.removeProperty('--w'); };
   };
-  const restore = [split(document.querySelector('.april-16th__j8ctig'), 0.2), split(document.querySelector('.saudi-arabia'), 0.35)];
+  const silver = document.querySelector('.april-16th'), arrows = document.querySelector('.saudi-arabia');
+  const restore = [split(silver && silver.querySelector('.april-16th__j8ctig'), silver, 0.2, true), split(arrows, arrows, 0.35, false)];
 
   // latar loader = potongan jajargenjang (miring sama dengan indikator: 23px per 32px) yang menutup layar
   const bg = ld.querySelector('.ld-bg'), N = 8, TAN = 23 / 32, STAG = 0.091;
@@ -81,28 +88,39 @@ const ZM = () => window.__amgZ || 1;
   ];
   let fi = Math.floor(Math.random() * FACTS.length);
   desc.textContent = FACTS[fi];
-  const factT = setInterval(() => {
+  const nextFact = () => {                                           // fakta baru tiap satu jajargenjang selesai
     desc.classList.add('is-swap');
     setTimeout(() => { fi = (fi + 1 + Math.floor(Math.random() * (FACTS.length - 1))) % FACTS.length; desc.textContent = FACTS[fi]; desc.classList.remove('is-swap'); }, 400);
-  }, 3200);
-  let shown = 0, lastPct = -1;
+  };
+  // jajargenjang berjalan kiri → kanan: item k berkedip 3× (SEG ms) lalu menyala, baru item berikutnya mulai.
+  // Item baru selesai di akhir satu siklus kedip setelah loading asli mencapai 20(k+1)%; persen tampil sinkron dengan item.
+  const SEG = 800;
+  let shown = 0, lastPct = -1, seg = 0, segT = 0, segEnd = 0;
   function tick() {
-    const a = actual(), target = a * 100, gap = target - shown;
-    if (gap > 0) shown += Math.min(gap, Math.max(0.23, gap * 0.092), 1.23);   // maks 1,23% per frame → minimal ±1,3 dtk (feedback: 30% lebih lambat)
-    const p = shown >= 99.95 ? 100 : Math.floor(shown);
+    const now = performance.now(), real = actual() * 100;
+    if (seg < polys.length) {
+      const g = polys[seg];
+      if (!segT) { segT = now; segEnd = now + SEG; g.classList.add('is-fill'); }
+      if (now >= segEnd) {
+        if (real >= 20 * (seg + 1)) {
+          g.classList.remove('is-fill'); g.classList.add('is-on');
+          seg++; segT = 0;
+          if (seg < polys.length) nextFact();
+        } else segEnd += SEG;                                          // loading belum sampai: kedip satu siklus lagi
+      }
+    }
+    const segP = seg >= polys.length ? 100 : 20 * seg + 20 * Math.min(1, (now - segT) / SEG);
+    shown = Math.max(shown, Math.min(real, segP));
+    const p = seg >= polys.length ? 100 : Math.min(99, Math.floor(shown));
     if (p !== lastPct) { pctEl.textContent = p; lastPct = p; }
-    line.style.setProperty('--p', (shown / 100).toFixed(4));
-    polys.forEach((g, k) => {
-      const on = p >= 20 * (k + 1), fill = !on && p >= 20 * k;
-      if (g.classList.contains('is-on') !== on) g.classList.toggle('is-on', on);
-      if (g.classList.contains('is-fill') !== fill) g.classList.toggle('is-fill', fill);
-    });
+    line.style.setProperty('--p', (p >= 100 ? 1 : shown / 100).toFixed(4));
     if (p >= 100) exit(); else requestAnimationFrame(tick);
   }
   async function exit() {
+    sideMeasures.forEach(m => m());                                    // ukur ulang lebar teks (font sudah ter-load)
     ld.classList.add('is-done');                                       // semua jajargenjang berkedip
     await wait(780);
-    clearInterval(factT); ld.classList.add('is-clear');                // konten loader hilang
+    ld.classList.add('is-clear');                // konten loader hilang
     await wait(520);
     ld.classList.add('is-out');                                        // potongan jajargenjang naik bergantian
     await wait(reduced ? 520 : 1170 + (N - 1) * STAG * 1000 - 260);
