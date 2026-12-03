@@ -618,9 +618,9 @@ try { Object.assign(window.RC_CFG, JSON.parse(localStorage.getItem('rc-cfg') || 
   onScroll();
 })();
 
-/* Hero image sequence: 240 frame diputar sesuai scroll */
+/* Hero image sequence: 301 frame diputar sesuai scroll */
 (() => {
-  const FRAMES = 240, EXT = '.webp';
+  const FRAMES = 301, EXT = '.webp';                  // sequence HD (301 frame)
   // dicoba berurutan sampai frame pertama ketemu
   const CANDIDATES = ['frame/', 'assets/frame/', 'assets/hero-sequence/'];
   const pin = document.querySelector('.hero-pin');
@@ -648,7 +648,7 @@ try { Object.assign(window.RC_CFG, JSON.parse(localStorage.getItem('rc-cfg') || 
 
   function findBase(k) {
     if (k >= CANDIDATES.length) {
-      showError('Frame image sequence tidak ditemukan. Pastikan file frame_0001.webp ... frame_0240.webp ada di folder frame/ (sejajar dengan index.html).');
+      showError('Frame image sequence tidak ditemukan. Pastikan file frame_0001.webp ... frame_0301.webp ada di folder frame/ (sejajar dengan index.html).');
       return;
     }
     const test = new Image();
@@ -1439,7 +1439,8 @@ try { Object.assign(window.RC_CFG, JSON.parse(localStorage.getItem('rc-cfg') || 
 /* ===== Image sequence berulang (Aero: aero/, footer: footer/) — canvas menggantikan <img>, frame dimuat saat section
    mendekat, diputar terus selama terlihat. xfade > 0: akhir sequence di-crossfade ke awal supaya loop tanpa loncatan ===== */
 window.__amgSeq = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
-  const c = document.createElement('canvas'); c.className = img.className; c.width = 1280; c.height = 720;
+  // resolusi canvas = frame HD 1920×1080 (ukuran tampil tetap dari CSS)
+  const c = document.createElement('canvas'); c.className = img.className; c.width = 1920; c.height = 1080;
   c.setAttribute('aria-hidden', 'true'); img.after(c); c.style.visibility = 'hidden';
   const g = c.getContext('2d'), frames = [];
   let loaded = false, on = false, raf = 0, t0 = 0;
@@ -1455,9 +1456,9 @@ window.__amgSeq = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
   function draw(i) {
     if (!ok(frames[i])) i = last; else last = i;
     if (!ok(frames[i])) return;
-    g.globalAlpha = 1; g.drawImage(frames[i], 0, 0, 1280, 720);
+    g.globalAlpha = 1; g.drawImage(frames[i], 0, 0, c.width, c.height);
     const k = i - (n - xfade);                                // frame ujung → campur dengan frame awal
-    if (xfade && k >= 0 && ok(frames[k])) { g.globalAlpha = (k + 1) / (xfade + 1); g.drawImage(frames[k], 0, 0, 1280, 720); }
+    if (xfade && k >= 0 && ok(frames[k])) { g.globalAlpha = (k + 1) / (xfade + 1); g.drawImage(frames[k], 0, 0, c.width, c.height); }
   }
   const span = n - xfade;                                     // panjang loop setelah crossfade
   function tick(t) {
