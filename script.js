@@ -72,7 +72,7 @@ const ZM = () => window.__amgZ || 1;
   const FACTS = [
     'Eight consecutive Constructors’ titles, from 2014 to 2021.',
     'The "Silver Arrows" name dates back to Mercedes’ racing cars of 1934.',
-    'The chassis is built in Brackley; the power unit in Brixworth.',
+    'The chassis is built in Brackley, and the power unit in Brixworth.',
     'A good pit stop changes four tyres in around two seconds.',
     'Drivers can lose up to 3 kg of body fluid in a hot race.',
     'Under heavy braking, drivers feel more than 5G.',
@@ -1467,9 +1467,9 @@ try { Object.assign(window.RC_CFG, JSON.parse(localStorage.getItem('rc-cfg') || 
   const FEAT = [
     ['Overtake Button (Button [OT])', 'The adrenaline switch boosts the hybrid engine’s power, giving extra energy for swift maneuvers and confident overtaking during competition.'],
     ['Differential Dials (Rotary Switches)', 'Cornering calibration thumbwheels let drivers adjust power between rear wheels, customizing stability during turns.'],
-    ['Brake Balance Toggle (BBAL +/-)', 'Stopping power distribution adjusts front or rear brake grip, preventing lock-ups during high-speed to tight chicane transitions.'],
-    ['Central LED Display (PU508 Screen)', 'The digital dashboard shows live telemetry, gear shifts, lap-time deltas, and engine temperatures in the driver’s view.'],
-    ['Engine Mode Dial (RT Switch)', 'The strategy dial switches engine maps for qualifying, race, or energy-saving modes, tuning power delivery to the moment.']
+    ['Brake Balance Toggle (BBAL ±)', 'Stopping power distribution adjusts front or rear brake grip, preventing lockups during high speed to tight chicane transitions.'],
+    ['Central LED Display (PU508 Screen)', 'The digital dashboard shows live telemetry, gear shifts, lap time deltas, and engine temperatures in the driver’s view.'],
+    ['Engine Mode Dial (RT Switch)', 'The strategy dial switches engine maps for qualifying, race, or energy saving modes, tuning power delivery to the moment.']
   ];
   // sementara (belum ada image sequence putaran setir): sudut setir per fitur
   // kemiringan setir per fitur (diukur dari video; aset setir tunggal, tanpa image sequence)

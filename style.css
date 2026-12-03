@@ -1933,7 +1933,7 @@ html.is-scaled .option-5 { height: calc(100vh / var(--z)); min-height: 0; }
 .ld-desc { left: calc(100% - 300px); top: calc(50% + 194px); width: 260px; white-space: normal; transition: opacity .4s ease; }
 .ld-desc.is-swap { opacity: 0; }
 .ld-segs { position: absolute; right: 40px; bottom: calc(50% + 24px); width: 263px; height: 32px; overflow: visible;
-  filter: drop-shadow(0 0 4px rgba(0, 245, 208, .45)) drop-shadow(0 0 12px rgba(0, 245, 208, .22)); }   /* glow neon subtle (ikut kedip krn dari alpha item) */
+  filter: drop-shadow(0 0 5px rgba(0, 245, 208, .7)) drop-shadow(0 0 16px rgba(0, 245, 208, .4)); }   /* glow neon (ikut kedip krn dari alpha item) */
 .ld-segs polygon { fill: transparent; stroke: rgba(255, 255, 255, .14); stroke-width: 1; }
 .ld-segs polygon.is-fill, .ld-segs polygon.is-on { fill: #00F5D0; stroke: #00F5D0; }
 /* kedip = hanya opacity (warna tetap neon), seperti lampu start di sirkuit */
