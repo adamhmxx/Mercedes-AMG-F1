@@ -250,7 +250,7 @@ try { Object.assign(window.RC_CFG, JSON.parse(localStorage.getItem('rc-cfg') || 
   // PNG 308x308: ban ada di x 68-239, y 46-218 -> poros (153.5, 132); sisanya bayangan bawaan (dipotong lewat CSS)
   const origin = `${(153.5 / 308 * 100).toFixed(2)}% ${(132 / 308 * 100).toFixed(2)}%`;
   const TIRE_RATIO = 172 / 308;                        // diameter ban yang terlihat / lebar PNG
-  const WHEEL_END = 1.95, LINE_DUR = 0.7;             // detik: roda selesai, garis memanjang (video)
+  const WHEEL_END = 1.56, LINE_DUR = 0.7;             // detik: roda selesai, garis memanjang (video)
   const tcs = getComputedStyle(tire);
   const wheel = document.createElement('div');         // pembungkus: skala; gambar ban: rotasi di porosnya
   wheel.className = 'pi-wheel-wrap pi-wheel';
@@ -392,10 +392,9 @@ try { Object.assign(window.RC_CFG, JSON.parse(localStorage.getItem('rc-cfg') || 
     // Fase 3: kartu race masuk dari kanan, lalu hover aktif (dipicu scroll berikutnya)
     if (deck && cards.length) {
       await waitScrollDown();
-      await focusAndLock(cards[0], 122, 0, true);      // bagian atas kartu ~158px dari atas layar (union mulai 36px di bawah frame)
-      await wait(0.6);                                  // jeda singkat sebelum kartu masuk (video)
-      deck.classList.add('rc-play');
-      await wait((cards.length - 1) * +RC_CFG.enterStagger + +RC_CFG.enterDur);
+      deck.classList.add('rc-play');                    // feedback: tanpa jeda – kartu langsung masuk begitu user scroll
+      await Promise.all([focusAndLock(cards[0], 122, 0, true),   // bagian atas kartu ~158px dari atas layar
+        wait((cards.length - 1) * +RC_CFG.enterStagger + +RC_CFG.enterDur)]);
       deck.classList.add('rc-live');
       unlock();
     }
@@ -835,7 +834,7 @@ try { Object.assign(window.RC_CFG, JSON.parse(localStorage.getItem('rc-cfg') || 
     let fade = 1;
     if (p >= 1) heroDone = true;
     else if (heroDone && p <= 0) heroDone = false;
-    else if (heroDone) { const t = Math.min(1, (1 - p) / 0.18); fade = t * t * (3 - 2 * t); p = 0; }
+    else if (heroDone) p = 0;                         // feedback: kembali dari podium langsung state awal (tanpa dissolve)
     const showFade = heroDone && fade < 1 ? fade : 1;
     if (canvas.__fade !== showFade) { canvas.style.opacity = showFade === 1 ? '' : showFade.toFixed(3); canvas.__fade = showFade; }
 
@@ -1310,12 +1309,15 @@ try { Object.assign(window.RC_CFG, JSON.parse(localStorage.getItem('rc-cfg') || 
   // highlight tiap bagian (feedback: bentuk harus persis bagian mobil, bukan poligon Figma): siluet bagian diambil dari
   // video (cincin glow saat menyala) → gambar putih per bagian; glow = pita lembut di tepi siluet (filter SVG #hl-glow)
   // [scanner, gambar, kiri, atas, lebar, tinggi] dalam koordinat section (px)
-  const PARTS = [['.scanner', 1, 528.2, 366.7, 411, 200], ['.scanner-2', 2, 491.6, 989.6, 237, 777],
-    ['.scanner-3', 3, 817.6, 1333.1, 155, 408], ['.scanner-4', 4, 524.7, 1835.9, 408, 212]];
+  // feedback: potongan (masking) highlight mengikuti bentuk "Front Line" tiap Scanner di Figma (Anatomy, node 2337:574)
+  const PARTS = [['.scanner', 'assets/30cecb891615.svg', 534.03, 373.77, 393.37, 194.27],
+    ['.scanner-2', 'assets/dc64f4aa495b.svg', 500.23, 1024.53, 217.45, 752.98],
+    ['.scanner-3', 'assets/804e6472ef8e.svg', 821.07, 1356.6, 136.92, 403.48],
+    ['.scanner-4', 'assets/2ab3a814458f.svg', 533.91, 1868.5, 384.59, 193.94]];
   function buildHighlights() {
     PARTS.forEach(([q, n, l, t, w, h]) => {
       const sc = sec.querySelector(q); if (!sc || sc.querySelector('.hl-fx')) return;
-      const part = document.createElement('img'); part.className = 'an-part'; part.alt = ''; part.src = `assets/anatomy-part-${n}.png`;
+      const part = document.createElement('img'); part.className = 'an-part'; part.alt = ''; part.src = n;
       part.style.cssText = `left:${(l - sc.offsetLeft).toFixed(1)}px;top:${(t - sc.offsetTop).toFixed(1)}px;width:${w}px;height:${h}px`;
       sc.appendChild(part);
       // 2 lapis: glow dasar (utuh) + glow sorotan yang berputar (mask conic)
@@ -1364,8 +1366,8 @@ try { Object.assign(window.RC_CFG, JSON.parse(localStorage.getItem('rc-cfg') || 
   async function run(start) {
     state = 'active';
     if (!intro) {                                      // pertama kali: judul ditulis, mobil naik, callout 001
-      intro = true; writeTitle();
-      await L.to(stopY(0)); sec.classList.add('an-car'); await L.wait(1.25);
+      intro = true; writeTitle(); sec.classList.add('an-car');   // feedback: mobil langsung naik tanpa jeda
+      await L.to(stopY(0)); await L.wait(0.5);
       idx = 0; playCallout(C[0]); await L.wait(0.9);
     } else await goStep(start);
     for (;;) {

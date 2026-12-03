@@ -25,14 +25,14 @@
       addEventListener('DOMContentLoaded', function () { if (set()) dispatchEvent(new Event('resize')); });
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=20261203g">
+  <link rel="stylesheet" href="style.css?v=20261203h">
 </head>
 <body>
 <div class="ld" role="status" aria-live="polite" aria-label="Loading">
   <div class="ld-bg" aria-hidden="true"></div>
   <div class="ld-ui">
     <p class="ld-wait">Please wait....</p>
-    <svg class="ld-segs" viewBox="0 0 223 32" aria-hidden="true"><polygon points="23,1 63,1 40,31 0,31"/><polygon points="63,1 103,1 80,31 40,31"/><polygon points="103,1 143,1 120,31 80,31"/><polygon points="143,1 183,1 160,31 120,31"/><polygon points="183,1 223,1 200,31 160,31"/></svg>
+    <svg class="ld-segs" viewBox="0 0 263 32" aria-hidden="true"><polygon points="23,1 63,1 40,31 0,31"/><polygon points="73,1 113,1 90,31 50,31"/><polygon points="123,1 163,1 140,31 100,31"/><polygon points="173,1 213,1 190,31 150,31"/><polygon points="223,1 263,1 240,31 200,31"/></svg>
     <div class="ld-line" aria-hidden="true"><b></b></div>
     <p class="ld-desc"></p>
     <p class="ld-pct"><span>0</span>%</p>
@@ -41,9 +41,14 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <defs>
   <filter id="hl-glow" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
-    <feGaussianBlur in="SourceAlpha" stdDeviation="4" result="b"/>
-    <feComponentTransfer in="b" result="ring"><feFuncA type="table" tableValues="0 0.75 1 0.75 0"/></feComponentTransfer>
-    <feFlood flood-color="#fff"/><feComposite in2="ring" operator="in"/>
+    <!-- garis tepi tegas + pendaran lembut di luar bentuk part (Front Line Figma) -->
+    <feGaussianBlur in="SourceAlpha" stdDeviation="1.2" result="e"/>
+    <feComponentTransfer in="e" result="ring"><feFuncA type="table" tableValues="0 1 1 1 0"/></feComponentTransfer>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="12" result="g"/>
+    <feComposite in="g" in2="SourceAlpha" operator="out" result="go"/>
+    <feComponentTransfer in="go" result="halo"><feFuncA type="linear" slope="1.8"/></feComponentTransfer>
+    <feMerge result="m"><feMergeNode in="halo"/><feMergeNode in="ring"/></feMerge>
+    <feFlood flood-color="#fff"/><feComposite in2="m" operator="in"/>
   </filter>
   <filter id="pblur-9315-1618-0" filterUnits="userSpaceOnUse" x="-3" y="-3" width="206" height="7" color-interpolation-filters="sRGB">
     <feImage href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'206'%20height%3D'7'%3E%3ClinearGradient%20id%3D'g'%20gradientUnits%3D'userSpaceOnUse'%20x1%3D'88.65'%20y1%3D'3'%20x2%3D'200.89'%20y2%3D'3'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'%23000'%20stop-opacity%3D'1'%2F%3E%3Cstop%20offset%3D'0'%20stop-color%3D'%23000'%20stop-opacity%3D'1'%2F%3E%3Cstop%20offset%3D'0.25'%20stop-color%3D'%23000'%20stop-opacity%3D'0'%2F%3E%3C%2FlinearGradient%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'url(%23g)'%2F%3E%3C%2Fsvg%3E" x="-3" y="-3" width="206" height="7" preserveAspectRatio="none" result="m0"/>
@@ -1193,7 +1198,6 @@
 </div>
 <div class="frame-2095586378-2">
 <img class="rectangle-19-3" src="assets/4d048ee7f088.svg" alt="Rectangle 19" />
-<img class="rectangle-20-3" src="assets/18242e87004b.svg" alt="Rectangle 20" />
 <img class="rectangle-25-3" src="assets/ae253b343dd0.svg" alt="Rectangle 25" />
 <img class="rectangle-26-3" src="assets/b4f4088db706.svg" alt="Rectangle 26" />
 <img class="rectangle-27-3" src="assets/282e700e4861.svg" alt="Rectangle 27" />
@@ -1526,6 +1530,6 @@
 <div class="cm-panel cm-ui" role="dialog" aria-label="Komentar"><header><b class="cm-total"></b><button type="button" class="cm-copy" title="Salin semua untuk Claude, lalu kosongkan">Copy</button></header><div class="cm-list"></div></div>
 <div class="cm-editor cm-ui" role="dialog" aria-label="Tulis komentar"><button type="button" class="cm-icon cm-remove" title="Hapus komentar" aria-label="Hapus komentar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button><textarea rows="1" placeholder="Tambah komentar…" aria-label="Komentar"></textarea><button type="button" class="cm-icon cm-send" title="Kirim (Enter)" aria-label="Kirim"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div>
 <div class="cm-toast cm-ui" role="status"><span></span><button type="button"></button></div>
-<script src="script.js?v=20261203g"></script>
+<script src="script.js?v=20261203h"></script>
 </body>
 </html>
