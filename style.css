@@ -1865,3 +1865,32 @@ body.cm-on .cm-hint.is-on { display: block; }
 .option-3 .an-outline path { stroke-width: 1; }
 /* Driven: kolom logo rata atas (rumus loop: kolom mulai dari tepi atas area logo) */
 .option-5 .frame-2095586622, .option-5 .frame-2095586624 { align-self: flex-start; }
+/* Statement: gradient pemisah section (feedback) – hitam 100% di tepi section → 0% ke dalam, ikut scroll bersama section
+   (bukan menempel di layar), di atas helmet & teks hanya di batas atas/bawah section */
+.option-2::before, .option-2::after { content: ''; position: absolute; left: 0; right: 0; height: 240px; z-index: 20; pointer-events: none; }
+.option-2::before { top: 0; background: linear-gradient(rgb(11, 11, 11), rgba(11, 11, 11, 0)); }
+.option-2::after { bottom: 0; background: linear-gradient(rgba(11, 11, 11, 0), rgb(11, 11, 11)); }
+/* Teams: gambar latar helmet diturunkan (feedback: George 20%, Kimi 15% dari tinggi gambar) + tepi atas section dibaurkan
+   supaya helmet tidak terlihat terpotong di batas section */
+.frame-2095586364 .magnific-recreate-this-image-with-100-similarity-but-remove-88428-1 { translate: 0 20%; }
+.frame-2095586364 .magnific-recreate-this-image-with-100-similarity-but-remove-88429-1 { translate: 0 15%; }
+.frame-2095586364::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 220px; z-index: 3; pointer-events: none;
+  background: linear-gradient(rgb(11, 11, 11), rgba(11, 11, 11, 0)); }
+/* Steering: garis progres & warna segmen berganti lebih pelan dan halus (feedback); thumbnail = menu fitur, yang aktif disorot */
+.option-4 .sw-progress { transition: width 1.6s cubic-bezier(.45, 0, .2, 1); }
+.option-4 .frame-2095586563 > div { transition: background-color 1.2s ease, border-color 1.2s ease; }
+.option-4 .frame-2095586483 > div { cursor: pointer; opacity: .4; outline: 1px solid transparent; outline-offset: 3px; border-radius: 8px;
+  transition: opacity .6s ease, outline-color .6s ease, transform .6s cubic-bezier(.2, .8, .2, 1); }
+.option-4 .frame-2095586483 > div:hover { opacity: .75; }
+.option-4 .frame-2095586483 > div.is-on { opacity: 1; outline-color: rgba(255, 255, 255, .85); transform: translateY(-4px); }
+.option-4 .frame-2095586483 > div:focus-visible { outline-color: #00F5D0; }
+.option-4.sw-intro .frame-2095586483 > div { cursor: default; }
+/* Aero: image sequence selebar 50vw, tinggi mengikuti rasio 16:9; tetap menempel kanan-bawah seperti sebelumnya (feedback) */
+.nerve-system .ae-asset { left: auto; top: auto; right: -52px; bottom: 39px; width: 50vw; height: calc(50vw * 9 / 16); }
+.nerve-system .ae-asset .rectangle-33 { width: 31% !important; }
+.nerve-system .ae-val { cursor: pointer; }
+.option-4 .sw-wheel { pointer-events: none; }
+.option-4 .frame-2095586483 { z-index: 30 !important; }
+/* Footer: teks newsletter + form pindah ke atas MOVEMENT, rata kanan (tepi kanan 1400 = MOVEMENT); muncul setelah mobil sampai */
+.option-6 [class^="get-weekly-race"] { left: auto !important; right: 40px !important; top: 542px !important; text-align: right !important; }
+.option-6 .frame-2095586580 { left: auto !important; right: 40px !important; top: 620px !important; }
