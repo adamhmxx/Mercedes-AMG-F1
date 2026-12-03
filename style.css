@@ -1365,6 +1365,8 @@ p, h1, h2, h3, h4, h5, h6 { margin: 0; }
   position: absolute; left: 0; top: 11.94px; width: 402px; height: 550px; z-index: 0; pointer-events: none;
   clip-path: path('M276.62 18.59 C278.50 20.53 281.09 21.63 283.80 21.63 L389.98 21.64 C395.51 21.64 399.98 26.11 399.98 31.64 L399.98 516.64 C399.98 522.16 395.51 526.64 389.98 526.64 L282.79 526.63 C280.51 526.63 278.30 527.41 276.53 528.83 L257.85 543.85 C256.07 545.27 253.86 546.05 251.58 546.05 L149.79 546.05 C147.62 546.05 145.50 545.34 143.76 544.02 L123.43 528.65 C121.70 527.33 119.58 526.62 117.40 526.62 L10.00 526.62 C4.48 526.62 0.00 522.14 0.00 516.62 L0.00 31.62 C0.00 26.09 4.48 21.62 10.00 21.62 L117.35 21.62 C119.46 21.62 121.52 20.95 123.23 19.71 L144.89 3.97 C146.60 2.73 148.66 2.06 150.77 2.06 L256.39 2.07 C259.10 2.07 261.69 3.17 263.58 5.11 L276.62 18.59Z');
   backdrop-filter: blur(var(--rc-blur, 24px)); -webkit-backdrop-filter: blur(var(--rc-blur, 24px));
+  /* kaca pekat: kartu di depan menutup rapat kartu di belakangnya (tidak ada tepi/tab yang tembus) */
+  background: linear-gradient(160deg, rgb(24, 26, 26) 0%, rgb(14, 15, 15) 55%, rgb(10, 10, 10) 100%);
 }
 .frame-2095586604 .card-shape { position: absolute; left: 0; top: 11.94px; width: 402px; height: 550px; z-index: 1; overflow: visible; pointer-events: none; }
 .frame-2095586604 .card-shape path { transition: opacity .45s ease; }
