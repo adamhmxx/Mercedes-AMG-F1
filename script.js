@@ -30,7 +30,7 @@ const ZM = () => window.__amgZ || 1;
   const restore = [split(document.querySelector('.april-16th__j8ctig'), 0.2), split(document.querySelector('.saudi-arabia'), 0.35)];
 
   // latar loader = potongan jajargenjang (miring sama dengan indikator: 23px per 32px) yang menutup layar
-  const bg = ld.querySelector('.ld-bg'), N = 8, TAN = 23 / 32, STAG = 0.07;
+  const bg = ld.querySelector('.ld-bg'), N = 8, TAN = 23 / 32, STAG = 0.091;
   function slices() {
     const W = innerWidth, off = innerHeight * TAN, step = (W + off) / N;
     bg.innerHTML = '';
@@ -59,20 +59,36 @@ const ZM = () => window.__amgZ || 1;
   function actual() {
     const H = window.__amgHero || { total: 301, done: 0 }, hd = Math.min(H.done, H.total);
     const tot = H.total + imgs.length + FW, a = (hd + imgDone + fontsDone * FW) / tot;
-    // teks mengikuti persen yang tampil: unit dibagi berurutan font → frame hero → gambar
-    let u = shown / 100 * tot;
-    const f = Math.min(u, fontsDone * FW); u -= f;
-    const h = Math.min(u, hd); u -= h;
-    const m = Math.min(u, imgDone);
-    const text = f < FW ? 'Fonts'
-      : h < H.total ? `Hero sequence ${Math.floor(h)}/${H.total}`
-      : m < imgs.length ? `Images ${Math.floor(m)}/${imgs.length}` : 'Ready';
-    return [performance.now() - t0 > MAX_WAIT ? 1 : a, text];
+    return performance.now() - t0 > MAX_WAIT ? 1 : a;
   }
-  let shown = 0, lastPct = -1, lastText = '';
+  // deskripsi: fakta acak seputar Mercedes-AMG F1 & balapan, bergantian seperti loading screen game
+  const FACTS = [
+    'Eight consecutive Constructors’ titles, from 2014 to 2021.',
+    'The "Silver Arrows" name dates back to Mercedes’ racing cars of 1934.',
+    'The chassis is built in Brackley; the power unit in Brixworth.',
+    'A good pit stop changes four tyres in around two seconds.',
+    'Drivers can lose up to 3 kg of body fluid in a hot race.',
+    'Under heavy braking, drivers feel more than 5G.',
+    'Carbon brake discs can glow above 1,000°C.',
+    'The steering wheel packs over 20 buttons, rotaries and switches.',
+    'DRS opens a flap in the rear wing to cut drag on the straights.',
+    'Downforce pushes the car into the track harder the faster it goes.',
+    'Live telemetry streams from the car to the garage and the factory.',
+    'Lewis Hamilton won six Drivers’ titles with Mercedes.',
+    'Nico Rosberg took the 2016 Drivers’ Championship.',
+    'George Russell’s first Grand Prix win came in São Paulo, 2022.',
+    'Tyre warmers bring the rubber up to temperature before it hits the track.',
+  ];
+  let fi = Math.floor(Math.random() * FACTS.length);
+  desc.textContent = FACTS[fi];
+  const factT = setInterval(() => {
+    desc.classList.add('is-swap');
+    setTimeout(() => { fi = (fi + 1 + Math.floor(Math.random() * (FACTS.length - 1))) % FACTS.length; desc.textContent = FACTS[fi]; desc.classList.remove('is-swap'); }, 400);
+  }, 3200);
+  let shown = 0, lastPct = -1;
   function tick() {
-    const [a, text] = actual(), target = a * 100, gap = target - shown;
-    if (gap > 0) shown += Math.min(gap, Math.max(0.3, gap * 0.12), 1.6);   // maks 1,6% per frame → minimal ±1 dtk
+    const a = actual(), target = a * 100, gap = target - shown;
+    if (gap > 0) shown += Math.min(gap, Math.max(0.23, gap * 0.092), 1.23);   // maks 1,23% per frame → minimal ±1,3 dtk (feedback: 30% lebih lambat)
     const p = shown >= 99.95 ? 100 : Math.floor(shown);
     if (p !== lastPct) { pctEl.textContent = p; lastPct = p; }
     line.style.setProperty('--p', (shown / 100).toFixed(4));
@@ -81,17 +97,15 @@ const ZM = () => window.__amgZ || 1;
       if (g.classList.contains('is-on') !== on) g.classList.toggle('is-on', on);
       if (g.classList.contains('is-fill') !== fill) g.classList.toggle('is-fill', fill);
     });
-    if (text !== lastText) { desc.textContent = text; lastText = text; }
     if (p >= 100) exit(); else requestAnimationFrame(tick);
   }
   async function exit() {
-    desc.textContent = 'Ready';
     ld.classList.add('is-done');                                       // semua jajargenjang berkedip
-    await wait(600);
-    ld.classList.add('is-clear');                                      // konten loader hilang
-    await wait(400);
+    await wait(780);
+    clearInterval(factT); ld.classList.add('is-clear');                // konten loader hilang
+    await wait(520);
     ld.classList.add('is-out');                                        // potongan jajargenjang naik bergantian
-    await wait(reduced ? 400 : 900 + (N - 1) * STAG * 1000 - 200);
+    await wait(reduced ? 520 : 1170 + (N - 1) * STAG * 1000 - 260);
     root.classList.remove('is-loading');
     removeEventListener('resize', onResize);
     if (reduced) { root.classList.remove('hero-pre'); restore.forEach(f => f && f()); ld.classList.add('is-gone'); return; }
