@@ -37,7 +37,7 @@ const ZM = () => window.__amgZ || 1;
   const restore = [split(silver && silver.querySelector('.april-16th__j8ctig'), silver, 0.2, true), split(arrows, arrows, 0.35, false)];
 
   // latar loader = potongan jajargenjang (miring sama dengan indikator: 23px per 32px) yang menutup layar
-  const bg = ld.querySelector('.ld-bg'), N = 8, TAN = 23 / 32, STAG = 0.091;
+  const bg = ld.querySelector('.ld-bg'), N = 8, TAN = 23 / 32, STAG = 0.064;
   function slices() {
     const W = innerWidth, off = innerHeight * TAN, step = (W + off) / N;
     bg.innerHTML = '';
@@ -94,7 +94,7 @@ const ZM = () => window.__amgZ || 1;
   };
   // jajargenjang berjalan kiri → kanan: item k berkedip 3× (SEG ms) lalu menyala, baru item berikutnya mulai.
   // Item baru selesai di akhir satu siklus kedip setelah loading asli mencapai 20(k+1)%; persen tampil sinkron dengan item.
-  const SEG = 800;
+  const SEG = 540;
   let shown = 0, disp = 0, vel = 0, lastT = 0, lastPct = -1, seg = 0, segT = 0, segEnd = 0;
   function tick() {
     const now = performance.now(), real = actual() * 100;
@@ -116,7 +116,7 @@ const ZM = () => window.__amgZ || 1;
     // kecepatan aktual meng-ease ke sana; tidak melewati batas item yang sedang berkedip.
     const dt = Math.min(64, now - (lastT || now)); lastT = now;
     const cap = seg >= polys.length ? 100 : 20 * (seg + 1) - 0.4;
-    const tgtV = Math.min(45, Math.max(1.5, (shown - disp) / 0.6));
+    const tgtV = Math.min(70, Math.max(1.5, (shown - disp) / 0.6));
     vel += (tgtV - vel) * Math.min(1, dt / 260);
     disp = Math.min(cap, disp + vel * dt / 1000);
     const p = disp >= 100 ? 100 : Math.min(99, Math.floor(disp));
@@ -127,11 +127,11 @@ const ZM = () => window.__amgZ || 1;
   async function exit() {
     sideMeasures.forEach(m => m());                                    // ukur ulang lebar teks (font sudah ter-load)
     ld.classList.add('is-done');                                       // semua jajargenjang berkedip
-    await wait(780);
+    await wait(550);
     ld.classList.add('is-clear');                // konten loader hilang
-    await wait(520);
+    await wait(360);
     ld.classList.add('is-out');                                        // potongan jajargenjang naik bergantian
-    await wait(reduced ? 520 : 1170 + (N - 1) * STAG * 1000 - 260);
+    await wait(reduced ? 360 : 820 + (N - 1) * STAG * 1000 - 180);
     root.classList.remove('is-loading');
     removeEventListener('resize', onResize);
     if (reduced) { root.classList.remove('hero-pre'); restore.forEach(f => f && f()); ld.classList.add('is-gone'); return; }

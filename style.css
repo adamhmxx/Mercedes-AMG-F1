@@ -1923,10 +1923,10 @@ html.is-scaled .option-5 { height: calc(100vh / var(--z)); min-height: 0; }
 .ld.is-gone { display: none; }
 .ld-bg { position: absolute; inset: 0; overflow: hidden; }
 .ld-bg i { position: absolute; top: 0; height: 100%; background: rgb(11, 11, 11); transform: skewX(-35.7deg);
-  transition: transform 1.17s cubic-bezier(.7, 0, .2, 1); }
+  transition: transform .82s cubic-bezier(.7, 0, .2, 1); }
 .ld.is-out .ld-bg i { transform: translateY(-105%) skewX(-35.7deg); }
 .ld-ui { position: absolute; inset: 0; zoom: var(--z, 1); color: #fff; font-family: "Geist", "Helvetica Neue", sans-serif;
-  transition: opacity .45s ease, filter .45s ease; }
+  transition: opacity .32s ease, filter .32s ease; }
 .ld.is-clear .ld-ui { opacity: 0; filter: blur(6px); }
 .ld-wait, .ld-desc { position: absolute; margin: 0; font-size: 16px; font-weight: 400; line-height: 1.4; letter-spacing: -.01em; white-space: nowrap; }
 .ld-wait { left: 40px; bottom: calc(50% + 32px); }
@@ -1937,8 +1937,8 @@ html.is-scaled .option-5 { height: calc(100vh / var(--z)); min-height: 0; }
 .ld-segs polygon { fill: transparent; stroke: rgba(255, 255, 255, .14); stroke-width: 1; }
 .ld-segs polygon.is-fill, .ld-segs polygon.is-on { fill: #00F5D0; stroke: #00F5D0; }
 /* kedip = hanya opacity (warna tetap neon), seperti lampu start di sirkuit */
-.ld-segs polygon.is-fill { animation: ld-blink .2667s steps(1, end) infinite; }   /* 3 kedip per 0,8 dtk */
-.ld.is-done .ld-segs polygon { animation: ld-on .78s steps(1, end); }
+.ld-segs polygon.is-fill { animation: ld-blink .18s steps(1, end) infinite; }   /* 3 kedip per 0,54 dtk */
+.ld.is-done .ld-segs polygon { animation: ld-on .55s steps(1, end); }
 @keyframes ld-blink { 0% { opacity: 1; } 50% { opacity: .15; } }
 @keyframes ld-on { 0% { opacity: .15; } 33% { opacity: 1; } 66% { opacity: .15; } 100% { opacity: 1; } }
 .ld-line { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(255, 255, 255, .14); }
