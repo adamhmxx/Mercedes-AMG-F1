@@ -156,7 +156,7 @@ const ZM = () => window.__amgZ || 1;
   addEventListener('keydown', e => { if (L.y !== null && KEYS.has(e.key)) e.preventDefault(); });
   addEventListener('scroll', () => { if (L.y !== null && !L.auto && Math.abs(scrollY - L.y) > 1) scrollTo(0, L.y); });
   const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  L.wait = t => new Promise(r => setTimeout(r, t * 1000));
+  L.wait = t => new Promise(r => setTimeout(r, L.ff ? 0 : t * 1000));
   L.reached = (el, frac = 0.6) => new Promise(r => {
     const check = () => { if (el.getBoundingClientRect().top > innerHeight * frac) return; removeEventListener('scroll', check); r(); };
     addEventListener('scroll', check, { passive: true }); check();
@@ -165,6 +165,8 @@ const ZM = () => window.__amgZ || 1;
   L.to = (y, dur) => {                                 // geser halus ke y lalu kunci di sana; resolve true bila selesai,
     y = Math.max(0, Math.min(Math.round(y), document.documentElement.scrollHeight - innerHeight));
     if (L.auto && L.y === y && toP) return toP;        // tujuan sama & masih bergerak: pakai animasi yang sama (tanpa hentakan)
+    // lompat via menu (fast-forward): section yang dilewati menyelesaikan urutannya seketika, tanpa menggeser/mengunci halaman
+    if (L.ff) { L.y = null; return Promise.resolve(true); }
     const id = ++toId;                                 // false bila diambil alih L.to lain (mis. section berikutnya)
     L.y = y; L.auto = true;
     const from = scrollY, dist = y - from;
@@ -176,6 +178,7 @@ const ZM = () => window.__amgZ || 1;
   };
   L.release = () => { L.y = null; };
   L.dir = () => new Promise(res => {                   // tunggu satu gerakan scroll: 1 = ke bawah, -1 = ke atas
+    if (L.ff) return res(1);
     let ty = null;
     const done = (e, d) => { if (e && e.cancelable) e.preventDefault(); off(); res(d); };
     const onWheel = e => { if (Math.abs(e.deltaY) > 2) done(e, e.deltaY > 0 ? 1 : -1); };
@@ -344,6 +347,7 @@ try { Object.assign(window.RC_CFG, JSON.parse(localStorage.getItem('rc-cfg') || 
     return Math.max(0, Math.min(Math.round(y), document.documentElement.scrollHeight - innerHeight));
   }
   function focusAndLock(el, padTop = 40, padBottom = 40, alignTop = false, fast = false) {
+    if (L.ff) return Promise.resolve();
     const y = targetY(el, padTop, padBottom, alignTop), dist = y - scrollY;
     if (Math.abs(dist) < 2) { L.y = y; return Promise.resolve(); }
     const dur = fast ? 600 : Math.min(1100, Math.max(700, 500 + Math.abs(dist) * 0.6));   // ms
@@ -352,6 +356,7 @@ try { Object.assign(window.RC_CFG, JSON.parse(localStorage.getItem('rc-cfg') || 
   // fase berikutnya baru jalan saat user scroll ke bawah lagi (wheel / swipe / tombol / scrollbar)
   function waitScrollDown() {
     return new Promise(res => {
+      if (L.ff) return res();
       const y0 = scrollY;
       let ty = null;
       const done = e => {
@@ -903,7 +908,9 @@ try { Object.assign(window.RC_CFG, JSON.parse(localStorage.getItem('rc-cfg') || 
   const ENTER_P = 0.4, ENTER_DUR = 1100;
   let textIn = 0, played = false, entering = false, seen = false;
   async function enterText() {
-    const Lk = window.__amgLock; entering = true;
+    const Lk = window.__amgLock;
+    if (Lk && Lk.ff) { target = cur = ENTER_P; textIn = 1; played = seen = true; render(cur); return; }
+    entering = true;
     const r = sec.getBoundingClientRect(), total = r.height - innerHeight;
     if (Lk) await Lk.to(scrollY + r.top + ENTER_P * total, 350);
     target = cur = ENTER_P;
@@ -1879,4 +1886,61 @@ window.__amgSeq = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
     target = Math.max(0, Math.min(max(), target + d));
     if (!raf) raf = requestAnimationFrame(step);
   }, { passive: false });
+})();
+
+/* Menu navbar: buka/tutup panel kanan, klik menu → tutup lalu geser ke section */
+(() => {
+  const nav = document.querySelector('.site-nav'), btn = nav && nav.querySelector('.frame-2095586474');
+  const menu = document.getElementById('nav-menu');
+  if (!btn || !menu) return;
+  const links = [...menu.querySelectorAll('.nm-list a')];
+  const cover = document.createElement('div'); cover.className = 'nav-cover'; cover.setAttribute('aria-hidden', 'true'); document.body.appendChild(cover);
+  links.forEach((a, i) => a.style.setProperty('--i', i));
+  let open = false;
+  function set(v) {
+    open = v;
+    menu.classList.toggle('is-open', v); nav.classList.toggle('menu-open', v);
+    menu.setAttribute('aria-hidden', String(!v));
+    btn.setAttribute('aria-expanded', String(v)); btn.setAttribute('aria-label', v ? 'Close menu' : 'Open menu');
+    if (v) { nav.classList.remove('is-hidden'); setTimeout(() => links[0] && links[0].focus({ preventScroll: true }), 400); }
+  }
+  btn.addEventListener('click', () => set(!open));
+  btn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); set(!open); } });
+  menu.addEventListener('click', e => { if (e.target === menu) set(false); });                 // klik di luar panel
+  addEventListener('keydown', e => { if (open && e.key === 'Escape') { set(false); btn.focus(); } });
+  const block = e => { if (open && e.cancelable) e.preventDefault(); };                         // halaman tidak ikut scroll saat menu terbuka
+  addEventListener('wheel', block, { passive: false }); addEventListener('touchmove', block, { passive: false });
+  const target = k => k === 'aero' ? (document.querySelector('.aerodynamic-mechanism') || {}).closest?.('.nerve-system') : document.querySelector(k);
+  links.forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const el = target(a.dataset.go); set(false);
+    if (!el) return;
+    // Lompat ke section: layar ditutup hitam sebentar, halaman di-fast-forward melewati section di tengah
+    // (urutan animasi & kunci scroll mereka selesai seketika), lalu berhenti tepat di section tujuan yang diputar normal
+    const L = window.__amgLock, frame = () => new Promise(r => setTimeout(r, 40));
+    const scrolled = () => new Promise(r => { const t = setTimeout(r, 400); addEventListener('scroll', () => { clearTimeout(t); setTimeout(r, 0); }, { once: true }); });
+    const destY = () => el.getBoundingClientRect().top + scrollY;
+    setTimeout(async () => {
+      cover.classList.add('is-on'); await new Promise(r => setTimeout(r, 320));
+      if (L) { L.release(); L.auto = false; }
+      if (L && destY() > scrollY + innerHeight) {
+        L.ff = true;
+        // berhenti saat tepi atas tujuan tepat di bawah layar: section sebelumnya sudah terpicu & selesai, tujuan belum
+        for (let i = 0; i < 80 && scrollY < destY() - innerHeight - 2; i++) {
+          scrollTo({ top: Math.min(scrollY + innerHeight * 0.6, destY() - innerHeight), behavior: 'instant' });
+          await scrolled(); await frame();               // tunggu event scroll benar-benar terkirim ke semua section
+        }
+        for (let i = 0; i < 4; i++) await frame();
+        L.ff = false; L.release();
+      } else if (L && destY() < scrollY) {
+        // ke atas: berhenti satu layar di atas tujuan dulu, supaya tujuan dimasuki dari atas (mulai dari awal)
+        L.ff = true;
+        scrollTo({ top: Math.max(0, destY() - innerHeight), behavior: 'instant' });
+        await scrolled(); for (let i = 0; i < 4; i++) await frame();
+        L.ff = false; L.release();
+      }
+      for (let i = 0; i < 3; i++) { scrollTo({ top: destY(), behavior: 'instant' }); await frame(); await frame(); }
+      cover.classList.remove('is-on');
+    }, 380);
+  }));
 })();
