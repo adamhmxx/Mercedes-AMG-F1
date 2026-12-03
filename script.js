@@ -1,3 +1,6 @@
+/* Skala layar besar: desain 1440px diperbesar (CSS zoom) mengikuti lebar layar; --z diset di <head> index.html */
+const ZM = () => window.__amgZ || 1;
+
 /* ===== Kunci scroll bersama (Podium, Statement, Anatomy, Teams, Steering, Aero, Footer) =====
    L.to(y): geser halus lalu kunci • L.release() • L.dir(): tunggu satu gerakan scroll (1 bawah / -1 atas) ===== */
 (() => {
@@ -99,7 +102,7 @@ try { Object.assign(window.RC_CFG, JSON.parse(localStorage.getItem('rc-cfg') || 
   function placeLine() {
     if (!line) return 0;
     const rr = row.getBoundingClientRect(), tr = tire.getBoundingClientRect();
-    const cx = tr.left + tr.width * (153.5 / 308) - rr.left;
+    const cx = (tr.left + tr.width * (153.5 / 308) - rr.left) / ZM();
     line.style.setProperty('--cx', cx.toFixed(1) + 'px');
     return cx;
   }
@@ -137,7 +140,7 @@ try { Object.assign(window.RC_CFG, JSON.parse(localStorage.getItem('rc-cfg') || 
     const dl = deck.getBoundingClientRect().left;
     cards.forEach((c, i) => {
       c.style.setProperty('--i', i);
-      c.style.setProperty('--from', Math.ceil(innerWidth - (dl + c.offsetLeft) + 40) + 'px');
+      c.style.setProperty('--from', Math.ceil((innerWidth - dl) / ZM() - c.offsetLeft + 40) + 'px');
     });
   }
 
@@ -147,12 +150,12 @@ try { Object.assign(window.RC_CFG, JSON.parse(localStorage.getItem('rc-cfg') || 
     wheel.style.setProperty('--ws', (320 / (wheel.offsetWidth * TIRE_RATIO)).toFixed(3));
     // roda masuk dari bawah layar, berputar besar di tengah layar, lalu mengecil sambil naik ke garis
     const wr = wheel.getBoundingClientRect(), wc = wr.top + wr.height * (132 / 308) - scrollAhead;
-    wheel.style.setProperty('--wy', Math.round(innerHeight / 2 - wc) + 'px');
-    wheel.style.setProperty('--wy0', Math.round(innerHeight + 180 - wc) + 'px');
+    wheel.style.setProperty('--wy', Math.round((innerHeight / 2 - wc) / ZM()) + 'px');
+    wheel.style.setProperty('--wy0', Math.round((innerHeight - wc) / ZM() + 180) + 'px');
     const dur = LINE_DUR;                              // scaleX dari titik roda: kiri & kanan selesai bersamaan
     if (line) line.style.setProperty('--d', WHEEL_END + 's'), line.style.setProperty('--dur', dur.toFixed(3) + 's');
     items.forEach(i => {
-      const r = i.getBoundingClientRect(), x = r.left + r.width / 2 - rr.left;
+      const r = i.getBoundingClientRect(), x = (r.left + r.width / 2 - rr.left) / ZM();
       const side = x < cx ? cx : W - cx;
       i.style.setProperty('--d', (WHEEL_END + Math.abs(x - cx) / side * dur).toFixed(3) + 's');
     });
@@ -190,7 +193,8 @@ try { Object.assign(window.RC_CFG, JSON.parse(localStorage.getItem('rc-cfg') || 
   });
   // kunci scroll, lalu geser pelan (easing) sampai elemen fase berada di tengah layar
   function targetY(el, padTop = 40, padBottom = 40, alignTop = false) {
-    const r = el.getBoundingClientRect();
+    const r = el.getBoundingClientRect(), z = ZM();
+    padTop *= z; padBottom *= z;
     const room = innerHeight - padTop - padBottom;
     const y = scrollY + r.top - padTop - (!alignTop && r.height < room ? (room - r.height) / 2 : 0);
     return Math.max(0, Math.min(Math.round(y), document.documentElement.scrollHeight - innerHeight));
@@ -300,7 +304,7 @@ try { Object.assign(window.RC_CFG, JSON.parse(localStorage.getItem('rc-cfg') || 
     const computeLayout = k => {
       const out = cards.map(() => 0);
       if (k < 0) return out;
-      const dl = deck.getBoundingClientRect().left, vw = document.documentElement.clientWidth;
+      const dl = deck.getBoundingClientRect().left / ZM(), vw = document.documentElement.clientWidth / ZM();
       const W = geo[0].w * SKEW_X;
       const rest = geo.map(g => dl + g.l);
       const roomL = i => Math.max(0, rest[i] - EDGE);                 // seberapa jauh kartu i boleh ke kiri
@@ -427,7 +431,7 @@ try { Object.assign(window.RC_CFG, JSON.parse(localStorage.getItem('rc-cfg') || 
     deck.addEventListener('pointermove', e => {
       if (!live()) return;
       const dr = deck.getBoundingClientRect();
-      const x = e.clientX - dr.left, y = e.clientY - dr.top;
+      const x = (e.clientX - dr.left) / ZM(), y = (e.clientY - dr.top) / ZM();
       const k = hitTest(x, y);
       cursorTo(x, y, k >= 0 && !!C.cursor);
       k < 0 ? reset() : request(k);
@@ -605,7 +609,7 @@ try { Object.assign(window.RC_CFG, JSON.parse(localStorage.getItem('rc-cfg') || 
   const pin = document.querySelector('.hero-pin');
   if (!nav || !pin) return;
   let lastY = scrollY, ticking = false;
-  const heroEnd = () => pin.offsetTop + pin.offsetHeight - innerHeight;
+  const heroEnd = () => pin.getBoundingClientRect().bottom + scrollY - innerHeight;
   function onScroll() {
     const y = scrollY, dy = y - lastY;
     if (y <= heroEnd()) nav.classList.remove('is-hidden');      // masih di hero: selalu tampil
@@ -633,7 +637,12 @@ try { Object.assign(window.RC_CFG, JSON.parse(localStorage.getItem('rc-cfg') || 
   let current = -1;
 
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = W * dpr; canvas.height = H * dpr;
+  // resolusi canvas mengikuti ukuran tampil (layar besar: hero diperbesar & setinggi layar)
+  const sizeCanvas = () => {
+    const k = Math.min(dpr * ZM(), 3), w = Math.round(W * k), h = Math.round((hero.clientHeight || H) * k);
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; current = -1; }
+  };
+  sizeCanvas();
 
   const name = i => 'frame_' + String(i).padStart(4, '0') + EXT;
 
@@ -679,7 +688,7 @@ try { Object.assign(window.RC_CFG, JSON.parse(localStorage.getItem('rc-cfg') || 
   let heroDone = false;                // true setelah user melewati hero; sequence tidak diputar ulang
   function update(force) {
     const r = pin.getBoundingClientRect();
-    const total = pin.offsetHeight - Math.max(innerHeight, H);
+    const total = r.height - Math.max(innerHeight, hero.getBoundingClientRect().height);
     let p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
     // feedback: setelah sequence sampai akhir, scroll balik ke hero langsung state 1 (tanpa sequence mundur);
     // kembali ke paling atas halaman → sequence bisa diputar lagi dari awal
@@ -717,7 +726,7 @@ try { Object.assign(window.RC_CFG, JSON.parse(localStorage.getItem('rc-cfg') || 
     ticking = true;
     requestAnimationFrame(() => { update(); ticking = false; });
   }, { passive: true });
-  addEventListener('resize', () => update(true));
+  addEventListener('resize', () => { sizeCanvas(); update(true); });
   update(true);
   findBase(0);
 })();
@@ -749,7 +758,7 @@ try { Object.assign(window.RC_CFG, JSON.parse(localStorage.getItem('rc-cfg') || 
   let textIn = 0, played = false, entering = false, seen = false;
   async function enterText() {
     const Lk = window.__amgLock; entering = true;
-    const r = sec.getBoundingClientRect(), total = sec.offsetHeight - innerHeight;
+    const r = sec.getBoundingClientRect(), total = r.height - innerHeight;
     if (Lk) await Lk.to(scrollY + r.top + ENTER_P * total, 350);
     target = cur = ENTER_P;
     const t0 = performance.now();
@@ -787,7 +796,7 @@ try { Object.assign(window.RC_CFG, JSON.parse(localStorage.getItem('rc-cfg') || 
     });
   }
   function progress() {
-    const r = sec.getBoundingClientRect(), total = sec.offsetHeight - innerHeight;
+    const r = sec.getBoundingClientRect(), total = r.height - innerHeight;
     return total > 0 ? clamp(-r.top / total) : 1;
   }
   function tick() {                                                    // scroll dihaluskan (lerp) → gerakan lembut
@@ -899,7 +908,7 @@ try { Object.assign(window.RC_CFG, JSON.parse(localStorage.getItem('rc-cfg') || 
   // parallax saat keluar section (aktif setelah semua animasi selesai): countdown & tekstur bergerak lebih lambat
   const parallax = () => {
     const r = sec.getBoundingClientRect();
-    const p = Math.min(1, Math.max(0, -r.top / sec.offsetHeight));
+    const p = Math.min(1, Math.max(0, -r.top / r.height));
     sec.style.setProperty('--nr-p', p.toFixed(4));
   };
   ['.nr-texture', '.frame-2095586508-3', '.node-152654', '.frame-2095586406', '.node-151922', '.frame-2095586408', '.node-151923',
@@ -1198,7 +1207,7 @@ try { Object.assign(window.RC_CFG, JSON.parse(localStorage.getItem('rc-cfg') || 
   }
   const top = () => sec.getBoundingClientRect().top + scrollY;
   const OFF = [20, -5, -40, -75];                  // koreksi posisi tiap langkah (registrasi ke video; kotak masih +10px saat dihitung)
-  const stopY = i => OFF[i] + (i === 0 ? top() : (() => { const r = C[i].box.getBoundingClientRect(); return scrollY + r.top + r.height / 2 - innerHeight / 2; })());
+  const stopY = i => OFF[i] * ZM() + (i === 0 ? top() : (() => { const r = C[i].box.getBoundingClientRect(); return scrollY + r.top + r.height / 2 - innerHeight / 2; })());
   const hideCallout = c => ['car', 'line', 'end', 'box', 'num', 'text', 'illu'].forEach(k => c[k] && c[k].classList.remove('an-show'));
   const finish = () => { writeTitle(); sec.classList.add('an-ready', 'an-car'); C.forEach(c => Object.entries(c).forEach(([k, e]) => e && e.classList && k !== 'hlEl' && e.classList.add('an-show'))); };
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || sec.getBoundingClientRect().top < innerHeight * 0.6) { finish(); return; }
@@ -1227,7 +1236,7 @@ try { Object.assign(window.RC_CFG, JSON.parse(localStorage.getItem('rc-cfg') || 
       offAll(); hideCallout(C[idx]);
       if (d > 0) {                                     // keluar ke bawah: satu luncuran halus ke Teams (+240)
         state = 'below';
-        const done = await L.to(teams.getBoundingClientRect().top + scrollY + 240, 1200);
+        const done = await L.to(teams.getBoundingClientRect().top + scrollY + 240 * ZM(), 1200);
         if (done && !teams.dataset.tlBusy) L.release(); // Teams sedang memutar animasinya → Teams yang melepas kunci
       } else {                                         // keluar ke atas
         state = 'above';
@@ -1278,7 +1287,7 @@ try { Object.assign(window.RC_CFG, JSON.parse(localStorage.getItem('rc-cfg') || 
     ['.frame-2095586359', 0.48], ['.subtract-2', 0.48], ['.frame-2095586389', 0.48]];
   PAR.forEach(([q, k]) => sec.querySelectorAll(q).forEach(e => { e.classList.add('tl-par'); e.style.setProperty('--k', k); }));
   const parallax = () => {
-    const anchor = sec.getBoundingClientRect().top + scrollY + 240;
+    const anchor = sec.getBoundingClientRect().top + scrollY + 240 * ZM();
     let queued = false;
     const upd = () => { queued = false; sec.style.setProperty('--tl-d', (scrollY - anchor).toFixed(1)); };
     sec.classList.add('tl-par-on'); upd();
@@ -1291,7 +1300,7 @@ try { Object.assign(window.RC_CFG, JSON.parse(localStorage.getItem('rc-cfg') || 
   (async () => {
     await L.reached(sec);
     sec.dataset.tlBusy = '1';                          // Teams memegang kunci sampai animasinya selesai
-    await L.to(sec.getBoundingClientRect().top + scrollY + 240);   // masuk: section terkunci
+    await L.to(sec.getBoundingClientRect().top + scrollY + 240 * ZM());   // masuk: section terkunci
     arrive();                                          // video 17.0s: latar, judul, "Our Drivers"
     await L.wait(0.9);
     drivers();                                         // video 17.9s: langsung lanjut tanpa scroll
@@ -1502,17 +1511,17 @@ window.__amgSeq = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
   const toFrame = f => { fTarget = Math.max(0, Math.min(239, f)); if (!fRaf) fRaf = requestAnimationFrame(tweenFrame); };
   // mobil + asap mengecil ke posisinya mengikuti scroll saat section masuk (0 = section baru muncul di bawah, 1 = pas di layar)
   let entryDone = false;
-  const COVER = (() => {                               // transform awal supaya kotak sequence menutupi seluruh layar
-    const W = car.offsetWidth, H = car.offsetHeight, R = car.offsetLeft + W, B = car.offsetTop + H;
-    const s = Math.max(sec.offsetWidth / W, innerHeight / H);
-    return { s, x: (sec.offsetWidth + W * s) / 2 - R, y: (innerHeight + H * s) / 2 - B };
-  })();
+  const cover = () => {                                // transform awal supaya kotak sequence menutupi seluruh layar
+    const W = car.offsetWidth, H = car.offsetHeight, R = car.offsetLeft + W, B = car.offsetTop + H, vh = innerHeight / ZM();
+    const s = Math.max(sec.offsetWidth / W, vh / H);
+    return { s, x: (sec.offsetWidth + W * s) / 2 - R, y: (vh + H * s) / 2 - B };
+  };
   const entry = () => {
     if (entryDone) return;
     const p = Math.min(1, Math.max(0, 1 - sec.getBoundingClientRect().top / innerHeight)), e = 1 - Math.pow(1 - p, 2);
     // feedback: awalnya sequence memenuhi layar (100vw × 100vh, cover) lalu mengecil mengikuti scroll ke ukuran akhir.
     // origin kanan-bawah (1492, 861 di section): cover 1440×900 → skala 900/615, kanan di 1520.6, bawah di 900
-    const k = 1 - e;
+    const k = 1 - e, COVER = cover();
     car.style.transform = p >= 1 ? 'none' : `translate(${(COVER.x * k).toFixed(1)}px, ${(COVER.y * k).toFixed(1)}px) scale(${(1 + (COVER.s - 1) * k).toFixed(4)})`;
     toFrame(Math.round(p * ENTRY_F));
   };
@@ -1537,7 +1546,7 @@ window.__amgSeq = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
   arcs.forEach(a => a.classList.add('ae-arc'));
   const hands = window.__amgHand($('.aerodynamic-mechanism'), 'ae-hand', [[0, .45], [.4, .5]]);
   // sudut tiap nilai dari posisinya terhadap pusat gauge; nilai terakhir → busur penuh sampai bawah (video)
-  const angleOf = v => { const r = v.getBoundingClientRect(), b = sec.getBoundingClientRect(); return Math.atan2(r.top - b.top + r.height / 2 - CY, r.left - b.left + r.width / 2 - CX) * 180 / Math.PI; };
+  const angleOf = v => { const r = v.getBoundingClientRect(), b = g.getBoundingClientRect(), z = ZM(); return Math.atan2((r.top - b.top + r.height / 2) / z - CY, (r.left - b.left + r.width / 2) / z - CX) * 180 / Math.PI; };
   function setVal(i, first) {
     const a = i === vals.length - 1 ? 90 : Math.min(90, angleOf(vals[i]) + 4);
     prog.style.strokeDashoffset = (180 - (a + 90)).toFixed(2);           // busur progres putih tumbuh dari atas
