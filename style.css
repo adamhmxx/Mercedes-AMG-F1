@@ -2044,7 +2044,7 @@ html.is-scaled .nerve-system::before, html.is-scaled .nerve-system::after { marg
   .mg {
     position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center;
     gap: clamp(28px, 6dvh, 64px); padding: max(32px, env(safe-area-inset-top)) 24px max(32px, env(safe-area-inset-bottom));
-    background: rgb(11, 11, 11);
+    background: rgb(15, 15, 15);
     color: #fff; text-align: center; overflow: hidden;
   }
   .mg-stage { position: relative; width: min(88vw, 640px); height: min(38dvh, 62vw, 440px); flex: none; }
@@ -2056,13 +2056,16 @@ html.is-scaled .nerve-system::before, html.is-scaled .nerve-system::after { marg
   .mg-steer img { position: absolute; inset: 0; margin: auto; width: 86%; height: 86%; object-fit: contain;
     animation: mg-steer 3.6s cubic-bezier(.45, 0, .55, 1) infinite alternate; }
 
-  /* 2. helm: wireframe → helm asli (sapuan garis scan) → kembali ke wireframe, berulang */
-  .mg-hbox { position: absolute; top: 50%; left: 50%; height: 116%; aspect-ratio: 1636 / 1448; max-width: 108%; transform: translate(-50%, -50%); }
-  .mg-hbox img { position: absolute; }
-  .mg-real { inset: 0; width: 100%; height: 100%; animation: mg-real 7s cubic-bezier(.65, 0, .35, 1) infinite; }
-  .mg-wire { left: 10.6%; top: 16.8%; width: 84.55%; height: 75.5%; opacity: .85; }
-  .mg-wl { position: absolute; inset: 0; animation: mg-wire 7s cubic-bezier(.65, 0, .35, 1) infinite; }
-  .mg-scan { position: absolute; top: 4%; bottom: 4%; left: 0; width: 2px; margin-left: -1px; background: rgba(255, 255, 255, .8); animation: mg-scan 7s cubic-bezier(.65, 0, .35, 1) infinite; }
+  /* 2. helm: sama dengan section statement desktop. Sequence helmet/ (titik → wireframe) di canvas, lalu crossfade ke
+     helmet diputar −15° (geometri & posisi = desktop, satuan px desktop, diskalakan --hsc oleh script.js), balik ke wireframe,
+     sequence mundur, berulang */
+  .mg-hd { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: scale(var(--hsc, .38)); }
+  .mg-cv { position: absolute; left: -689.6px; top: -390.6px; width: 1391.4px; height: 782.6px; mix-blend-mode: lighten;
+    -webkit-mask-image: radial-gradient(closest-side, #000 82%, transparent); mask-image: radial-gradient(closest-side, #000 82%, transparent); }
+  .mg-hl { position: absolute; left: 0; top: 0; width: 0; height: 0; display: flex; align-items: center; justify-content: center; opacity: 0; }
+  .mg-hbox { position: relative; flex: none; width: 924.031px; height: 800px; transform: rotate(-15deg); }
+  .mg-hbox > div { position: absolute; inset: 0; overflow: hidden; }
+  .mg-hbox img { position: absolute; left: -9.8%; top: -8.68%; width: 109.8%; height: 112.25%; max-width: none; }
 
   /* 3. roda: berputar pelan di porosnya (bayangan bawaan PNG dipotong seperti di section podium) */
   .mg-tire { width: auto; aspect-ratio: 1; height: min(100%, 260px); margin: auto; }
@@ -2073,8 +2076,7 @@ html.is-scaled .nerve-system::before, html.is-scaled .nerve-system::after { marg
 
   .mg-copy { display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 520px; animation: mg-in 1s .15s cubic-bezier(.2, .8, .2, 1) both; }
   .mg-title { font-family: "SCHABO", "Anton", Impact, sans-serif; font-weight: 400; text-transform: uppercase;
-    font-size: 16px; line-height: 1.2; letter-spacing: .01em; }
-  .mg-thanks { font-size: 16px; line-height: 1.4; letter-spacing: -.02em; color: rgba(255, 255, 255, .6); }
+    font-size: 24px; line-height: 1.1; letter-spacing: .01em; }
   /* CTA: text link saja, area klik 40px */
   .mg-cta { margin-top: 8px; display: inline-flex; align-items: center; min-height: 40px; padding: 0 8px; border: 0; background: none; color: #fff;
     font: 500 16px/1 "Geist", "Helvetica Neue", system-ui, sans-serif; letter-spacing: -.02em; text-decoration: underline; text-underline-offset: 4px;
@@ -2085,7 +2087,4 @@ html.is-scaled .nerve-system::before, html.is-scaled .nerve-system::after { marg
 @keyframes mg-in { from { opacity: 0; transform: translateY(16px); filter: blur(8px); } }
 @keyframes mg-steer { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
 @keyframes mg-tire { to { transform: rotate(360deg); } }
-@keyframes mg-real { 0%, 14% { clip-path: inset(0 100% 0 0); } 40%, 60% { clip-path: inset(0 0 0 0); } 86%, 100% { clip-path: inset(0 100% 0 0); } }
-@keyframes mg-wire { 0%, 14% { clip-path: inset(0 0 0 0); } 40%, 60% { clip-path: inset(0 0 0 100%); } 86%, 100% { clip-path: inset(0 0 0 0); } }
-@keyframes mg-scan { 0%, 14% { left: 0; opacity: 0; } 16% { opacity: 1; } 38% { opacity: 1; } 40%, 60% { left: 100%; opacity: 0; } 62% { opacity: 1; } 84% { opacity: 1; } 86%, 100% { left: 0; opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .mg-anim, .mg-anim *, .mg-copy { animation-duration: .01s !important; animation-iteration-count: 1 !important; } }
