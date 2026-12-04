@@ -2047,13 +2047,16 @@ html.is-scaled .nerve-system::before, html.is-scaled .nerve-system::after { marg
     background: rgb(15, 15, 15);
     color: #fff; text-align: center; overflow: hidden;
   }
-  .mg-stage { position: relative; width: min(88vw, 640px); height: min(38dvh, 62vw, 440px); flex: none; }
+  /* lebar gambar animasi = 25vw, tinggi mengikuti proporsi gambarnya */
+  .mg-stage { position: relative; width: 25vw; flex: none; aspect-ratio: 1350 / 800; }
+  .mg[data-anim="helmet"] .mg-stage { aspect-ratio: 900 / 682; }
+  .mg[data-anim="tire"] .mg-stage { aspect-ratio: 1; }
   .mg-anim { display: none; position: absolute; inset: 0; animation: mg-in 1s cubic-bezier(.2, .8, .2, 1) both; }
   .mg[data-anim="steer"] .mg-steer, .mg[data-anim="helmet"] .mg-helmet, .mg[data-anim="tire"] .mg-tire { display: block; }
   .mg-anim img { display: block; max-width: none; }
 
   /* 1. setir: belok kiri → kanan → kiri, berulang */
-  .mg-steer img { position: absolute; inset: 0; margin: auto; width: 86%; height: 86%; object-fit: contain;
+  .mg-steer img { position: absolute; inset: 0; margin: auto; width: 100%; height: 100%; object-fit: contain;
     animation: mg-steer 3.6s cubic-bezier(.45, 0, .55, 1) infinite alternate; }
 
   /* 2. helm: sama dengan section statement desktop. Sequence helmet/ (titik → wireframe) di canvas, lalu crossfade ke
@@ -2068,7 +2071,6 @@ html.is-scaled .nerve-system::before, html.is-scaled .nerve-system::after { marg
   .mg-hbox img { position: absolute; left: -9.8%; top: -8.68%; width: 109.8%; height: 112.25%; max-width: none; }
 
   /* 3. roda: berputar pelan di porosnya (bayangan bawaan PNG dipotong seperti di section podium) */
-  .mg-tire { width: auto; aspect-ratio: 1; height: min(100%, 260px); margin: auto; }
   .mg-tire img { position: absolute; left: -39.25%; top: -26.75%; width: 179.07%; height: 179.07%;
     clip-path: circle(28.08% at 49.84% 42.86%); transform-origin: 49.84% 42.86%; animation: mg-tire 14s linear infinite; }
   .mg-tire::after { content: ""; position: absolute; left: 8%; right: 8%; bottom: -14%; height: 12%; border-radius: 50%;

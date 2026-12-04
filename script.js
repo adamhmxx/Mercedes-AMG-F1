@@ -10,8 +10,8 @@
   function gateHelmet(mg) {
     const box = mg.querySelector('.mg-helmet'), hd = box.querySelector('.mg-hd'), cv = box.querySelector('.mg-cv'), hl = box.querySelector('.mg-hl');
     const g = cv.getContext('2d');
-    // ukuran helmet (px desktop, setelah diputar) = 900 × 682 di sekitar titik tengah → skalakan agar muat di stage
-    const fit = () => hd.style.setProperty('--hsc', Math.min(box.clientWidth * .96 / 900, box.clientHeight * .96 / 682).toFixed(4));
+    // lebar helmet (px desktop, setelah diputar) = 900 → diskalakan selebar stage (25vw)
+    const fit = () => hd.style.setProperty('--hsc', (box.clientWidth / 900).toFixed(4));
     fit(); addEventListener('resize', fit);
     const ids = []; for (let i = 1; i <= 180; i += 3) ids.push(i); ids.push(180);
     const frames = ids.map(i => { const im = new Image(); im.decoding = 'async'; im.src = `helmet/frame_${String(i).padStart(4, '0')}.avif`; return im; });
