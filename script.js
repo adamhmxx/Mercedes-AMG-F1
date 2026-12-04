@@ -59,8 +59,22 @@ if (!document.documentElement.classList.contains('is-gate')) {
 /* Skala layar besar: desain 1440px diperbesar (CSS zoom) mengikuti lebar layar; --z diset di <head> index.html */
 const ZM = () => window.__amgZ || 1;
 
-/* ===== Loading screen: persen = frame hero + gambar halaman + font yang sudah ter-load (aset lain tetap di-load di belakang).
-   Jajargenjang ke-k berkedip saat persen di rentang 20k–20(k+1), lalu menyala. 100% → konten loader hilang →
+/* ===== helper: pecah teks besar per huruf untuk animasi masuk dari balik mask kotaknya (SILVER/ARROWS di hero, RACE/PODIUM di podium).
+   Huruf terdepan bergerak duluan supaya tidak saling tumpuk; restore() mengembalikan teks asli (kerning tetap). ===== */
+window.__amgLetters = (el, box, d0, fromRight) => {
+  if (!el || !box) return null;
+  const t = el.textContent, n = t.length;
+  el.textContent = '';
+  [...t].forEach((ch, i) => {
+    const s = document.createElement('span'); s.className = 'hl-ch'; s.textContent = ch;
+    s.style.setProperty('--d', (d0 + (fromRight ? i : n - 1 - i) * 0.06).toFixed(2) + 's'); el.appendChild(s);
+  });
+  const measure = () => box.style.setProperty('--w', (fromRight ? 1 : -1) * Math.ceil(box.offsetWidth + 8) + 'px');
+  measure();
+  return { measure, restore: () => { el.textContent = t; box.style.removeProperty('--w'); } };
+};
+
+/* ===== Loading screen (tepat 4 detik): jajargenjang ke-k berkedip lalu menyala, persen & garis mengikuti waktu. 100% → konten loader hilang →
    potongan jajargenjang latar naik bergantian → appear hero (mobil, SILVER/ARROWS per huruf, nav, kartu). ===== */
 (() => {
   const root = document.documentElement, ld = document.querySelector('.ld');
@@ -79,18 +93,7 @@ const ZM = () => window.__amgZ || 1;
   // feedback: huruf masuk dari samping sesuai posisinya (SILVER dari kanan, ARROWS dari kiri) dari balik mask kotak teksnya;
   // huruf terdepan bergerak duluan supaya tidak saling tumpuk
   const sideMeasures = [];
-  const split = (el, box, d0, fromRight) => {
-    if (!el || !box) return null;
-    const t = el.textContent; el.textContent = '';
-    const n = t.length;
-    [...t].forEach((ch, i) => {
-      const s = document.createElement('span'); s.className = 'hl-ch'; s.textContent = ch;
-      s.style.setProperty('--d', (d0 + (fromRight ? i : n - 1 - i) * 0.06).toFixed(2) + 's'); el.appendChild(s);
-    });
-    const measure = () => box.style.setProperty('--w', (fromRight ? 1 : -1) * Math.ceil(box.offsetWidth + 8) + 'px');
-    measure(); sideMeasures.push(measure);
-    return () => { el.textContent = t; box.style.removeProperty('--w'); };
-  };
+  const split = (el, box, d0, fromRight) => { const s = window.__amgLetters(el, box, d0, fromRight); if (!s) return null; sideMeasures.push(s.measure); return s.restore; };
   const silver = document.querySelector('.april-16th'), arrows = document.querySelector('.saudi-arabia');
   const restore = [split(silver && silver.querySelector('.april-16th__j8ctig'), silver, 0.2, true), split(arrows, arrows, 0.35, false)];
 
@@ -109,24 +112,11 @@ const ZM = () => window.__amgZ || 1;
   const onResize = () => { if (!ld.classList.contains('is-out')) slices(); };
   addEventListener('resize', onResize);
 
-  // progres
-  const imgs = [...document.images].filter(im => im.loading !== 'lazy');   // hanya gambar hero/nav; sisanya lazy (dimuat di latar)
-  let imgDone = 0, fontsDone = 0;
-  imgs.forEach(im => {
-    if (im.complete) { imgDone++; return; }
-    const f = () => { imgDone++; im.removeEventListener('load', f); im.removeEventListener('error', f); };
-    im.addEventListener('load', f); im.addEventListener('error', f);
-  });
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { fontsDone = 1; });
-  const FW = 10, MAX_WAIT = 30000, t0 = performance.now();          // font = 10 unit; batas tunggu 30 dtk
+  // feedback 4/12: loader selalu tepat 4 detik total (5 jajargenjang 5 × 0,4 dtk + keluar ±2 dtk), tidak menunggu aset.
+  // Frame hero yang belum selesai tetap dimuat di belakang; selama itu hero memakai frame terdekat yang sudah ada.
   const pctEl = ld.querySelector('.ld-pct span'), desc = ld.querySelector('.ld-desc'), line = ld.querySelector('.ld-line');
   const polys = [...ld.querySelectorAll('.ld-segs polygon')];
-  function actual() {
-    const H = window.__amgHero || { total: 301, done: 0 }, hd = Math.min(H.done, H.total);
-    const tot = H.total + imgs.length + FW, a = (hd + imgDone + fontsDone * FW) / tot;
-    return performance.now() - t0 > MAX_WAIT ? 1 : a;
-  }
-  // deskripsi: fakta acak seputar Mercedes-AMG F1 & balapan, bergantian seperti loading screen game
+  // deskripsi: satu fakta acak seputar Mercedes-AMG F1 & balapan (seperti loading screen game)
   const FACTS = [
     'Eight consecutive Constructors’ titles, from 2014 to 2021.',
     'The "Silver Arrows" name dates back to Mercedes’ racing cars of 1934.',
@@ -144,43 +134,19 @@ const ZM = () => window.__amgZ || 1;
     'George Russell’s first Grand Prix win came in São Paulo, 2022.',
     'Tyre warmers bring the rubber up to temperature before it hits the track.',
   ];
-  let fi = Math.floor(Math.random() * FACTS.length);
-  desc.textContent = FACTS[fi];
-  const nextFact = () => {                                           // fakta baru tiap satu jajargenjang selesai
-    desc.classList.add('is-swap');
-    setTimeout(() => { fi = (fi + 1 + Math.floor(Math.random() * (FACTS.length - 1))) % FACTS.length; desc.textContent = FACTS[fi]; desc.classList.remove('is-swap'); }, 400);
-  };
-  // jajargenjang berjalan kiri → kanan: item k berkedip 3× (SEG ms) lalu menyala, baru item berikutnya mulai.
-  // Item baru selesai di akhir satu siklus kedip setelah loading asli mencapai 20(k+1)%; persen tampil sinkron dengan item.
-  const SEG = 540;
-  let shown = 0, disp = 0, vel = 0, lastT = 0, lastPct = -1, seg = 0, segT = 0, segEnd = 0;
+  desc.textContent = FACTS[Math.floor(Math.random() * FACTS.length)];
+  // jajargenjang berjalan kiri → kanan: item k berkedip 3× (SEG ms) lalu menyala; garis & persen mengikuti waktu
+  const SEG = 400, RUN = SEG * polys.length, t0 = performance.now();
+  let seg = 0, lastPct = -1;
   function tick() {
-    const now = performance.now(), real = actual() * 100;
-    if (seg < polys.length) {
-      const g = polys[seg];
-      if (!segT) { segT = now; segEnd = now + SEG; g.classList.add('is-fill'); }
-      if (now >= segEnd) {
-        if (real >= 20 * (seg + 1)) {
-          g.classList.remove('is-fill'); g.classList.add('is-on');
-          seg++; segT = 0;
-          if (seg < polys.length) nextFact();
-        } else segEnd += SEG;                                          // loading belum sampai: kedip satu siklus lagi
-      }
-    }
-    const segP = seg >= polys.length ? 100 : 20 * seg + 20 * Math.min(1, (now - segT) / SEG);
-    shown = Math.max(shown, seg >= polys.length ? 100 : Math.min(real, segP));
-    // garis & persen bergerak kontinu dengan kecepatan yang berubah halus (bukan berhenti-jalan):
-    // kecepatan tujuan = sisa jarak / 0,6 dtk (min. 1,5%/dtk supaya tetap merayap saat loading tertahan),
-    // kecepatan aktual meng-ease ke sana; tidak melewati batas item yang sedang berkedip.
-    const dt = Math.min(64, now - (lastT || now)); lastT = now;
-    const cap = seg >= polys.length ? 100 : 20 * (seg + 1) - 0.4;
-    const tgtV = Math.min(70, Math.max(1.5, (shown - disp) / 0.6));
-    vel += (tgtV - vel) * Math.min(1, dt / 260);
-    disp = Math.min(cap, disp + vel * dt / 1000);
-    const p = disp >= 100 ? 100 : Math.min(99, Math.floor(disp));
+    const t = Math.min(1, (performance.now() - t0) / RUN);
+    const s = Math.min(polys.length, Math.floor(t * polys.length + 1e-6));
+    while (seg < s) { polys[seg].classList.remove('is-fill'); polys[seg].classList.add('is-on'); seg++; }
+    if (seg < polys.length) polys[seg].classList.add('is-fill');
+    const p = Math.floor(t * 100);
     if (p !== lastPct) { pctEl.textContent = p; lastPct = p; }
-    line.style.setProperty('--p', (disp / 100).toFixed(4));
-    if (p >= 100) exit(); else requestAnimationFrame(tick);
+    line.style.setProperty('--p', t.toFixed(4));
+    if (t >= 1) exit(); else requestAnimationFrame(tick);
   }
   // gambar lazy (di bawah hero) dimuat bertahap di latar setelah halaman tampil: pembukaan pertama ringan, tapi gambar
   // sudah siap sebelum user sampai di section-nya (6 sekaligus, batch berikutnya setelah batch sebelumnya selesai)
@@ -232,7 +198,31 @@ const ZM = () => window.__amgZ || 1;
   addEventListener('keydown', e => { if (L.y !== null && KEYS.has(e.key)) e.preventDefault(); });
   addEventListener('scroll', () => { if (L.y !== null && !L.auto && Math.abs(scrollY - L.y) > 1) scrollTo(0, L.y); });
   const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  L.wait = t => new Promise(r => setTimeout(r, L.ff ? 0 : t * 1000));
+  // feedback 4/12 (layar hitam / freeze saat naik ke hero): selama animasi otomatis sebuah section mengunci scroll,
+  // scroll ke ATAS (wheel / swipe / tombol) langsung melepas kunci dan menyelesaikan animasi itu seketika (L.wait
+  // selesai, L.dir = −1 → section keluar ke atas, L.to hanya boleh ke atas). Fase interaktif (L.dir, mobil Aero
+  // mengecil) tidak terpengaruh karena sudah menangani scroll ke atas sendiri (L.inter > 0).
+  const waits = new Set(), aborts = new Set();
+  let upUntil = 0;
+  L.inter = 0;
+  L.up = () => performance.now() < upUntil;
+  L.onUp = f => { aborts.add(f); return () => aborts.delete(f); };
+  L.wait = t => new Promise(r => {
+    if (L.ff || L.up()) return setTimeout(r, 0);
+    const f = () => { clearTimeout(id); waits.delete(f); r(); }, id = setTimeout(f, t * 1000);
+    waits.add(f);
+  });
+  const abortUp = () => {
+    if (L.y === null || L.ff || L.inter > 0) return;
+    upUntil = performance.now() + 400;
+    L.cancel();
+    [...waits].forEach(f => f()); [...aborts].forEach(f => f());
+  };
+  addEventListener('wheel', e => { if (e.deltaY < -4) abortUp(); }, { capture: true, passive: true });
+  let uy = null;
+  addEventListener('touchstart', e => { uy = e.touches[0].clientY; }, { capture: true, passive: true });
+  addEventListener('touchmove', e => { if (uy !== null && e.touches[0].clientY - uy > 12) abortUp(); }, { capture: true, passive: true });
+  addEventListener('keydown', e => { if (['ArrowUp', 'PageUp', 'Home'].includes(e.key)) abortUp(); }, { capture: true });
   L.reached = (el, frac = 0.6) => new Promise(r => {
     const check = () => { if (el.getBoundingClientRect().top > innerHeight * frac) return; removeEventListener('scroll', check); r(); };
     addEventListener('scroll', check, { passive: true }); check();
@@ -242,7 +232,7 @@ const ZM = () => window.__amgZ || 1;
     y = Math.max(0, Math.min(Math.round(y), document.documentElement.scrollHeight - innerHeight));
     if (L.auto && L.y === y && toP) return toP;        // tujuan sama & masih bergerak: pakai animasi yang sama (tanpa hentakan)
     // lompat via menu (fast-forward): section yang dilewati menyelesaikan urutannya seketika, tanpa menggeser/mengunci halaman
-    if (L.ff) { L.y = null; return Promise.resolve(true); }
+    if (L.ff || (L.up() && y >= scrollY)) { L.y = null; return Promise.resolve(true); }
     const id = ++toId;                                 // false bila diambil alih L.to lain (mis. section berikutnya)
     L.y = y; L.auto = true;
     const from = scrollY, dist = y - from;
@@ -256,9 +246,11 @@ const ZM = () => window.__amgZ || 1;
   L.cancel = () => { toId++; L.auto = false; L.y = null; };   // hentikan geser otomatis + lepas kunci seketika
   L.dir = fresh => new Promise(res => {              // tunggu satu gerakan scroll: 1 = ke bawah, -1 = ke atas
     if (L.ff) return res(1);
+    if (L.up()) return res(-1);
     let ty = null;
     const t0 = performance.now();                      // fresh: abaikan sisa momentum gesture yang mulai sebelum ini
-    const done = (e, d) => { if (e && e.cancelable) e.preventDefault(); off(); res(d); };
+    L.inter++;
+    const done = (e, d) => { if (e && e.cancelable) e.preventDefault(); off(); L.inter--; res(d); };
     const onWheel = e => { if (fresh && L.gesture() < t0) { if (e.cancelable) e.preventDefault(); return; } if (Math.abs(e.deltaY) > 2) done(e, e.deltaY > 0 ? 1 : -1); };
     const onTS = e => { ty = e.touches[0].clientY; };
     const onTM = e => { if (ty === null) return; const d = ty - e.touches[0].clientY; if (Math.abs(d) > 8) done(e, d > 0 ? 1 : -1); };
@@ -306,7 +298,6 @@ window.RC_DEFAULTS = Object.freeze({
   glassBlur: 24, tealGlow: 0.35, cursor: true
 });
 window.RC_CFG = Object.assign({}, window.RC_DEFAULTS);
-try { localStorage.removeItem('rc-cfg'); } catch (e) {}   /* panel kontrol dihapus: selalu pakai nilai default (blur kaca 24px) */
 
 /* Podium section: 3 fase berurutan
    1) roda 320px berputar -> mengecil; garis gradient memanjang dari roda ke kiri/kanan + bendera & negara muncul
@@ -354,6 +345,8 @@ try { localStorage.removeItem('rc-cfg'); } catch (e) {}   /* panel kontrol dihap
     .map(q => row.querySelector(q)).filter(Boolean);
   const car = document.querySelector('.frame-2095586473');
   const latest = car && car.querySelector('.latest-races');
+  const raceTxt = car && [window.__amgLetters(car.querySelector('.race'), car.querySelector('.race'), 0, false),
+    window.__amgLetters(car.querySelector('.podium'), car.querySelector('.podium'), 0, true)].filter(Boolean);
   if (car) car.classList.add('car-ready');
   if (latest) buildLatestRaces(latest);
   row.classList.add('pi-ready');
@@ -432,7 +425,7 @@ try { localStorage.removeItem('rc-cfg'); } catch (e) {}   /* panel kontrol dihap
     return Math.max(0, Math.min(Math.round(y), document.documentElement.scrollHeight - innerHeight));
   }
   function focusAndLock(el, padTop = 40, padBottom = 40, alignTop = false, fast = false) {
-    if (L.ff) return Promise.resolve();
+    if (L.ff || L.up()) return Promise.resolve();
     const y = targetY(el, padTop, padBottom, alignTop), dist = y - scrollY;
     if (Math.abs(dist) < 2) { L.y = y; return Promise.resolve(); }
     const dur = fast ? 600 : Math.min(1100, Math.max(700, 500 + Math.abs(dist) * 0.6));   // ms
@@ -480,7 +473,12 @@ try { localStorage.removeItem('rc-cfg'); } catch (e) {}   /* panel kontrol dihap
     // Fase 2: mobil, RACE/PODIUM, Latest Races (langsung setelah fase 1, seperti video; scroll tetap terkunci)
     if (car) {
       await focusAndLock(section, 100, 0, true);       // posisi sama dengan fase 1 (tidak bergeser)
+      raceTxt.forEach(s => s.measure());                // ukur ulang lebar teks (font sudah ter-load)
+      // gradient teks (background-clip: text) tidak menembus huruf inline-block → tiap huruf membawa potongan gradient-nya
+      ['.race', '.podium'].forEach(q => { const t = car.querySelector(q); if (!t) return; t.style.setProperty('--bw', t.offsetWidth + 'px');
+        t.querySelectorAll('.hl-ch').forEach(s => s.style.setProperty('--bx', -s.offsetLeft + 'px')); });
       car.style.setProperty('--car-d', '0s'); car.classList.add('car-play');
+      setTimeout(() => raceTxt.forEach(s => s.restore()), (0.55 + 1.1 + 0.3) * 1000 + 100);
       let p2 = 0.55 + 1.1;
       if (latest) {
         latest.style.setProperty('--lr-d', '1.2s'); latest.classList.add('lr-play');
@@ -695,10 +693,11 @@ try { localStorage.removeItem('rc-cfg'); } catch (e) {}   /* panel kontrol dihap
     el.style.opacity = '0';
   });
   const nums = els.map(el => el.querySelector('.cd-num'));
-  function set(v) {
+  function set(v) {                                  // DOM hanya disentuh saat angkanya berubah (live tiap detik)
     els.forEach((el, i) => {
-      const u = el.dataset.unit;
-      nums[i].textContent = pad(v[u]);
+      const u = el.dataset.unit, s = pad(v[u]);
+      if (nums[i].textContent === s) return;
+      nums[i].textContent = s;
       el.setAttribute('aria-label', `${v[u]} ${u.toLowerCase()}`);
     });
   }
@@ -789,56 +788,34 @@ try { localStorage.removeItem('rc-cfg'); } catch (e) {}   /* panel kontrol dihap
 
 /* Hero image sequence: 301 frame diputar sesuai scroll */
 (() => {
-  const FRAMES = 301, EXT = '.avif';                  // sequence HD (301 frame)
-  // dicoba berurutan sampai frame pertama ketemu
-  const CANDIDATES = ['frame/', 'assets/frame/', 'assets/hero-sequence/'];
+  const FRAMES = 301, EXT = '.avif';                  // sequence HD (301 frame) di folder frame/
   const pin = document.querySelector('.hero-pin');
   const hero = document.querySelector('.hero-secition');
   const canvas = document.querySelector('.hero-canvas');
-  if (!pin || !hero || !canvas) { console.error('[hero] elemen hero tidak ditemukan'); return; }
-  const ctx = canvas.getContext('2d');
+  if (!pin || !hero || !canvas) return;
+  const ctx = canvas.getContext('2d', { alpha: false });
   const movers = [...document.querySelectorAll('.hero-move')];
   const W = 1440, H = 900, imgs = [];
-  const HL = window.__amgHero = { total: FRAMES, done: 0 };   // progres loading untuk loading screen
   let current = -1;
 
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  // resolusi canvas mengikuti ukuran tampil (layar besar: hero diperbesar & setinggi layar)
+  // resolusi canvas = resolusi asli frame (1280×720) setelah object-fit cover. Lebih besar dari itu tidak menambah detail
+  // (frame hanya diperbesar), tapi sangat memperberat drawImage di layar retina / besar (dulu sampai 4320px lebar)
   const sizeCanvas = () => {
-    const k = Math.min(dpr * ZM(), 3), w = Math.round(W * k), h = Math.round((hero.clientHeight || H) * k);
+    const hh = hero.clientHeight || H, k = Math.min(dpr * ZM(), 1 / Math.max(W / 1280, hh / 720));
+    const w = Math.round(W * k), h = Math.round(hh * k);
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; current = -1; }
   };
   sizeCanvas();
 
   const name = i => 'frame_' + String(i).padStart(4, '0') + EXT;
 
-  function showError(msg) {
-    const d = document.createElement('div');
-    d.textContent = msg;
-    d.style.cssText = 'position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:99;' +
-      'max-width:640px;padding:16px 20px;background:#b00020;color:#fff;font:14px/1.5 Geist,sans-serif;border-radius:8px;text-align:center';
-    hero.appendChild(d);
-    console.error('[hero] ' + msg);
-  }
-
-  function findBase(k) {
-    if (k >= CANDIDATES.length) {
-      HL.done = HL.total;                               // loader tidak menunggu frame yang tidak ada
-      showError('Frame image sequence tidak ditemukan. Pastikan file frame_0001.avif ... frame_0301.avif ada di folder frame/ (sejajar dengan index.html).');
-      return;
-    }
-    const test = new Image();
-    test.onload = () => load(CANDIDATES[k]);
-    test.onerror = () => findBase(k + 1);
-    test.src = CANDIDATES[k] + name(1);
-  }
-
-  function load(base) {
+  function load() {
     for (let i = 1; i <= FRAMES; i++) {
       const img = new Image();
-      img.src = base + name(i);
-      img.onload = () => { HL.done++; if (i === 1 || i - 1 === current) update(true); };
-      img.onerror = () => { HL.done++; };
+      img.decoding = 'async';
+      img.src = 'frame/' + name(i);
+      img.onload = () => { if (i === 1 || i - 1 === current) update(true); };
       imgs.push(img);
     }
     update(true);
@@ -853,20 +830,21 @@ try { localStorage.removeItem('rc-cfg'); } catch (e) {}   /* panel kontrol dihap
     ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
   }
 
-  let heroDone = false;                // true setelah user melewati hero; sequence tidak diputar ulang
+  let heroDone = false, folded = false;   // heroDone: sequence pernah sampai akhir (tidak diputar ulang)
+  const clamp01 = v => Math.min(1, Math.max(0, v));
   function update(force) {
     const r = pin.getBoundingClientRect();
     const total = r.height - Math.max(innerHeight, hero.getBoundingClientRect().height);
-    let p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
-    // feedback: setelah sequence sampai akhir, scroll balik ke hero langsung state 1 (tanpa sequence mundur);
-    // kembali ke paling atas halaman → sequence bisa diputar lagi dari awal
-    // kembali dari podium: frame terakhir sequence hitam → state 1 muncul bertahap (crossfade mengikuti scroll), tidak sekedip
-    let fade = 1;
+    let p = total > 0 ? clamp01(-r.top / total) : 0, fade = 1;
     if (p >= 1) heroDone = true;
-    else if (heroDone && p <= 0) heroDone = false;
-    else if (heroDone) p = 0;                         // feedback: kembali dari podium langsung state awal (tanpa dissolve)
-    const showFade = heroDone && fade < 1 ? fade : 1;
-    if (canvas.__fade !== showFade) { canvas.style.opacity = showFade === 1 ? '' : showFade.toFixed(3); canvas.__fade = showFade; }
+    if (folded) {
+      // feedback 4/12: hero sudah jadi section biasa. Saat user kembali dari podium, frame terakhir (hitam) berganti ke
+      // state 1 secara bertahap mengikuti seberapa banyak hero terlihat, bukan layar hitam lalu konten muncul tiba-tiba
+      p = 0;
+      const hr = hero.getBoundingClientRect(), v = clamp01(hr.bottom / Math.min(innerHeight, hr.height));
+      fade = v * v * (3 - 2 * v);
+    } else if (heroDone) p = 1;                       // menunggu dilipat: tahan frame terakhir (tidak lompat ke state 1)
+    if (canvas.__fade !== fade) { canvas.style.opacity = fade >= 1 ? '' : fade.toFixed(3); canvas.__fade = fade; }
 
     if (imgs.length) {
       const idx = Math.min(FRAMES - 1, Math.floor(p * FRAMES));
@@ -878,39 +856,39 @@ try { localStorage.removeItem('rc-cfg'); } catch (e) {}   /* panel kontrol dihap
       }
     }
 
-    // feedback 4/12: SILVER, ARROWS & Closest Races dissolve begitu sequence mencapai 30% (muncul lagi di bawah 30%)
-    const gone = p >= 0.3;
+    // feedback 4/12: SILVER, ARROWS & Closest Races dissolve begitu sequence mencapai 30% (muncul lagi di bawah 30%);
+    // setelah dilipat: muncul saat lebih dari separuh hero terlihat
+    const gone = folded ? fade < 0.5 : p >= 0.3;
     if (movers.gone !== gone) { movers.gone = gone; movers.forEach(el => el.classList.toggle('hero-gone', gone)); }
   }
 
-  // feedback 3/12: setelah sequence selesai dan hero sudah lewat layar, pin hero dilipat jadi setinggi hero biasa
-  // (sekali untuk seluruh kunjungan). Tanpa ini, balik ke hero dari bawah harus melewati ±1800px pin yang diam
-  // (terasa scroll freeze) lalu gambar melompat ke frame terakhir. Posisi scroll dikoreksi supaya konten tidak bergeser.
-  let folded = false;
+  // feedback 3/12 & 4/12: begitu sequence selesai (hero menempel di bawah pin), pin hero dilipat jadi setinggi hero biasa
+  // (sekali untuk seluruh kunjungan). Tanpa ini, balik ke hero dari podium harus melewati ±2 layar pin berisi frame hitam
+  // (layar hitam / terasa freeze). Hero tetap di posisi layarnya: scroll (dan kunci section, bila aktif) dikoreksi.
   function fold() {
     const Lk = window.__amgLock;
-    if (folded || !heroDone || (Lk && (Lk.y !== null || Lk.auto))) return;
-    if (pin.getBoundingClientRect().bottom > 0) return;              // hero masih terlihat: tunggu sampai lewat
+    if (folded || !heroDone || (Lk && Lk.auto)) return;
+    if (pin.getBoundingClientRect().bottom > innerHeight + 1) return;
     const ref = pin.nextElementSibling || pin.parentElement, before = ref.getBoundingClientRect().top, y0 = scrollY;
     pin.classList.add('hero-done'); folded = true;
     const d = ref.getBoundingClientRect().top - before;              // negatif: konten di bawah naik (0 bila browser sudah menjangkar)
+    if (Lk && Lk.y !== null) Lk.y = Math.max(0, Lk.y + Math.round(d));
     if (Math.abs(d) > 0.5) scrollTo({ top: scrollY + d, behavior: 'instant' });
     if (Lk && Lk.shift && scrollY !== y0) Lk.shift(scrollY - y0);
-    update(true);
   }
 
   let ticking = false;
   addEventListener('scroll', () => {
     if (ticking) return;
     ticking = true;
-    requestAnimationFrame(() => { update(); fold(); ticking = false; });
+    requestAnimationFrame(() => { fold(); update(); ticking = false; });
   }, { passive: true });
   addEventListener('resize', () => { sizeCanvas(); update(true); });
   update(true);
-  findBase(0);
+  load();
 })();
 
-/* Statement: pin + sequence helmet + teks (komposisi Figma, scroll dihaluskan) */
+/* Statement: pin + sequence helmet + teks (komposisi Figma) */
 (() => {
   const sec = document.querySelector('.option-2');
   const stage = sec && sec.querySelector('.st-stage');
@@ -943,16 +921,10 @@ try { localStorage.removeItem('rc-cfg'); } catch (e) {}   /* panel kontrol dihap
     const Lk = window.__amgLock;
     if (Lk && Lk.ff) { target = cur = ENTER_P; textIn = 1; played = seen = true; render(cur); return; }
     entering = true;
-    // feedback 3/12 (freeze): selama teks masuk scroll dikunci ±1,5 dtk; scroll ke ATAS membatalkan kunci seketika
-    // (teks langsung utuh) supaya user bisa kembali ke section di atas tanpa tertahan
-    let abort = false, ty = null;
-    const up = () => { if (abort) return; abort = true; if (Lk) Lk.cancel(); };
-    const onW = e => { if (e.deltaY < -2) up(); };
-    const onTS = e => { ty = e.touches[0].clientY; };
-    const onTM = e => { if (ty !== null && e.touches[0].clientY - ty > 8) up(); };
-    const onK = e => { if (['ArrowUp', 'PageUp', 'Home'].includes(e.key)) up(); };
-    addEventListener('wheel', onW, { capture: true, passive: true }); addEventListener('touchstart', onTS, { capture: true, passive: true });
-    addEventListener('touchmove', onTM, { capture: true, passive: true }); addEventListener('keydown', onK, { capture: true });
+    // feedback 3/12 (freeze): selama teks masuk scroll dikunci ±1,5 dtk; scroll ke ATAS (kunci bersama) membatalkan kunci
+    // seketika dan teks langsung utuh, supaya user bisa kembali ke section di atas tanpa tertahan
+    let abort = false;
+    const offUp = Lk ? Lk.onUp(() => { abort = true; }) : () => {};
     const r = sec.getBoundingClientRect(), total = r.height - innerHeight;
     if (Lk) await Lk.to(scrollY + r.top + ENTER_P * total, 350);
     if (!abort) target = cur = ENTER_P;
@@ -961,8 +933,7 @@ try { localStorage.removeItem('rc-cfg'); } catch (e) {}   /* panel kontrol dihap
       textIn = abort ? 1 : inOut(Math.min(1, (now - t0) / ENTER_DUR)); render(cur);
       if (textIn < 1) requestAnimationFrame(anim); else res();
     })(t0));
-    removeEventListener('wheel', onW, { capture: true }); removeEventListener('touchstart', onTS, { capture: true });
-    removeEventListener('touchmove', onTM, { capture: true }); removeEventListener('keydown', onK, { capture: true });
+    offUp();
     played = seen = true; entering = false;
     if (Lk && !abort) Lk.release();
   }
@@ -997,20 +968,18 @@ try { localStorage.removeItem('rc-cfg'); } catch (e) {}   /* panel kontrol dihap
     const r = sec.getBoundingClientRect(), total = r.height - innerHeight;
     return total > 0 ? clamp(-r.top / total) : 1;
   }
-  function tick() {                                                    // scroll dihaluskan (lerp) → gerakan lembut
-    cur += (target - cur) * 0.12;
-    if (Math.abs(target - cur) < 0.0005) cur = target;
-    render(cur);
-    raf = cur !== target ? requestAnimationFrame(tick) : 0;
-  }
+  // feedback 4/12: tanpa smoothing kedua (lerp) di atas smooth scroll global → kecepatan sama dengan section lain
   function onScroll() {
-    const r = sec.getBoundingClientRect();
-    if (r.bottom < -200 || r.top > innerHeight + 200) return;
-    target = progress();
-    if (Math.abs(target - cur) > 0.25) cur = target;                   // lompat jauh (mis. reload di tengah): langsung
-    if (entering) return;
-    if (!played && target >= ENTER_P) { enterText(); return; }
-    if (!raf) raf = requestAnimationFrame(tick);
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      const r = sec.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > innerHeight + 200) return;
+      target = progress();
+      if (entering) return;
+      if (!played && target >= ENTER_P) { enterText(); return; }
+      cur = target; render(cur);
+    });
   }
   // sejajarkan wireframe (canvas) dengan helmet Figma: bbox wireframe di frame 1280×720 = (232,42)–(1060,668).
   // Batas piksel helmet (alpha > 60) setelah diputar −15° di kotak 924×800, relatif ke tengah layar — dihitung sekali
@@ -1140,195 +1109,6 @@ try { localStorage.removeItem('rc-cfg'); } catch (e) {}   /* panel kontrol dihap
   io.observe(sec);
 })();
 
-/* ===== Komentar ala Figma (minimal, UX-first) =====
-   C / tombol: mode komentar • klik di mana saja: pin + ketik, Enter kirim (Shift+Enter baris baru), Esc batal
-   klik pin / baris: edit • Copy: salin semua (lengkap dengan section, elemen, selector, posisi) lalu kosongkan, bisa Undo */
-(() => {
-  const KEY = 'amg-comments';
-  const $ = s => document.querySelector(s);
-  const fab = $('.cm-fab'), layer = $('.cm-layer'), panel = $('.cm-panel'), list = panel.querySelector('.cm-list'), hint = $('.cm-hint');
-  const ed = $('.cm-editor'), ta = ed.querySelector('textarea'), send = ed.querySelector('.cm-send'), toast = $('.cm-toast');
-  let items = []; try { items = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { items = []; }
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(items, (k, v) => k === '_pin' ? undefined : v)); } catch (e) {} };
-  const SECTIONS = [
-    ['.site-nav', 'Navbar'], ['.hero-pin', 'Hero'], ['.landing-page > .option', 'Podium races'],
-    ['.frame-2095586544', 'Next races (countdown)'], ['.option-2', 'Statement (helmet)'], ['.option-3', 'Anatomy of speed'],
-    ['.frame-2095586364', 'Drivers (Teams line up)'], ['.option-4', 'Steering systems'], ['.nerve-system', 'Nerve system'],
-    ['.option-5', 'Partners (Driven ecosystem)'], ['.option-6', 'Community / footer']
-  ];
-  const txt = el => (el.getAttribute && (el.getAttribute('aria-label') || el.getAttribute('alt'))) || (el.textContent || '').trim().replace(/\s+/g, ' ');
-  function describe(el) {
-    const secPair = SECTIONS.find(([sel]) => el.closest(sel));
-    const secEl = secPair ? el.closest(secPair[0]) : null;
-    let section = secPair ? secPair[1] : 'Lainnya';
-    // detail sub-bagian yang sering dikomentari
-    const card = el.closest('.frame-2095586604 > div');
-    if (card && card.querySelector('[class^="frame-2095586401"] h1')) section += ' › kartu "' + card.querySelector('[class^="frame-2095586401"] h1').textContent.trim() + '"';
-    else if (el.closest('.frame-2095586576') || el.closest('.closest-races')) section += ' › kartu Closest Races (' + (document.querySelector('.cr-name')?.textContent || '') + ')';
-    else if (el.closest('.frame-2095586508-3')) section += ' › kartu sirkuit';
-    const cls = typeof el.className === 'string' ? el.className.trim().split(/\s+/).filter(c => !/^(is-|cm-)/.test(c)).slice(0, 2).join('.') : '';
-    const label = el.tagName.toLowerCase() + (cls ? '.' + cls : '');
-    let t = txt(el); if (t.length > 50) t = t.slice(0, 50) + '…';
-    return { section, label, text: t, selector: selectorOf(el, secEl) };
-  }
-  function selectorOf(el, root) {
-    const parts = [];
-    let n = el;
-    while (n && n !== document.body && n.nodeType === 1) {
-      const cls = typeof n.className === 'string' ? n.className.trim().split(/\s+/).filter(c => c && !/^(is-|cm-|nr-|rc-|car-|pi-|lr-|tl-)/.test(c)) : [];
-      if (cls.length && document.querySelectorAll('.' + cls[0]).length === 1) { parts.unshift('.' + cls[0]); break; }
-      const idx = n.parentElement ? [...n.parentElement.children].indexOf(n) + 1 : 1;
-      parts.unshift((cls.length ? '.' + cls[0] : n.tagName.toLowerCase()) + ':nth-child(' + idx + ')');
-      if (n === root) break;
-      n = n.parentElement;
-    }
-    return parts.join(' > ');
-  }
-  const findEl = c => { try { return c.selector ? document.querySelector(c.selector) : null; } catch (e) { return null; } };
-  // posisi pin di layar: ikut elemen (transform, sticky, animasi); cadangan: koordinat halaman
-  function screenPos(c) {
-    const el = findEl(c);
-    if (el) { const r = el.getBoundingClientRect(); if (r.width || r.height) return [r.left + c.fx * r.width, r.top + c.fy * r.height]; }
-    return [c.pageX - scrollX, c.pageY - scrollY];
-  }
-  const isOn = () => document.body.classList.contains('cm-on');
-  let draft = null, editing = null, raf = 0;
-  function renderPins() {
-    layer.innerHTML = '';
-    items.forEach((c, i) => {
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'cm-pin'; b.textContent = i + 1; b.title = c.text;
-      b.addEventListener('click', e => { e.stopPropagation(); openEditor(c); });
-      c._pin = b; layer.appendChild(b);
-    });
-    if (draft) { const b = document.createElement('div'); b.className = 'cm-pin is-draft'; b.textContent = items.length + 1; draft._pin = b; layer.appendChild(b); }
-    place();
-  }
-  function place() {
-    [...items, ...(draft ? [draft] : [])].forEach(c => {
-      if (!c._pin) return;
-      const [x, y] = screenPos(c);
-      c._pin.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
-      c._pin.classList.toggle('is-off', y < -40 || y > innerHeight + 40);
-    });
-    if (editing) placeEditor();
-  }
-  const loop = () => { place(); raf = isOn() ? requestAnimationFrame(loop) : 0; };
-  function renderList() {
-    fab.querySelector('.cm-count').textContent = items.length || '';
-    panel.classList.toggle('is-empty', !items.length);
-    hint.classList.toggle('is-on', !items.length && !editing);
-    panel.querySelector('.cm-total').textContent = items.length + ' komentar';
-    list.innerHTML = '';
-    items.forEach((c, i) => {
-      const row = document.createElement('div'); row.className = 'cm-item';
-      row.innerHTML = `<span class="cm-n">${i + 1}</span><div><div class="cm-sec"></div><div class="cm-txt"></div></div><button type="button" class="cm-icon" title="Hapus" aria-label="Hapus komentar ${i + 1}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`;
-      row.querySelector('.cm-sec').textContent = c.section;
-      row.querySelector('.cm-txt').textContent = c.text;
-      row.addEventListener('click', () => goTo(c));
-      row.querySelector('.cm-icon').addEventListener('click', e => { e.stopPropagation(); remove(c); });
-      list.appendChild(row);
-    });
-  }
-  function goTo(c) {
-    const [, y] = screenPos(c);
-    if (y < 80 || y > innerHeight - 80) document.documentElement.scrollTop += y - innerHeight / 2;
-    setTimeout(() => { c._pin && c._pin.classList.add('is-focus'); setTimeout(() => c._pin && c._pin.classList.remove('is-focus'), 900); openEditor(c); }, 120);
-  }
-  function placeEditor() {
-    const [x, y] = screenPos(editing), w = ed.offsetWidth, h = ed.offsetHeight;
-    ed.style.left = Math.min(innerWidth - w - 12, Math.max(12, x + 16)) + 'px';
-    ed.style.top = Math.min(innerHeight - h - 12, Math.max(12, y - h / 2 - 14)) + 'px';
-  }
-  function openEditor(c, isNew) {
-    if (editing && editing !== c) commit(true);
-    editing = c;
-    ta.value = isNew ? '' : c.text;
-    ed.querySelector('.cm-remove').style.display = isNew ? 'none' : '';
-    ed.classList.add('is-open'); syncSend(); placeEditor(); hint.classList.remove('is-on');
-    ta.focus({ preventScroll: true }); ta.setSelectionRange(ta.value.length, ta.value.length);   // langsung fokus: bisa langsung mengetik
-  }
-  const syncSend = () => { send.disabled = !ta.value.trim(); };
-  function closeEditor() { ed.classList.remove('is-open'); editing = null; if (draft) { draft = null; renderPins(); } renderList(); }
-  function commit(quiet) {                             // kosong → batal (komentar lama yang dikosongkan ikut terhapus)
-    const c = editing, v = ta.value.trim();
-    if (!c) return;
-    if (c === draft) { if (v) { c.text = v; delete c._pin; items.push(c); } draft = null; }
-    else if (v) c.text = v; else items = items.filter(x => x !== c);
-    save(); ed.classList.remove('is-open'); editing = null; if (!quiet) { renderPins(); renderList(); }
-  }
-  function remove(c) { items = items.filter(x => x !== c); save(); if (editing === c) { ed.classList.remove('is-open'); editing = null; } renderPins(); renderList(); }
-  function setOn(on) {
-    document.body.classList.toggle('cm-on', on); fab.setAttribute('aria-pressed', on);
-    if (!on && editing) commit();
-    renderPins(); renderList();
-    if (on && !raf) raf = requestAnimationFrame(loop);
-  }
-  fab.addEventListener('click', () => setOn(!isOn()));
-  send.addEventListener('click', () => commit());
-  ed.querySelector('.cm-remove').addEventListener('click', () => editing && remove(editing));
-  ta.addEventListener('input', syncSend);
-  ta.addEventListener('keydown', e => {
-    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); commit(); }
-    else if (e.key === 'Escape') { e.preventDefault(); closeEditor(); }
-    e.stopPropagation();
-  });
-  addEventListener('keydown', e => {
-    const tag = (e.target.tagName || '').toLowerCase();
-    if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.target.isContentEditable || e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.key === 'c' || e.key === 'C') { e.preventDefault(); setOn(!isOn()); }
-    else if (e.key === 'Escape' && isOn()) { if (editing) closeEditor(); else setOn(false); }
-  });
-  // klik di halaman saat mode komentar: interaksi website tidak jalan, yang terjadi hanya menaruh pin
-  const isUI = t => t.closest && t.closest('.cm-ui');
-  ['pointerdown', 'mousedown', 'pointerup', 'mouseup'].forEach(type => addEventListener(type, e => {
-    if (isOn() && !isUI(e.target)) { e.preventDefault(); e.stopPropagation(); }
-  }, true));
-  addEventListener('click', e => {
-    if (!isOn() || isUI(e.target)) return;
-    e.preventDefault(); e.stopPropagation();
-    if (editing) { commit(); return; }                 // klik di luar kotak: simpan (atau batal kalau kosong), seperti Figma
-    const el = e.target, r = el.getBoundingClientRect(), d = describe(el);
-    draft = { id: Date.now(), section: d.section, label: d.label, elText: d.text, selector: d.selector,
-      fx: r.width ? (e.clientX - r.left) / r.width : 0, fy: r.height ? (e.clientY - r.top) / r.height : 0,
-      cx: Math.round(e.clientX), cy: Math.round(e.clientY), pageX: e.clientX + scrollX, pageY: e.clientY + scrollY,
-      scrollY: Math.round(scrollY), vw: innerWidth, vh: innerHeight, time: new Date().toISOString(), text: '' };
-    renderPins(); openEditor(draft, true);
-  }, true);
-  // Copy: teks lengkap & presisi supaya bisa dikerjakan tepat sasaran
-  function exportText() {
-    const head = `Feedback – Mercedes-AMG F1 landing page (index.html) · ${items.length} komentar · ${new Date().toLocaleString('id-ID')}`;
-    const body = items.map((c, i) => [
-      `#${i + 1} · ${c.section}`,
-      `Elemen: ${c.label}${c.elText ? ' "' + c.elText + '"' : ''}`,
-      `Selector: ${c.selector || '-'}`,
-      `Posisi: ${Math.round(c.fx * 100)}% × ${Math.round(c.fy * 100)}% di elemen · klik layar (${c.cx ?? '-'}, ${c.cy ?? '-'}) · scrollY ${c.scrollY ?? Math.round(c.pageY - (c.cy || 0))} · halaman y ${Math.round(c.pageY)}px · viewport ${c.vw}×${c.vh}`,
-      `Komentar: ${c.text}`
-    ].join('\n')).join('\n\n');
-    return head + '\n\n' + body;
-  }
-  const tMsg = toast.querySelector('span'), tBtn = toast.querySelector('button');
-  let undoFn = null;
-  function flash(msg, undo) {
-    tMsg.textContent = msg; tBtn.textContent = undo ? 'Undo' : ''; undoFn = undo || null;
-    toast.classList.add('is-on'); clearTimeout(flash.t); flash.t = setTimeout(() => { toast.classList.remove('is-on'); undoFn = null; }, undo ? 6000 : 1800);
-  }
-  tBtn.addEventListener('click', () => { if (undoFn) undoFn(); toast.classList.remove('is-on'); undoFn = null; });
-  panel.querySelector('.cm-copy').addEventListener('click', async () => {
-    if (editing) commit();
-    if (!items.length) return;
-    const t = exportText();
-    try { await navigator.clipboard.writeText(t); }
-    catch (e) { const a = document.createElement('textarea'); a.value = t; a.className = 'cm-ui'; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); }
-    const copied = items, n = items.length;
-    items = []; save(); renderPins(); renderList();     // sudah disalin = sudah dibaca → kosongkan
-    flash(n + ' komentar disalin', () => { items = copied; save(); renderPins(); renderList(); });
-  });
-  addEventListener('resize', place);
-  renderList();
-})();
-
-
-
 /* ===== Anatomy of Speed: step per scroll (sesuai video) ===== */
 (() => {
   const sec = document.querySelector('.option-3'), L = window.__amgLock;
@@ -1443,10 +1223,12 @@ try { localStorage.removeItem('rc-cfg'); } catch (e) {}   /* panel kontrol dihap
       await L.to(stopY(0)); await L.wait(0.5);
       idx = 0; playCallout(C[0]); await L.wait(0.9);
     } else await goStep(start);
+    L.inter++;                                         // mode step: scroll ke atas = callout sebelumnya (bukan batal)
     for (;;) {
       const d = await L.dir();
       if (d > 0 && idx < C.length - 1) { await goStep(idx + 1); continue; }
       if (d < 0 && idx > 0) { await goStep(idx - 1); continue; }
+      L.inter--;
       offAll(); hideCallout(C[idx]);
       if (d > 0) {                                     // keluar ke bawah: satu luncuran halus ke Teams (+240)
         state = 'below';
@@ -1604,10 +1386,11 @@ try { localStorage.removeItem('rc-cfg'); } catch (e) {}   /* panel kontrol dihap
   // (feedback 4/12: 2 detik; scroll tetap terkunci), lalu lanjut ke fitur steering (pinned)
   const fillRing = () => new Promise(res => {
     const render = p => { fg.style.strokeDashoffset = (1 - p).toFixed(4); tickEls.forEach(t => t.classList.toggle('is-on', p > 0 && +t.dataset.a <= p * 360 + 0.5)); pct.textContent = `(${Math.round(p * 100)}%)`; };
-    if (L.ff) { render(1); return res(); }
+    if (L.ff || L.up()) { render(1); return res(); }
     const DUR = 2000, t0 = performance.now(), ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
     hint.classList.add('is-gone');
-    (function tick(now) { const t = Math.min(1, (now - t0) / DUR); render(ease(t)); if (t < 1) requestAnimationFrame(tick); else res(); })(t0);
+    let up = false; const off = L.onUp(() => { up = true; });     // scroll ke atas: cincin langsung penuh
+    (function tick(now) { const t = up ? 1 : Math.min(1, (now - t0) / DUR); render(ease(t)); if (t < 1) requestAnimationFrame(tick); else { off(); res(); } })(t0);
   });
   // cincin + label dalam bingkai 900px yang diskalakan agar muat tinggi section (layar besar: dulu terpotong atas/bawah)
   const ringWrap = document.createElement('div'); ringWrap.className = 'sw-ringwrap'; sec.appendChild(ringWrap); ringWrap.append(ring, hint, pct);
@@ -1653,10 +1436,12 @@ try { localStorage.removeItem('rc-cfg'); } catch (e) {}   /* panel kontrol dihap
   // Pin hanya nonaktif setelah user menyelesaikan section ini lalu kembali lagi (dari bawah atau atas): fitur dipilih lewat klik.
   let introDone = false;
   async function features() {
+    L.inter++;                                         // mode step: scroll ke atas = fitur sebelumnya (bukan batal)
     for (;;) {
       const d = await L.dir();
       if (d > 0 && cur < FEAT.length - 1) { setFeature(cur + 1); await L.wait(0.7); continue; }
       if (d < 0 && cur > 0) { setFeature(cur - 1); await L.wait(0.7); continue; }
+      L.inter--;
       return d;
     }
   }
@@ -1702,10 +1487,11 @@ window.__amgSeq = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
     if (xfade && k >= 0 && ok(frames[k])) { g.globalAlpha = (k + 1) / (xfade + 1); g.drawImage(frames[k], 0, 0, c.width, c.height); }
   }
   const span = n - xfade;                                     // panjang loop setelah crossfade
+  let shown = -1;
   function tick(t) {
     if (!on) return;
-    const f = Math.floor((t - t0) / 1000 * fps);
-    draw(f < n ? f : xfade + (f - n) % span);
+    const f = Math.floor((t - t0) / 1000 * fps), i = f < n ? f : xfade + (f - n) % span;
+    if (i !== shown || last !== i) { draw(i); shown = i; }   // gambar hanya saat frame berganti (24 fps), bukan tiap refresh layar
     raf = requestAnimationFrame(tick);
   }
   const play = () => { if (on) return; load(); on = true; t0 = performance.now(); raf = requestAnimationFrame(tick); };
@@ -1763,9 +1549,11 @@ window.__amgSeq = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
   // resolve 1 = selesai mengecil, -1 = user scroll ke atas di awal (keluar ke atas, kembali full screen)
   const shrink = () => new Promise(res => {
     if (L.ff) { setShrink(0); toFrame(ENTRY_F); return res(1); }
+    if (L.up()) return res(-1);
     const SPAN = 900;                                  // jarak scroll (px delta) untuk mengecil penuh
     let pt = 0, pc = 0, raf = 0, ty = null, done = false;
-    const finish = d => { if (done) return; done = true; off(); cancelAnimationFrame(raf); res(d); };
+    L.inter++;                                         // fase interaktif: menangani scroll ke atas sendiri
+    const finish = d => { if (done) return; done = true; L.inter--; off(); cancelAnimationFrame(raf); res(d); };
     const push = dy => {
       if (dy < 0 && pt <= 0 && pc < 0.02) return finish(-1);
       pt = Math.min(1, Math.max(0, pt + dy / SPAN));
@@ -1869,10 +1657,12 @@ window.__amgSeq = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
       entryDone = false; addEventListener('scroll', onEntryScroll, { passive: true });
       await L.to(Math.max(0, top() - innerHeight * 0.75), 700); L.release(); entry(); state = 'above'; return;
     }
+    L.inter++;                                         // mode step: scroll ke atas = nilai sebelumnya (bukan batal)
     for (;;) {
       const d = await L.dir(true);
       if (d > 0 && vi < DATA.length - 1) { vi++; setVal(vi); toFrame(ENTRY_F + vi * STEP_F); await L.wait(0.6); continue; }
       if (d < 0 && vi > 0) { vi--; setVal(vi); toFrame(ENTRY_F + vi * STEP_F); await L.wait(0.6); continue; }
+      L.inter--;
       if (d > 0) { toFrame(239); await L.to(top() + innerHeight * 0.35, 600); }
       else await L.to(Math.max(0, top() - innerHeight * 0.75), 700);
       L.release(); state = 'done'; return;              // feedback: setelah itu tidak di-pin lagi (nilai dipilih dengan klik)
@@ -2010,7 +1800,7 @@ window.__amgSeq = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
   }
   addEventListener('wheel', e => {
     if (e.defaultPrevented || e.ctrlKey || L.y !== null || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-    if (e.target.closest && e.target.closest('.cm-ui, .rc-panel, textarea, select')) return;   // panel yang bisa di-scroll sendiri
+    if (e.target.closest && e.target.closest('textarea, select')) return;   // panel yang bisa di-scroll sendiri
     e.preventDefault();
     const d = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
     if (!raf) target = cur = scrollY;                  // mulai dari posisi sekarang (bisa berubah oleh scrollbar/keyboard/section)

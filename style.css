@@ -64,13 +64,7 @@ p, h1, h2, h3, h4, h5, h6 { margin: 0; }
 .vector-31 { position: absolute; left: 0.264453px; top: 26.080372px; width: 3.3671875px; height: 0.59375px; z-index: 31; display: block; }
 .closest-races { position: absolute; z-index: 14; left: 83.333333%; top: 68.333347%; width: 13.888888%; height: 2.444444%; font-size: 16px; font-family: "Geist", "Helvetica Neue", sans-serif; font-weight: 500; color: rgb(255, 255, 255); line-height: 1.399999976158142; text-align: left; white-space: pre-wrap; letter-spacing: -0.02em; }
 .frame-2095586576 { position: absolute; left: 1200px; top: 629.999146px; width: 199.999985px; height: 214.000015px; z-index: 15; border-radius: 8px; backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
-.union { position: absolute; left: 0.000977px; top: 0.001563px; width: 200.03125px; height: 212px; z-index: 1; border-radius: 6px; backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); display: block; }
-.image-50-vectorized { position: absolute; left: 13.999219px; top: 28.000586px; width: 172.046875px; height: 143px; z-index: 5; overflow: hidden; }
-.vector-63 { position: absolute; left: 5.511719px; top: 2.94165px; width: 163.234375px; height: 127.6484375px; z-index: 1; display: block; }
-.vector-64 { position: absolute; left: 119.708595px; top: 45.131935px; width: 3.640625px; height: 3.3515625px; z-index: 2; display: block; }
-.vector-65 { position: absolute; left: 69.008591px; top: 92.609718px; width: 1.2265625px; height: 1.65625px; z-index: 3; display: block; }
-.vector-66 { position: absolute; left: 62.973438px; top: 105.71875px; width: 4.953125px; height: 5.9609375px; z-index: 4; display: block; }
-.vector-67 { position: absolute; left: 67.278908px; top: 102.526566px; width: 2.984375px; height: 4.8359375px; z-index: 5; display: block; }
+
 .option { height: 1400px; flex-shrink: 0; min-height: 1400px; width: 1440px; position: relative; background-color: rgb(11, 11, 11); overflow: hidden; z-index: 2; }
 .frame-2095586473 { position: absolute; left: 3.637979e-12px; top: 260.000671px; width: 1440px; height: 646.059021px; z-index: 1; overflow: hidden; }
 .w17-studio-desktop-wallpaper-3-3 { position: absolute; left: 3.637979e-12px; top: 39.998634px; width: 1440px; height: 573px; z-index: 1; display: block; }
@@ -233,729 +227,7 @@ p, h1, h2, h3, h4, h5, h6 { margin: 0; }
 .frame-2095586544 { height: calc(100vh / var(--z)); flex-shrink: 0; min-height: 0; width: 1440px; position: relative; background-color: rgb(11, 11, 11); overflow: hidden; z-index: 3; }
 .node-151922 { position: absolute; z-index: 1; left: 66.736086%; top: 40.111308%; width: 29.916666%; height: auto; font-size: 240.000015px; font-family: "SCHABO", "Anton", Impact, sans-serif; font-weight: 400; color: rgb(93, 93, 93); text-transform: uppercase; line-height: 0.8999999761581421; text-align: left; white-space: nowrap; }
 .node-151923 { position: absolute; z-index: 2; left: 3.333333%; top: 40.111308%; width: 30.124999%; height: auto; font-size: 240.000015px; font-family: "SCHABO", "Anton", Impact, sans-serif; font-weight: 400; color: rgb(255, 255, 255); text-transform: uppercase; line-height: 0.8999999761581421; text-align: left; white-space: nowrap; }
-.mask-group { position: absolute; left: 420px; top: 176.999222px; width: 600px; height: 600px; z-index: 3; mask-image: url("assets/e26e2826eeee.avif"); mask-size: 600.0000px 600.0000px; mask-repeat: no-repeat; -webkit-mask-image: url("assets/e26e2826eeee.avif"); -webkit-mask-size: 600.0000px 600.0000px; -webkit-mask-repeat: no-repeat; }
-.frame-2095586501 { position: absolute; left: -341.8078px; top: 0.000195px; width: 1282.094727px; height: 599.493286px; z-index: 2; display: flex; flex-direction: column; gap: 8.108108px; justify-content: center; align-items: center; }
-.frame-2095586499 { height: 23.817568px; flex-shrink: 0; width: 1214.189209px; display: flex; flex-direction: row; gap: 8.108108px; justify-content: flex-start; align-items: center; position: relative; z-index: 1; }
-.vector-32-2 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 1; }
-.vector-33-2 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 2; }
-.vector-34-2 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 3; }
-.vector-35-2 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 4; }
-.vector-31-2 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 5; }
-.vector-36-2 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 6; }
-.vector-37-2 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 7; }
-.vector-38-2 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 8; }
-.vector-39-2 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 9; }
-.vector-40-2 { width: 22.859375px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 10; display: block; }
-.vector-41-2 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 11; display: block; }
-.vector-42-2 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 12; display: block; }
-.vector-43-2 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 13; display: block; }
-.vector-44-2 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 14; display: block; }
-.vector-45-2 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 15; display: block; }
-.vector-46-2 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 16; display: block; }
-.vector-47-2 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 17; display: block; }
-.vector-48-2 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 18; display: block; }
-.vector-49-2 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 19; display: block; }
-.vector-50-2 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 20; display: block; }
-.vector-51-2 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 21; display: block; }
-.vector-52-2 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 22; display: block; }
-.vector-53-2 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 23; display: block; }
-.vector-54-2 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 24; display: block; }
-.vector-55-2 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 25; display: block; }
-.vector-56-2 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 26; display: block; }
-.vector-57-2 { width: 24.3984375px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 27; display: block; }
-.vector-58-2 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 28; }
-.vector-59-2 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 29; }
-.vector-60-2 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 30; }
-.vector-61-2 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 31; }
-.vector-62-2 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 32; }
-.vector-63-2 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 33; }
-.vector-64-2 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 34; }
-.vector-65-2 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 35; }
-.vector-66-2 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 36; }
-.frame-2095586500 { height: 23.817568px; flex-shrink: 0; width: 1282.094727px; display: flex; flex-direction: row; gap: 8.108108px; justify-content: flex-start; align-items: center; position: relative; z-index: 2; }
-.vector-32-3 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 1; }
-.vector-34-3 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 2; }
-.vector-35-3 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 3; }
-.vector-31-3 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 4; }
-.vector-36-3 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 5; }
-.vector-37-3 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 6; }
-.vector-38-3 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 7; }
-.vector-39-3 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 8; }
-.vector-40-3 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 9; }
-.vector-41-3 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 10; }
-.vector-42-3 { width: 22.8515625px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 11; display: block; }
-.vector-43-3 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 12; display: block; }
-.vector-44-3 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 13; display: block; }
-.vector-45-3 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 14; display: block; }
-.vector-46-3 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 15; display: block; }
-.vector-47-3 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 16; display: block; }
-.vector-48-3 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 17; display: block; }
-.vector-49-3 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 18; display: block; }
-.vector-50-3 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 19; display: block; }
-.vector-51-3 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 20; display: block; }
-.vector-52-3 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 21; display: block; }
-.vector-53-3 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 22; display: block; }
-.vector-54-3 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 23; display: block; }
-.vector-55-3 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 24; display: block; }
-.vector-56-3 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 25; display: block; }
-.vector-57-3 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 26; display: block; }
-.vector-58-3 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 27; display: block; }
-.vector-59-3 { width: 24.3984375px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 28; display: block; }
-.vector-60-3 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 29; }
-.vector-61-3 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 30; }
-.vector-62-3 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 31; }
-.vector-63-3 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 32; }
-.vector-64-3 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 33; }
-.vector-65-3 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 34; }
-.vector-66-3 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 35; }
-.vector-67-2 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 36; }
-.vector-68-2 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 37; }
-.vector-69-2 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 38; }
-.frame-2095586501-2 { height: 23.817568px; flex-shrink: 0; width: 1214.189209px; display: flex; flex-direction: row; gap: 8.108108px; justify-content: flex-start; align-items: center; position: relative; z-index: 3; }
-.vector-32-4 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 1; }
-.vector-33-3 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 2; }
-.vector-34-4 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 3; }
-.vector-35-4 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 4; }
-.vector-31-4 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 5; }
-.vector-36-4 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 6; }
-.vector-37-4 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 7; }
-.vector-38-4 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 8; }
-.vector-39-4 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 9; }
-.vector-40-4 { width: 22.859375px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 10; display: block; }
-.vector-41-4 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 11; display: block; }
-.vector-42-4 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 12; display: block; }
-.vector-43-4 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 13; display: block; }
-.vector-44-4 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 14; display: block; }
-.vector-45-4 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 15; display: block; }
-.vector-46-4 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 16; display: block; }
-.vector-47-4 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 17; display: block; }
-.vector-48-4 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 18; display: block; }
-.vector-49-4 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 19; display: block; }
-.vector-50-4 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 20; display: block; }
-.vector-51-4 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 21; display: block; }
-.vector-52-4 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 22; display: block; }
-.vector-53-4 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 23; display: block; }
-.vector-54-4 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 24; display: block; }
-.vector-55-4 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 25; display: block; }
-.vector-56-4 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 26; display: block; }
-.vector-57-4 { width: 24.3984375px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 27; display: block; }
-.vector-58-4 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 28; }
-.vector-59-4 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 29; }
-.vector-60-4 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 30; }
-.vector-61-4 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 31; }
-.vector-62-4 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 32; }
-.vector-63-4 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 33; }
-.vector-64-4 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 34; }
-.vector-65-4 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 35; }
-.vector-66-4 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 36; }
-.frame-2095586502 { height: 23.817568px; flex-shrink: 0; width: 1282.094727px; display: flex; flex-direction: row; gap: 8.108108px; justify-content: flex-start; align-items: center; position: relative; z-index: 4; }
-.vector-32-5 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 1; }
-.vector-34-5 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 2; }
-.vector-35-5 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 3; }
-.vector-31-5 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 4; }
-.vector-36-5 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 5; }
-.vector-37-5 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 6; }
-.vector-38-5 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 7; }
-.vector-39-5 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 8; }
-.vector-40-5 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 9; }
-.vector-41-5 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 10; }
-.vector-42-5 { width: 22.8515625px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 11; display: block; }
-.vector-43-5 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 12; display: block; }
-.vector-44-5 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 13; display: block; }
-.vector-45-5 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 14; display: block; }
-.vector-46-5 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 15; display: block; }
-.vector-47-5 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 16; display: block; }
-.vector-48-5 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 17; display: block; }
-.vector-49-5 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 18; display: block; }
-.vector-50-5 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 19; display: block; }
-.vector-51-5 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 20; display: block; }
-.vector-52-5 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 21; display: block; }
-.vector-53-5 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 22; display: block; }
-.vector-54-5 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 23; display: block; }
-.vector-55-5 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 24; display: block; }
-.vector-56-5 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 25; display: block; }
-.vector-57-5 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 26; display: block; }
-.vector-58-5 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 27; display: block; }
-.vector-59-5 { width: 24.3984375px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 28; display: block; }
-.vector-60-5 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 29; }
-.vector-61-5 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 30; }
-.vector-62-5 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 31; }
-.vector-63-5 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 32; }
-.vector-64-5 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 33; }
-.vector-65-5 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 34; }
-.vector-66-5 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 35; }
-.vector-67-3 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 36; }
-.vector-68-3 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 37; }
-.vector-69-3 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 38; }
-.frame-2095586503 { height: 23.817568px; flex-shrink: 0; width: 1214.189209px; display: flex; flex-direction: row; gap: 8.108108px; justify-content: flex-start; align-items: center; position: relative; z-index: 5; }
-.vector-32-6 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 1; }
-.vector-33-4 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 2; }
-.vector-34-6 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 3; }
-.vector-35-6 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 4; }
-.vector-31-6 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 5; }
-.vector-36-6 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 6; }
-.vector-37-6 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 7; }
-.vector-38-6 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 8; }
-.vector-39-6 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 9; }
-.vector-40-6 { width: 22.859375px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 10; display: block; }
-.vector-41-6 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 11; display: block; }
-.vector-42-6 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 12; display: block; }
-.vector-43-6 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 13; display: block; }
-.vector-44-6 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 14; display: block; }
-.vector-45-6 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 15; display: block; }
-.vector-46-6 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 16; display: block; }
-.vector-47-6 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 17; display: block; }
-.vector-48-6 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 18; display: block; }
-.vector-49-6 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 19; display: block; }
-.vector-50-6 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 20; display: block; }
-.vector-51-6 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 21; display: block; }
-.vector-52-6 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 22; display: block; }
-.vector-53-6 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 23; display: block; }
-.vector-54-6 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 24; display: block; }
-.vector-55-6 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 25; display: block; }
-.vector-56-6 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 26; display: block; }
-.vector-57-6 { width: 24.3984375px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 27; display: block; }
-.vector-58-6 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 28; }
-.vector-59-6 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 29; }
-.vector-60-6 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 30; }
-.vector-61-6 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 31; }
-.vector-62-6 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 32; }
-.vector-63-6 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 33; }
-.vector-64-6 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 34; }
-.vector-65-6 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 35; }
-.vector-66-6 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 36; }
-.frame-2095586504 { height: 23.817568px; flex-shrink: 0; width: 1282.094727px; display: flex; flex-direction: row; gap: 8.108108px; justify-content: flex-start; align-items: center; position: relative; z-index: 6; }
-.vector-32-7 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 1; }
-.vector-34-7 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 2; }
-.vector-35-7 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 3; }
-.vector-31-7 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 4; }
-.vector-36-7 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 5; }
-.vector-37-7 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 6; }
-.vector-38-7 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 7; }
-.vector-39-7 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 8; }
-.vector-40-7 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 9; }
-.vector-41-7 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 10; }
-.vector-42-7 { width: 22.8515625px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 11; display: block; }
-.vector-43-7 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 12; display: block; }
-.vector-44-7 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 13; display: block; }
-.vector-45-7 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 14; display: block; }
-.vector-46-7 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 15; display: block; }
-.vector-47-7 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 16; display: block; }
-.vector-48-7 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 17; display: block; }
-.vector-49-7 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 18; display: block; }
-.vector-50-7 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 19; display: block; }
-.vector-51-7 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 20; display: block; }
-.vector-52-7 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 21; display: block; }
-.vector-53-7 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 22; display: block; }
-.vector-54-7 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 23; display: block; }
-.vector-55-7 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 24; display: block; }
-.vector-56-7 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 25; display: block; }
-.vector-57-7 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 26; display: block; }
-.vector-58-7 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 27; display: block; }
-.vector-59-7 { width: 24.3984375px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 28; display: block; }
-.vector-60-7 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 29; }
-.vector-61-7 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 30; }
-.vector-62-7 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 31; }
-.vector-63-7 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 32; }
-.vector-64-7 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 33; }
-.vector-65-7 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 34; }
-.vector-66-7 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 35; }
-.vector-67-4 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 36; }
-.vector-68-4 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 37; }
-.vector-69-4 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 38; }
-.frame-2095586505-2 { height: 23.817568px; flex-shrink: 0; width: 1214.189209px; display: flex; flex-direction: row; gap: 8.108108px; justify-content: flex-start; align-items: center; position: relative; z-index: 7; }
-.vector-32-8 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 1; }
-.vector-33-5 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 2; }
-.vector-34-8 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 3; }
-.vector-35-8 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 4; }
-.vector-31-8 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 5; }
-.vector-36-8 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 6; }
-.vector-37-8 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 7; }
-.vector-38-8 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 8; }
-.vector-39-8 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 9; }
-.vector-40-8 { width: 22.859375px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 10; display: block; }
-.vector-41-8 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 11; display: block; }
-.vector-42-8 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 12; display: block; }
-.vector-43-8 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 13; display: block; }
-.vector-44-8 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 14; display: block; }
-.vector-45-8 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 15; display: block; }
-.vector-46-8 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 16; display: block; }
-.vector-47-8 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 17; display: block; }
-.vector-48-8 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 18; display: block; }
-.vector-49-8 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 19; display: block; }
-.vector-50-8 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 20; display: block; }
-.vector-51-8 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 21; display: block; }
-.vector-52-8 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 22; display: block; }
-.vector-53-8 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 23; display: block; }
-.vector-54-8 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 24; display: block; }
-.vector-55-8 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 25; display: block; }
-.vector-56-8 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 26; display: block; }
-.vector-57-8 { width: 24.3984375px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 27; display: block; }
-.vector-58-8 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 28; }
-.vector-59-8 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 29; }
-.vector-60-8 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 30; }
-.vector-61-8 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 31; }
-.vector-62-8 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 32; }
-.vector-63-8 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 33; }
-.vector-64-8 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 34; }
-.vector-65-8 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 35; }
-.vector-66-8 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 36; }
-.frame-2095586506-2 { height: 23.817568px; flex-shrink: 0; width: 1282.094727px; display: flex; flex-direction: row; gap: 8.108108px; justify-content: flex-start; align-items: center; position: relative; z-index: 8; }
-.vector-32-9 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 1; }
-.vector-34-9 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 2; }
-.vector-35-9 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 3; }
-.vector-31-9 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 4; }
-.vector-36-9 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 5; }
-.vector-37-9 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 6; }
-.vector-38-9 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 7; }
-.vector-39-9 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 8; }
-.vector-40-9 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 9; }
-.vector-41-9 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 10; }
-.vector-42-9 { width: 22.8515625px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 11; display: block; }
-.vector-43-9 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 12; display: block; }
-.vector-44-9 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 13; display: block; }
-.vector-45-9 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 14; display: block; }
-.vector-46-9 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 15; display: block; }
-.vector-47-9 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 16; display: block; }
-.vector-48-9 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 17; display: block; }
-.vector-49-9 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 18; display: block; }
-.vector-50-9 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 19; display: block; }
-.vector-51-9 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 20; display: block; }
-.vector-52-9 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 21; display: block; }
-.vector-53-9 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 22; display: block; }
-.vector-54-9 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 23; display: block; }
-.vector-55-9 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 24; display: block; }
-.vector-56-9 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 25; display: block; }
-.vector-57-9 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 26; display: block; }
-.vector-58-9 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 27; display: block; }
-.vector-59-9 { width: 24.3984375px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 28; display: block; }
-.vector-60-9 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 29; }
-.vector-61-9 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 30; }
-.vector-62-9 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 31; }
-.vector-63-9 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 32; }
-.vector-64-9 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 33; }
-.vector-65-9 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 34; }
-.vector-66-9 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 35; }
-.vector-67-5 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 36; }
-.vector-68-5 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 37; }
-.vector-69-5 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 38; }
-.frame-2095586507-2 { height: 23.817568px; flex-shrink: 0; width: 1214.189209px; display: flex; flex-direction: row; gap: 8.108108px; justify-content: flex-start; align-items: center; position: relative; z-index: 9; }
-.vector-32-10 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 1; }
-.vector-33-6 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 2; }
-.vector-34-10 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 3; }
-.vector-35-10 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 4; }
-.vector-31-10 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 5; }
-.vector-36-10 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 6; }
-.vector-37-10 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 7; }
-.vector-38-10 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 8; }
-.vector-39-10 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 9; }
-.vector-40-10 { width: 22.859375px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 10; display: block; }
-.vector-41-10 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 11; display: block; }
-.vector-42-10 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 12; display: block; }
-.vector-43-10 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 13; display: block; }
-.vector-44-10 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 14; display: block; }
-.vector-45-10 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 15; display: block; }
-.vector-46-10 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 16; display: block; }
-.vector-47-10 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 17; display: block; }
-.vector-48-10 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 18; display: block; }
-.vector-49-10 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 19; display: block; }
-.vector-50-10 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 20; display: block; }
-.vector-51-10 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 21; display: block; }
-.vector-52-10 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 22; display: block; }
-.vector-53-10 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 23; display: block; }
-.vector-54-10 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 24; display: block; }
-.vector-55-10 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 25; display: block; }
-.vector-56-10 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 26; display: block; }
-.vector-57-10 { width: 24.3984375px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 27; display: block; }
-.vector-58-10 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 28; }
-.vector-59-10 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 29; }
-.vector-60-10 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 30; }
-.vector-61-10 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 31; }
-.vector-62-10 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 32; }
-.vector-63-10 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 33; }
-.vector-64-10 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 34; }
-.vector-65-10 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 35; }
-.vector-66-10 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 36; }
-.frame-2095586508-2 { height: 23.817568px; flex-shrink: 0; width: 1282.094727px; display: flex; flex-direction: row; gap: 8.108108px; justify-content: flex-start; align-items: center; position: relative; z-index: 10; }
-.vector-32-11 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 1; }
-.vector-34-11 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 2; }
-.vector-35-11 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 3; }
-.vector-31-11 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 4; }
-.vector-36-11 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 5; }
-.vector-37-11 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 6; }
-.vector-38-11 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 7; }
-.vector-39-11 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 8; }
-.vector-40-11 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 9; }
-.vector-41-11 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 10; }
-.vector-42-11 { width: 22.8515625px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 11; display: block; }
-.vector-43-11 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 12; display: block; }
-.vector-44-11 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 13; display: block; }
-.vector-45-11 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 14; display: block; }
-.vector-46-11 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 15; display: block; }
-.vector-47-11 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 16; display: block; }
-.vector-48-11 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 17; display: block; }
-.vector-49-11 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 18; display: block; }
-.vector-50-11 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 19; display: block; }
-.vector-51-11 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 20; display: block; }
-.vector-52-11 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 21; display: block; }
-.vector-53-11 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 22; display: block; }
-.vector-54-11 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 23; display: block; }
-.vector-55-11 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 24; display: block; }
-.vector-56-11 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 25; display: block; }
-.vector-57-11 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 26; display: block; }
-.vector-58-11 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 27; display: block; }
-.vector-59-11 { width: 24.3984375px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 28; display: block; }
-.vector-60-11 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 29; }
-.vector-61-11 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 30; }
-.vector-62-11 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 31; }
-.vector-63-11 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 32; }
-.vector-64-11 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 33; }
-.vector-65-11 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 34; }
-.vector-66-11 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 35; }
-.vector-67-6 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 36; }
-.vector-68-6 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 37; }
-.vector-69-6 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 38; }
-.frame-2095586509-2 { height: 23.817568px; flex-shrink: 0; width: 1214.189209px; display: flex; flex-direction: row; gap: 8.108108px; justify-content: flex-start; align-items: center; position: relative; z-index: 11; }
-.vector-32-12 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 1; }
-.vector-33-7 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 2; }
-.vector-34-12 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 3; }
-.vector-35-12 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 4; }
-.vector-31-12 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 5; }
-.vector-36-12 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 6; }
-.vector-37-12 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 7; }
-.vector-38-12 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 8; }
-.vector-39-12 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 9; }
-.vector-40-12 { width: 22.859375px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 10; display: block; }
-.vector-41-12 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 11; display: block; }
-.vector-42-12 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 12; display: block; }
-.vector-43-12 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 13; display: block; }
-.vector-44-12 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 14; display: block; }
-.vector-45-12 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 15; display: block; }
-.vector-46-12 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 16; display: block; }
-.vector-47-12 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 17; display: block; }
-.vector-48-12 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 18; display: block; }
-.vector-49-12 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 19; display: block; }
-.vector-50-12 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 20; display: block; }
-.vector-51-12 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 21; display: block; }
-.vector-52-12 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 22; display: block; }
-.vector-53-12 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 23; display: block; }
-.vector-54-12 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 24; display: block; }
-.vector-55-12 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 25; display: block; }
-.vector-56-12 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 26; display: block; }
-.vector-57-12 { width: 24.3984375px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 27; display: block; }
-.vector-58-12 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 28; }
-.vector-59-12 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 29; }
-.vector-60-12 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 30; }
-.vector-61-12 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 31; }
-.vector-62-12 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 32; }
-.vector-63-12 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 33; }
-.vector-64-12 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 34; }
-.vector-65-12 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 35; }
-.vector-66-12 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 36; }
-.frame-2095586510 { height: 23.817568px; flex-shrink: 0; width: 1282.094727px; display: flex; flex-direction: row; gap: 8.108108px; justify-content: flex-start; align-items: center; position: relative; z-index: 12; }
-.vector-32-13 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 1; }
-.vector-34-13 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 2; }
-.vector-35-13 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 3; }
-.vector-31-13 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 4; }
-.vector-36-13 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 5; }
-.vector-37-13 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 6; }
-.vector-38-13 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 7; }
-.vector-39-13 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 8; }
-.vector-40-13 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 9; }
-.vector-41-13 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 10; }
-.vector-42-13 { width: 22.8515625px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 11; display: block; }
-.vector-43-13 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 12; display: block; }
-.vector-44-13 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 13; display: block; }
-.vector-45-13 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 14; display: block; }
-.vector-46-13 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 15; display: block; }
-.vector-47-13 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 16; display: block; }
-.vector-48-13 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 17; display: block; }
-.vector-49-13 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 18; display: block; }
-.vector-50-13 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 19; display: block; }
-.vector-51-13 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 20; display: block; }
-.vector-52-13 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 21; display: block; }
-.vector-53-13 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 22; display: block; }
-.vector-54-13 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 23; display: block; }
-.vector-55-13 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 24; display: block; }
-.vector-56-13 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 25; display: block; }
-.vector-57-13 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 26; display: block; }
-.vector-58-13 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 27; display: block; }
-.vector-59-13 { width: 24.3984375px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 28; display: block; }
-.vector-60-13 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 29; }
-.vector-61-13 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 30; }
-.vector-62-13 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 31; }
-.vector-63-13 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 32; }
-.vector-64-13 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 33; }
-.vector-65-13 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 34; }
-.vector-66-13 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 35; }
-.vector-67-7 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 36; }
-.vector-68-7 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 37; }
-.vector-69-7 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 38; }
-.frame-2095586511 { height: 23.817568px; flex-shrink: 0; width: 1214.189209px; display: flex; flex-direction: row; gap: 8.108108px; justify-content: flex-start; align-items: center; position: relative; z-index: 13; }
-.vector-32-14 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 1; }
-.vector-33-8 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 2; }
-.vector-34-14 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 3; }
-.vector-35-14 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 4; }
-.vector-31-14 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 5; }
-.vector-36-14 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 6; }
-.vector-37-14 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 7; }
-.vector-38-14 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 8; }
-.vector-39-14 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 9; }
-.vector-40-14 { width: 22.859375px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 10; display: block; }
-.vector-41-14 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 11; display: block; }
-.vector-42-14 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 12; display: block; }
-.vector-43-14 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 13; display: block; }
-.vector-44-14 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 14; display: block; }
-.vector-45-14 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 15; display: block; }
-.vector-46-14 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 16; display: block; }
-.vector-47-14 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 17; display: block; }
-.vector-48-14 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 18; display: block; }
-.vector-49-14 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 19; display: block; }
-.vector-50-14 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 20; display: block; }
-.vector-51-14 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 21; display: block; }
-.vector-52-14 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 22; display: block; }
-.vector-53-14 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 23; display: block; }
-.vector-54-14 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 24; display: block; }
-.vector-55-14 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 25; display: block; }
-.vector-56-14 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 26; display: block; }
-.vector-57-14 { width: 24.3984375px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 27; display: block; }
-.vector-58-14 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 28; }
-.vector-59-14 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 29; }
-.vector-60-14 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 30; }
-.vector-61-14 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 31; }
-.vector-62-14 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 32; }
-.vector-63-14 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 33; }
-.vector-64-14 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 34; }
-.vector-65-14 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 35; }
-.vector-66-14 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 36; }
-.frame-2095586512 { height: 23.817568px; flex-shrink: 0; width: 1282.094727px; display: flex; flex-direction: row; gap: 8.108108px; justify-content: flex-start; align-items: center; position: relative; z-index: 14; }
-.vector-32-15 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 1; }
-.vector-34-15 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 2; }
-.vector-35-15 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 3; }
-.vector-31-15 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 4; }
-.vector-36-15 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 5; }
-.vector-37-15 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 6; }
-.vector-38-15 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 7; }
-.vector-39-15 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 8; }
-.vector-40-15 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 9; }
-.vector-41-15 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 10; }
-.vector-42-15 { width: 22.8515625px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 11; display: block; }
-.vector-43-15 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 12; display: block; }
-.vector-44-15 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 13; display: block; }
-.vector-45-15 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 14; display: block; }
-.vector-46-15 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 15; display: block; }
-.vector-47-15 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 16; display: block; }
-.vector-48-15 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 17; display: block; }
-.vector-49-15 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 18; display: block; }
-.vector-50-15 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 19; display: block; }
-.vector-51-15 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 20; display: block; }
-.vector-52-15 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 21; display: block; }
-.vector-53-15 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 22; display: block; }
-.vector-54-15 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 23; display: block; }
-.vector-55-15 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 24; display: block; }
-.vector-56-15 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 25; display: block; }
-.vector-57-15 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 26; display: block; }
-.vector-58-15 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 27; display: block; }
-.vector-59-15 { width: 24.3984375px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 28; display: block; }
-.vector-60-15 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 29; }
-.vector-61-15 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 30; }
-.vector-62-15 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 31; }
-.vector-63-15 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 32; }
-.vector-64-15 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 33; }
-.vector-65-15 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 34; }
-.vector-66-15 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 35; }
-.vector-67-8 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 36; }
-.vector-68-8 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 37; }
-.vector-69-8 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 38; }
-.frame-2095586513 { height: 23.817568px; flex-shrink: 0; width: 1214.189209px; display: flex; flex-direction: row; gap: 8.108108px; justify-content: flex-start; align-items: center; position: relative; z-index: 15; }
-.vector-32-16 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 1; }
-.vector-33-9 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 2; }
-.vector-34-16 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 3; }
-.vector-35-16 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 4; }
-.vector-31-16 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 5; }
-.vector-36-16 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 6; }
-.vector-37-16 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 7; }
-.vector-38-16 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 8; }
-.vector-39-16 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 9; }
-.vector-40-16 { width: 22.859375px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 10; display: block; }
-.vector-41-16 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 11; display: block; }
-.vector-42-16 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 12; display: block; }
-.vector-43-16 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 13; display: block; }
-.vector-44-16 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 14; display: block; }
-.vector-45-16 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 15; display: block; }
-.vector-46-16 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 16; display: block; }
-.vector-47-16 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 17; display: block; }
-.vector-48-16 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 18; display: block; }
-.vector-49-16 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 19; display: block; }
-.vector-50-16 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 20; display: block; }
-.vector-51-16 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 21; display: block; }
-.vector-52-16 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 22; display: block; }
-.vector-53-16 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 23; display: block; }
-.vector-54-16 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 24; display: block; }
-.vector-55-16 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 25; display: block; }
-.vector-56-16 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 26; display: block; }
-.vector-57-16 { width: 24.3984375px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 27; display: block; }
-.vector-58-16 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 28; }
-.vector-59-16 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 29; }
-.vector-60-16 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 30; }
-.vector-61-16 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 31; }
-.vector-62-16 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 32; }
-.vector-63-16 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 33; }
-.vector-64-16 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 34; }
-.vector-65-16 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 35; }
-.vector-66-16 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 36; }
-.frame-2095586514 { height: 23.817568px; flex-shrink: 0; width: 1282.094727px; display: flex; flex-direction: row; gap: 8.108108px; justify-content: flex-start; align-items: center; position: relative; z-index: 16; }
-.vector-32-17 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 1; }
-.vector-34-17 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 2; }
-.vector-35-17 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 3; }
-.vector-31-17 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 4; }
-.vector-36-17 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 5; }
-.vector-37-17 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 6; }
-.vector-38-17 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 7; }
-.vector-39-17 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 8; }
-.vector-40-17 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 9; }
-.vector-41-17 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 10; }
-.vector-42-17 { width: 22.8515625px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 11; display: block; }
-.vector-43-17 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 12; display: block; }
-.vector-44-17 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 13; display: block; }
-.vector-45-17 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 14; display: block; }
-.vector-46-17 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 15; display: block; }
-.vector-47-17 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 16; display: block; }
-.vector-48-17 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 17; display: block; }
-.vector-49-17 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 18; display: block; }
-.vector-50-17 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 19; display: block; }
-.vector-51-17 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 20; display: block; }
-.vector-52-17 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 21; display: block; }
-.vector-53-17 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 22; display: block; }
-.vector-54-17 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 23; display: block; }
-.vector-55-17 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 24; display: block; }
-.vector-56-17 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 25; display: block; }
-.vector-57-17 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 26; display: block; }
-.vector-58-17 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 27; display: block; }
-.vector-59-17 { width: 24.3984375px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 28; display: block; }
-.vector-60-17 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 29; }
-.vector-61-17 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 30; }
-.vector-62-17 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 31; }
-.vector-63-17 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 32; }
-.vector-64-17 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 33; }
-.vector-65-17 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 34; }
-.vector-66-17 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 35; }
-.vector-67-9 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 36; }
-.vector-68-9 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 37; }
-.vector-69-9 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 38; }
-.frame-2095586515 { height: 23.817568px; flex-shrink: 0; width: 1214.189209px; display: flex; flex-direction: row; gap: 8.108108px; justify-content: flex-start; align-items: center; position: relative; z-index: 17; }
-.vector-32-18 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 1; }
-.vector-33-10 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 2; }
-.vector-34-18 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 3; }
-.vector-35-18 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 4; }
-.vector-31-18 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 5; }
-.vector-36-18 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 6; }
-.vector-37-18 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 7; }
-.vector-38-18 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 8; }
-.vector-39-18 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 9; }
-.vector-40-18 { width: 22.859375px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 10; display: block; }
-.vector-41-18 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 11; display: block; }
-.vector-42-18 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 12; display: block; }
-.vector-43-18 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 13; display: block; }
-.vector-44-18 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 14; display: block; }
-.vector-45-18 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 15; display: block; }
-.vector-46-18 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 16; display: block; }
-.vector-47-18 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 17; display: block; }
-.vector-48-18 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 18; display: block; }
-.vector-49-18 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 19; display: block; }
-.vector-50-18 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 20; display: block; }
-.vector-51-18 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 21; display: block; }
-.vector-52-18 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 22; display: block; }
-.vector-53-18 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 23; display: block; }
-.vector-54-18 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 24; display: block; }
-.vector-55-18 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 25; display: block; }
-.vector-56-18 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 26; display: block; }
-.vector-57-18 { width: 24.3984375px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 27; display: block; }
-.vector-58-18 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 28; }
-.vector-59-18 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 29; }
-.vector-60-18 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 30; }
-.vector-61-18 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 31; }
-.vector-62-18 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 32; }
-.vector-63-18 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 33; }
-.vector-64-18 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 34; }
-.vector-65-18 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 35; }
-.vector-66-18 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 36; }
-.frame-2095586516 { height: 23.817568px; flex-shrink: 0; width: 1282.094727px; display: flex; flex-direction: row; gap: 8.108108px; justify-content: flex-start; align-items: center; position: relative; z-index: 18; }
-.vector-32-19 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 1; }
-.vector-34-19 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 2; }
-.vector-35-19 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 3; }
-.vector-31-19 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 4; }
-.vector-36-19 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 5; }
-.vector-37-19 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 6; }
-.vector-38-19 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 7; }
-.vector-39-19 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 8; }
-.vector-40-19 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 9; }
-.vector-41-19 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 10; }
-.vector-42-19 { width: 22.8515625px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 11; display: block; }
-.vector-43-19 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 12; display: block; }
-.vector-44-19 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 13; display: block; }
-.vector-45-19 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 14; display: block; }
-.vector-46-19 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 15; display: block; }
-.vector-47-19 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 16; display: block; }
-.vector-48-19 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 17; display: block; }
-.vector-49-19 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 18; display: block; }
-.vector-50-19 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 19; display: block; }
-.vector-51-19 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 20; display: block; }
-.vector-52-19 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 21; display: block; }
-.vector-53-19 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 22; display: block; }
-.vector-54-19 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 23; display: block; }
-.vector-55-19 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 24; display: block; }
-.vector-56-19 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 25; display: block; }
-.vector-57-19 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 26; display: block; }
-.vector-58-19 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 27; display: block; }
-.vector-59-19 { width: 24.3984375px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 28; display: block; }
-.vector-60-19 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 29; }
-.vector-61-19 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 30; }
-.vector-62-19 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 31; }
-.vector-63-19 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 32; }
-.vector-64-19 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 33; }
-.vector-65-19 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 34; }
-.vector-66-19 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 35; }
-.vector-67-10 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 36; }
-.vector-68-10 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 37; }
-.vector-69-10 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 38; }
-.frame-2095586517 { height: 24.831081px; flex-shrink: 0; min-height: 24.831081px; width: 1214.189209px; display: flex; flex-direction: row; gap: 8.108108px; justify-content: flex-start; align-items: center; position: relative; z-index: 19; }
-.vector-32-20 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 1; }
-.vector-33-11 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 2; }
-.vector-34-20 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 3; }
-.vector-35-20 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 4; }
-.vector-31-20 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 5; }
-.vector-36-20 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 6; }
-.vector-37-20 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 7; }
-.vector-38-20 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 8; }
-.vector-39-20 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 9; }
-.vector-40-20 { width: 22.859375px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 10; display: block; }
-.vector-41-20 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 11; display: block; }
-.vector-42-20 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 12; display: block; }
-.vector-43-20 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 13; display: block; }
-.vector-44-20 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 14; display: block; }
-.vector-45-20 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 15; display: block; }
-.vector-46-20 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 16; display: block; }
-.vector-47-20 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 17; display: block; }
-.vector-48-20 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 18; display: block; }
-.vector-49-20 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 19; display: block; }
-.vector-50-20 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 20; display: block; }
-.vector-51-20 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 21; display: block; }
-.vector-52-20 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 22; display: block; }
-.vector-53-20 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 23; display: block; }
-.vector-54-20 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 24; display: block; }
-.vector-55-20 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 25; display: block; }
-.vector-56-20 { width: 24.453125px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 26; display: block; }
-.vector-57-20 { width: 24.3984375px; flex-shrink: 0; height: 22.6171875px; min-height: 23.817568px; border-radius: 0.202703px; position: relative; z-index: 27; display: block; }
-.vector-58-20 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 28; }
-.vector-59-20 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 29; }
-.vector-60-20 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 30; }
-.vector-61-20 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 31; }
-.vector-62-20 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 32; }
-.vector-63-20 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 33; }
-.vector-64-20 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 34; }
-.vector-65-20 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 35; }
-.vector-66-20 { width: 25.844595px; flex-shrink: 0; height: 23.817568px; min-height: 23.817568px; background-color: rgb(255, 255, 255); border-radius: 0.202703px; position: relative; z-index: 36; }
+
 .frame-2095586508-3 { position: absolute; left: 425.000397px; top: 269.001953px; width: 590px; height: 399.999969px; z-index: 4; }
 .union-8 { position: absolute; left: -102.155859px; top: -110.156641px; width: 794.4140625px; height: 620.3125px; z-index: 1; border-radius: 7.068105px; box-shadow: 0px 0px 100.000008px 0px rgba(0, 245, 208, 0.07); backdrop-filter: blur(12.895px); -webkit-backdrop-filter: blur(12.895px); display: block; }
 .node-152654 { position: absolute; left: 449.000397px; top: 309.001282px; width: 96px; height: 24px; z-index: 5; display: block; }
@@ -973,11 +245,6 @@ p, h1, h2, h3, h4, h5, h6 { margin: 0; }
 .frame-2095586405-2 { align-self: stretch; height: 48px; flex-shrink: 0; width: 100%; min-width: 0; display: flex; flex-direction: row; gap: 5px; justify-content: flex-start; align-items: flex-start; position: relative; z-index: 2; }
 .node-152667 { width: 92.400002px; flex-shrink: 0; height: 48px; font-size: 48px; font-family: "SCHABO", "Anton", Impact, sans-serif; font-weight: 400; color: rgb(255, 255, 255); text-transform: uppercase; line-height: 1; text-align: left; white-space: nowrap; position: relative; z-index: 1; }
 .km-2 { width: 28.200001px; flex-shrink: 0; height: 38.400002px; font-size: 32px; font-family: "SCHABO", "Anton", Impact, sans-serif; font-weight: 400; color: rgb(1, 245, 208); text-transform: uppercase; line-height: 1.2; text-align: left; white-space: nowrap; position: relative; z-index: 2; }
-
-
-
-
-
 
 .closest-race { position: absolute; z-index: 11; left: 45.460044%; top: 21.930968%; width: 12.569444%; height: auto; font-size: 48px; font-family: "Rock Salt", cursive; font-weight: 400; color: rgb(255, 255, 255); letter-spacing: -0.03em; line-height: 0.8999999761581421; text-align: center; white-space: nowrap; transform: rotate(11.136deg); transform-origin: top left; mix-blend-mode: difference; }
 .option-2 { flex-shrink: 0; width: 1440px; position: relative; z-index: 4; }
@@ -1031,16 +298,14 @@ p, h1, h2, h3, h4, h5, h6 { margin: 0; }
 .rectangle-18 { position: absolute; left: 3.637979e-12px; top: 216px; width: 1440px; height: 226px; z-index: 33; background-image: linear-gradient(0deg, rgb(11, 11, 11) 0%, transparent 100%); transform: matrix(1, 0, 0, -1, 0, 0); transform-origin: top left; }
 .speed-systems { position: absolute; z-index: 34; left: 40.833333%; top: 5.770557%; width: 20.208333%; height: auto; font-size: 48px; font-family: "Rock Salt", cursive; font-weight: 400; color: rgb(255, 255, 255); letter-spacing: -0.03em; line-height: 0.8999999761581421; text-align: center; white-space: nowrap; transform: rotate(11.118deg); transform-origin: top left; mix-blend-mode: exclusion; }
 .scanner { position: absolute; left: 534px; top: 373.5px; width: 393.500214px; height: 194.99852px; z-index: 35; mix-blend-mode: screen; }
-.glow { position: absolute; left: -31.96875px; top: -31.7265625px; width: 457.3671875px; height: 258.265625px; z-index: 1; border-radius: 1px; filter: blur(16px); display: block; }
 .front-line { position: absolute; left: 0.03125px; top: 0.2734375px; width: 393.3671875px; height: 194.265625px; z-index: 2; border-radius: 1px; display: block; }
 .scanner-2 { position: absolute; left: 499.250397px; top: 1024.526367px; width: 183.25px; height: 636.971436px; z-index: 36; mix-blend-mode: screen; }
-.glow-2 { position: absolute; left: -31.021094px; top: -31.999414px; width: 281.4453125px; height: 816.9765625px; z-index: 1; border-radius: 1px; filter: blur(16px); display: block; }
+
 .front-line-2 { position: absolute; left: 0.978906px; top: 0.000586px; width: 217.4453125px; height: 752.9765625px; z-index: 2; border-radius: 1px; display: block; }
 .scanner-3 { position: absolute; left: 821.000366px; top: 1344.999634px; width: 137px; height: 413px; z-index: 37; mix-blend-mode: screen; }
-.blur { position: absolute; left: -31.929297px; top: -20.397656px; width: 200.921875px; height: 467.4765625px; z-index: 1; border-radius: 1px; filter: blur(16px); display: block; }
 .front-line-3 { position: absolute; left: 0.070703px; top: 11.602344px; width: 136.921875px; height: 403.4765625px; z-index: 2; border-radius: 1px; display: block; }
 .scanner-4 { position: absolute; left: 533.912109px; top: 1868.501343px; width: 384.587463px; height: 201px; z-index: 38; mix-blend-mode: screen; }
-.blur-2 { position: absolute; left: -32.000195px; top: -31.999023px; width: 448.5859375px; height: 257.9375px; z-index: 1; filter: blur(16px); display: block; }
+
 .front-line-4 { position: absolute; left: -0.000195px; top: 0.000977px; width: 384.5859375px; height: 193.9375px; z-index: 2; display: block; }
 .mask-group-5 { position: absolute; left: 1083.999634px; top: 619.998047px; width: 316px; height: 185px; z-index: 39; mask-image: linear-gradient(180deg, transparent 0%, #000 100%); mask-size: 316.0000px 185.0000px; mask-repeat: no-repeat; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 100%); -webkit-mask-size: 316.0000px 185.0000px; -webkit-mask-repeat: no-repeat; }
 .magnific-masih-terlalu-kompleks-buat-lebih-simplified-aja-d-16281-1 { position: absolute; left: -0.000391px; top: 0px; width: 316px; height: 185px; z-index: 2; display: block; }
@@ -1097,10 +362,7 @@ p, h1, h2, h3, h4, h5, h6 { margin: 0; }
 .steering-systems { position: absolute; z-index: 8; left: 41.875%; top: 12.957162%; width: 15.625%; height: auto; font-size: 48px; font-family: "Rock Salt", cursive; font-weight: 400; color: rgb(255, 255, 255); letter-spacing: -0.03em; line-height: 1; text-align: center; white-space: nowrap; transform: rotate(-8.883deg); transform-origin: top left; mix-blend-mode: difference; }
 .nerve-system { height: 900px; flex-shrink: 0; min-height: 900px; width: 1440px; position: relative; background-color: rgb(11, 11, 11); overflow: hidden; z-index: 8; }
 .magnific-tambahkan-pattern-aerodynamic-seperti-img2-tapi-se-68405-2 { position: absolute; left: 462.083191px; top: 255.999603px; width: 977.9140625px; height: 644px; z-index: 1; display: block; object-fit: fill; padding: 0; border: none; }
-.ellipse-33 { position: absolute; left: -447.999603px; top: 0px; width: 900px; height: 900px; z-index: 2; border: 2px solid rgba(255, 255, 255, 0.20); border-radius: 50%; }
-.ellipse-36 { position: absolute; left: 2.000391px; top: 0px; width: 450px; height: 450px; z-index: 3; display: block; }
-.ellipse-35 { position: absolute; left: -398.000397px; top: 50.000389px; width: 799.999939px; height: 799.999939px; z-index: 4; border: 24px solid rgba(255, 255, 255, 0.20); border-radius: 50%; }
-.ellipse-37 { position: absolute; left: 2.000391px; top: 38.000389px; width: 412px; height: 412px; z-index: 5; display: block; }
+
 .rectangle-33 { position: absolute; left: 462px; top: 255.999603px; width: 343px; height: 644px; z-index: 6; background-image: linear-gradient(90deg, rgb(11, 11, 11) 0%, transparent 100%); }
 .aero-12 { position: absolute; z-index: 7; left: 58.819419%; top: 7.111198%; width: 38.416668%; height: auto; font-size: 240.000015px; font-family: "SCHABO", "Anton", Impact, sans-serif; font-weight: 400; color: rgb(255, 255, 255); text-transform: uppercase; line-height: 0.8999999761581421; text-align: left; text-box: trim-both cap alphabetic; white-space: nowrap; mix-blend-mode: difference; }
 .node-152825 { position: absolute; z-index: 8; left: 4.027751%; top: 13.111198%; width: 4.125%; height: auto; font-size: 48px; font-family: "SCHABO", "Anton", Impact, sans-serif; font-weight: 400; color: rgb(255, 255, 255); text-transform: uppercase; line-height: 1; text-align: left; text-box: trim-both cap alphabetic; white-space: nowrap; mix-blend-mode: difference; }
@@ -1136,7 +398,6 @@ p, h1, h2, h3, h4, h5, h6 { margin: 0; }
 .link-signify-logo { position: absolute; left: 33.500389px; top: 36.001171px; width: 69.545455%; height: 40%; z-index: 1; display: block; flex-direction: row; gap: 7.272728px; justify-content: flex-start; align-items: flex-start; overflow: hidden; opacity: 0.80; }
 .frame-2095586624 { width: 220px; flex-shrink: 0; height: 960px; display: flex; flex-direction: column; gap: 0px; justify-content: flex-start; align-items: flex-start; position: relative; z-index: 2; }
 
-
 .frame-2095586458 { height: 120px; flex-shrink: 0; min-height: 120px; width: 220px; position: relative; border-radius: 8px; z-index: 2; }
 .link-sap-logo { position: absolute; left: 67.500778px; top: 36px; width: 86px; height: 48px; z-index: 1; overflow: hidden; display: block; }
 .frame-2095586461 { height: 120px; flex-shrink: 0; min-height: 120px; width: 220px; position: relative; border-radius: 8px; z-index: 3; }
@@ -1150,7 +411,6 @@ p, h1, h2, h3, h4, h5, h6 { margin: 0; }
 .link-pirelli-wht-logo { width: 127.2734375px; flex-shrink: 0; height: 40.000004px; min-height: 40.000004px; position: relative; overflow: hidden; opacity: 0.80; z-index: 1; display: block; }
 .frame-2095586467 { height: 120px; flex-shrink: 0; min-height: 120px; width: 220px; position: relative; border-radius: 8px; z-index: 7; }
 .link-microsoft-footer-logo-2 { position: absolute; left: 10.399999618530273px; top: 36px; width: 90.545446%; height: 40%; z-index: 1; display: block; flex-direction: row; gap: 6px; justify-content: flex-start; align-items: flex-start; overflow: hidden; opacity: 0.80; }
-
 
 .rectangle-40 { position: absolute; z-index: 3; left: calc(50% + -278.000015px); top: 0px; width: 184px; height: 555px; background-image: linear-gradient(90deg, rgb(11, 11, 11) 0%, transparent 100%); transform: matrix(0, 1, 1, 0, 0, 0); transform-origin: top left; }
 .rectangle-40-pblur-0-0 { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; backdrop-filter: blur(1.5px); -webkit-backdrop-filter: blur(1.5px); mask-image: linear-gradient(90deg, #000 0%, #000 100%), linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%); -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 100%), linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%); mask-composite: intersect, intersect; -webkit-mask-composite: source-in; }
@@ -1241,8 +501,6 @@ p, h1, h2, h3, h4, h5, h6 { margin: 0; }
 .hero-move { will-change: transform, opacity; }
 /* Closest Races: numbering + panah di baris bawah kartu (bekas posisi jajargenjang) */
 
-
-
 /* Navbar bar icon: hover menggambar garis kiri ke kanan, atas dulu lalu bawah */
 .frame-2095586474 { cursor: pointer; }
 .frame-2095586474 .line-1, .frame-2095586474 .line-2 { transform-origin: left center; }
@@ -1327,12 +585,13 @@ html:not(.hero-anim) .hero-secition > .hero-move { transition: opacity .6s ease,
 .frame-2095586473 .podium { left: auto; right: 2.2917%; width: auto; }
 /* Mobil muncul, lalu teks masuk dari samping tanpa fade: PODIUM (kanan) dulu, lalu RACE (kiri) */
 .car-ready .w17-studio-desktop-wallpaper-3-3, .car-ready .w17-studio-desktop-wallpaper-3-2 { opacity: 0; }
-.car-ready .race { opacity: 0; transform: translateX(-240px); }
-.car-ready .podium { opacity: 0; transform: translateX(240px); }
+.car-ready .race, .car-ready .podium { clip-path: inset(-20% 0 -20% 0); }   /* mask kotak teks, sama dengan SILVER/ARROWS di hero */
+.car-ready .hl-ch { translate: var(--w, 0) 0; background-image: inherit; background-size: var(--bw, 100%) 100%; background-position: var(--bx, 0) 0; background-repeat: no-repeat;
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
 .car-play .w17-studio-desktop-wallpaper-3-3, .car-play .w17-studio-desktop-wallpaper-3-2 { animation: car-in .7s ease-out var(--car-d) both; }
-.car-play .podium, .car-play .race { animation: side-in 1.1s cubic-bezier(.16, 1, .3, 1) calc(var(--car-d) + .55s) both; }   /* masuk segera setelah mobil muncul */
+/* feedback 4/12: RACE/PODIUM masuk per huruf dari balik mask seperti SILVER/ARROWS (RACE dari kiri, PODIUM dari kanan), segera setelah mobil muncul */
+.car-play .hl-ch { translate: 0 0; transition: translate 1.1s cubic-bezier(.16, 1, .3, 1) calc(var(--car-d) + .55s + var(--d, 0s)); }
 @keyframes car-in { to { opacity: 1; transform: none; } }
-@keyframes side-in { to { opacity: 1; transform: none; } }
 /* Latest Races ditulis dari ujung ke ujung: tiap baris terbuka kiri -> kanan dengan tepi lembut (seperti pena) */
 .latest-races .lr-line {
   /* area mask diperbesar supaya huruf Rock Salt yang menjulur tidak terpotong; margin negatif menjaga posisi */
@@ -1357,7 +616,6 @@ html:not(.hero-anim) .hero-secition > .hero-move { transition: opacity .6s ease,
 .frame-2095586604 [class*="-vectorized"] { box-shadow: none; filter: url(#track-neon); }
 .frame-2095586604 .image-142-vectorized, .frame-2095586604 .screenshot-2026-06-10-at-14-24-19-1-vectorized { filter: url(#track-neon-thin); }
 
-
 .image-143-vectorized { filter: none !important; }
 /* RACE & PODIUM: blend difference terhadap mobil di belakangnya */
 .frame-2095586473 .race, .frame-2095586473 .podium {
@@ -1371,7 +629,6 @@ html:not(.hero-anim) .hero-secition > .hero-move { transition: opacity .6s ease,
 .frame-2095586604 [class^="frame-2095586403"] { width: auto !important; gap: 8px !important; }
 .frame-2095586604 [class^="frame-2095586403"] > h1 { width: auto !important; }
 /* Kartu: default semua kaca gelap; kaca teal + tombol View Details hanya di kartu yang aktif (hover) */
-
 
 /* Bentuk kartu: path Figma yang sudah dimiringkan di-"luruskan" lalu dimiringkan sekali oleh transform kartu
    (sebelumnya miring dua kali). Kartu aktif: tegak (tanpa miring), kaca teal, garis tepi teal. */
@@ -1430,7 +687,7 @@ html:not(.hero-anim) .hero-secition > .hero-move { transition: opacity .6s ease,
 .frame-2095586576 .cr-btn path { stroke-dasharray: 1; stroke-dashoffset: 0; }
 .frame-2095586576 .cr-btn:hover path { animation: cr-chev .45s cubic-bezier(.65, 0, .35, 1) both; }   /* digambar dari ujung ke ujung */
 @keyframes cr-chev { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-.frame-2095586576 .union, .frame-2095586576 .image-50-vectorized { display: none; }
+
 .frame-2095586576 .cr-shape { position: absolute; left: 0; top: 0; width: 200px; height: 212px; z-index: 1; overflow: visible; pointer-events: none; }
 .frame-2095586576 .cr-shape path { transition: opacity .45s ease; stroke-width: 1; }
 .frame-2095586576 .cr-def { fill: #fff; fill-opacity: .03; stroke: #fff; stroke-opacity: .1; }
@@ -1464,7 +721,7 @@ html:not(.hero-anim) .hero-secition > .hero-move { transition: opacity .6s ease,
   position: absolute; left: 50%; top: 469px; width: 600px; height: 600px; transform: translate(-50%, -50%);
   background-size: contain; background-repeat: no-repeat; background-position: center; opacity: .9; z-index: 0; pointer-events: none;
 }
-.frame-2095586544 .mask-group { display: none; }   /* pola bintang lama diganti tekstur baru */
+   /* pola bintang lama diganti tekstur baru */
 /* Countdown: putih semua, kiri & kanan simetris, tengah vertikal sejajar kartu */
 .frame-2095586544 .nr-count { color: #fff !important; top: 349px !important; width: auto !important; line-height: 1 !important; display: flex; align-items: flex-start; }
 .frame-2095586544 .node-151923 { left: 48px !important; }
@@ -1588,79 +845,6 @@ html:not(.hero-anim) .hero-secition > .hero-move { transition: opacity .6s ease,
   .frame-2095586544 .frame-2095586508-3, .frame-2095586544 .node-152654 { transition: none; }
 }
 
-/* ===== Komentar ala Figma (minimal): C / tombol = mode komentar • klik = pin • Enter = kirim • Copy = salin lalu kosongkan ===== */
-.cm-fab {
-  position: fixed; left: 24px; bottom: 24px; z-index: 5000; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
-  cursor: pointer; border: 1px solid rgba(255,255,255,.14); background: rgba(17,17,17,.82); color: #fff;
-  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); transition: background .2s, color .2s, border-color .2s;
-}
-.cm-fab:hover { border-color: rgba(255,255,255,.5); }
-.cm-fab svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
-.cm-fab .cm-count { position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; box-sizing: border-box;
-  background: #fff; color: #0b0b0b; font: 600 11px/18px "Geist", sans-serif; text-align: center; letter-spacing: -0.02em; }
-.cm-fab .cm-count:empty { display: none; }
-body.cm-on .cm-fab { background: #fff; color: #0b0b0b; border-color: #fff; }
-body.cm-on .cm-fab .cm-count { background: #0b0b0b; color: #fff; box-shadow: 0 0 0 2px #fff; }
-body.cm-on, body.cm-on * { cursor: crosshair !important; }
-body.cm-on .cm-ui, body.cm-on .cm-ui * { cursor: auto !important; }
-body.cm-on .cm-ui button, body.cm-on .cm-ui button *, body.cm-on .cm-pin { cursor: pointer !important; }
-.cm-layer { position: fixed; inset: 0; z-index: 4900; pointer-events: none; display: none; }
-body.cm-on .cm-layer { display: block; }
-.cm-pin {
-  position: absolute; left: 0; top: 0; width: 28px; height: 28px; margin: -28px 0 0 0; pointer-events: auto; padding: 0;
-  border-radius: 50% 50% 50% 0; background: #fff; color: #0b0b0b; border: 2px solid #0b0b0b;
-  display: grid; place-items: center; font: 600 12px/1 "Geist", sans-serif; box-shadow: 0 4px 14px rgba(0,0,0,.45);
-  transform-origin: 0 100%; transition: scale .15s ease; letter-spacing: -0.02em; 
-}
-.cm-pin:hover, .cm-pin.is-focus { scale: 1.15; }
-.cm-pin.is-draft { background: #8a8a8a; }
-.cm-pin.is-off { opacity: .35; }
-.cm-editor {
-  position: fixed; z-index: 5100; width: 280px; padding: 6px; border-radius: 12px; display: none; align-items: flex-end; gap: 6px;
-  background: #161616; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 16px 40px rgba(0,0,0,.55);
-  font: 400 13px/1.4 "Geist", "Helvetica Neue", sans-serif; color: #fff; letter-spacing: -0.02em; 
-}
-.cm-editor.is-open { display: flex; }
-.cm-editor textarea {
-  flex: 1; min-height: 36px; max-height: 160px; resize: none; box-sizing: border-box; padding: 8px 10px; border-radius: 8px;
-  background: transparent; color: #fff; border: 0; font: inherit; outline: none; field-sizing: content;
-}
-.cm-editor textarea::placeholder { color: rgba(255,255,255,.4); }
-.cm-icon { width: 32px; height: 32px; flex: none; border-radius: 8px; border: 0; display: grid; place-items: center; background: transparent; color: rgba(255,255,255,.55); }
-.cm-icon:hover { color: #fff; background: rgba(255,255,255,.08); }
-.cm-icon svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.cm-editor .cm-send { background: #fff; color: #0b0b0b; }
-.cm-editor .cm-send:disabled { opacity: .3; }
-.cm-panel {
-  position: fixed; left: 80px; bottom: 24px; z-index: 5000; width: 300px; max-height: min(520px, calc(100vh - 120px)); display: none; border-radius: 14px; background: rgba(17,17,17,.94); border: 1px solid rgba(255,255,255,.12);
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 16px 40px rgba(0,0,0,.5);
-  font: 400 13px/1.4 "Geist", "Helvetica Neue", sans-serif; color: #fff; letter-spacing: -0.02em; 
-}
-body.cm-on .cm-panel:not(.is-empty) { display: flex; }
-.cm-panel { flex-direction: column-reverse !important; }
-.cm-panel header { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 14px; min-height: 30px; border-top: 1px solid rgba(255,255,255,.08); }
-.cm-panel header b { font-weight: 500; margin-right: auto; color: rgba(255,255,255,.7); }
-.cm-copy { height: 30px; padding: 0 12px; border-radius: 8px; border: 0; background: #fff; color: #0b0b0b; font: 500 13px/1 "Geist", sans-serif; letter-spacing: -0.02em; }
-.cm-panel .cm-list { overflow: auto; padding: 4px; display: none; }
-/* ringkas: hanya bar "N komentar · Copy" (tidak menutupi halaman); daftar terbuka saat kursor di atasnya */
-.cm-panel:hover .cm-list, .cm-panel:focus-within .cm-list { display: block; }
-.cm-panel:not(:hover):not(:focus-within) header { border-top-color: transparent; }
-.cm-item { display: grid; grid-template-columns: 22px 1fr auto; gap: 10px; align-items: start; padding: 8px 6px 8px 8px; border-radius: 10px; cursor: pointer !important; }
-.cm-item:hover { background: rgba(255,255,255,.06); }
-.cm-item .cm-n { width: 22px; height: 22px; border-radius: 50% 50% 50% 0; background: #fff; color: #0b0b0b; display: grid; place-items: center; font-weight: 600; font-size: 11px; }
-.cm-item .cm-sec { color: rgba(255,255,255,.45); font-size: 11px; margin-bottom: 2px; }
-.cm-item .cm-txt { white-space: pre-wrap; word-break: break-word; }
-.cm-item .cm-icon { width: 26px; height: 26px; opacity: 0; }
-.cm-item:hover .cm-icon, .cm-item .cm-icon:focus-visible { opacity: 1; }
-.cm-hint { position: fixed; left: 80px; bottom: 39px; z-index: 5000; display: none; color: rgba(255,255,255,.6); font: 400 12px/1 "Geist", sans-serif; pointer-events: none; letter-spacing: -0.02em; }
-body.cm-on .cm-hint.is-on { display: block; }
-.cm-toast { position: fixed; left: 50%; bottom: 32px; transform: translate(-50%, 20px); z-index: 5200; opacity: 0; pointer-events: none;
-  display: flex; align-items: center; gap: 14px; padding: 8px 8px 8px 16px; border-radius: 10px; background: #fff; color: #0b0b0b;
-  font: 500 13px/1 "Geist", sans-serif; transition: opacity .25s, transform .25s; letter-spacing: -0.02em; }
-.cm-toast.is-on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
-.cm-toast button { height: 28px; padding: 0 10px; border-radius: 6px; border: 0; background: #0b0b0b; color: #fff; font: inherit; cursor: pointer; }
-.cm-toast button:empty { display: none; }
-
 /* ===== Anatomy of Speed (sesuai video): step per scroll =====
    masuk: section terkunci, mobil naik dari bawah ke posisinya → callout 001 ; tiap scroll berikutnya → pindah halus ke
    callout 002, 003, 004 (mobil ikut bergeser) ; setelah 004 kunci dilepas.
@@ -1675,7 +859,6 @@ body.cm-on .cm-hint.is-on { display: block; }
    (tanpa garis outline di tepi); permukaan bagian tidak diubah.
    Dibuat dengan filter SVG (#hl-glow) di atas salinan bentuk bagian → jalan juga saat dibuka dari file:// */
 @property --hl-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-.option-3 [class^="scanner"] [class^="glow"], .option-3 [class^="scanner"] .blur, .option-3 [class^="scanner"] .blur-2 { opacity: .25; }
 .option-3 .hl-fx { position: absolute; inset: -80px; z-index: 3; pointer-events: none; }   /* PAD di script.js: ruang untuk glow luar */
 .option-3 .hl-glow { filter: url(#hl-glow); opacity: 1; }
 .option-3 .hl-spot { opacity: 1; filter: url(#hl-outer);   /* outer glow putih yang berputar terus mengelilingi bentuk masking (sudut --hl-a diputar JS) */
@@ -1801,7 +984,7 @@ html.is-scaled .option-4 > .sw-ringwrap { margin-top: 0; }
 .nerve-system .ae-p { transition: opacity .6s ease, filter .7s ease, transform .7s cubic-bezier(.16, 1, .3, 1); }
 .nerve-system.ae-ready .ae-p:not(.is-in) { opacity: 0 !important; filter: blur(10px); }
 /* speedometer (video): busur dasar tergambar atas → bawah + tick, lalu busur progres putih tumbuh ke tiap nilai */
-.nerve-system .ellipse-33, .nerve-system .ellipse-35, .nerve-system .ellipse-36, .nerve-system .ellipse-37 { display: none !important; }
+
 /* bingkai gauge kiri (feedback 3/12): koordinat desain 900px, diskalakan --aek (tinggi section / 900) di tengah vertikal */
 .nerve-system .ae-left { position: absolute; left: 0; top: 50%; width: 1440px; height: 900px; z-index: 6; pointer-events: none;
   transform: translateY(-50%) scale(var(--aek, 1)); transform-origin: 0 50%; }
@@ -1871,7 +1054,6 @@ html.is-scaled .nerve-system > .ae-left { margin-top: 0; }
   background: linear-gradient(rgb(11, 11, 11), rgba(11, 11, 11, 0)); }
 /* Anatomy: siluet bagian (dari video) jadi sumber glow; glow kabur Figma (poligon → terlihat kotak) tidak dipakai */
 .option-3 .an-part { position: absolute; max-width: none; opacity: 0; pointer-events: none; }
-.option-3 [class^="scanner"] [class^="glow"], .option-3 [class^="scanner"] .blur, .option-3 [class^="scanner"] .blur-2 { display: none; }
 .option-3 .hl-fx img { position: absolute; max-width: none; }
 /* outline kartu lebih tipis (feedback): stroke 1px → ±0,5px terlihat di dalam bentuk kartu */
 .option-3 .an-outline path { stroke-width: 1; }
@@ -1952,7 +1134,7 @@ html.is-scaled .option-5 { height: calc(100vh / var(--z)); min-height: 0; }
 .ld-segs polygon { fill: transparent; stroke: rgba(255, 255, 255, .14); stroke-width: 1; }
 .ld-segs polygon.is-fill, .ld-segs polygon.is-on { fill: #00F5D0; stroke: #00F5D0; }
 /* kedip = hanya opacity (warna tetap neon), seperti lampu start di sirkuit */
-.ld-segs polygon.is-fill { animation: ld-blink .18s steps(1, end) infinite; }   /* 3 kedip per 0,54 dtk */
+.ld-segs polygon.is-fill { animation: ld-blink .1333s steps(1, end) infinite; }   /* 3 kedip per 0,4 dtk */
 .ld.is-done .ld-segs polygon { animation: ld-on .55s steps(1, end); }
 @keyframes ld-blink { 0% { opacity: 1; } 50% { opacity: .15; } }
 @keyframes ld-on { 0% { opacity: .15; } 33% { opacity: 1; } 66% { opacity: .15; } 100% { opacity: 1; } }
