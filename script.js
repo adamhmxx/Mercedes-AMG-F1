@@ -6,7 +6,7 @@
   mg.dataset.anim = kinds[Math.floor(Math.random() * kinds.length)];
   const btn = mg.querySelector('.mg-cta'), txt = btn.querySelector('.mg-cta-t'), label = txt.textContent;
   let tm = 0;
-  const done = s => { txt.textContent = s; btn.classList.add('is-done'); clearTimeout(tm); tm = setTimeout(() => { txt.textContent = label; btn.classList.remove('is-done'); }, 2400); };
+  const done = s => { txt.textContent = s; clearTimeout(tm); tm = setTimeout(() => { txt.textContent = label; }, 2400); };
   btn.addEventListener('click', async () => {
     const url = location.href.split('#')[0];
     // share sheet bawaan HP (AirDrop, email, chat ke diri sendiri); kalau tidak ada / gagal → salin link
