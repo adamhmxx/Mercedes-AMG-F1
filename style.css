@@ -2035,3 +2035,60 @@ html.hero-anim .hero-secition > .hero-races { transition: opacity .8s ease 1.1s,
 .nerve-system::before { top: 0; background: linear-gradient(rgb(11, 11, 11), rgba(11, 11, 11, 0)); }
 .nerve-system::after { bottom: 0; background: linear-gradient(rgba(11, 11, 11, 0), rgb(11, 11, 11)); }
 html.is-scaled .nerve-system::before, html.is-scaled .nerve-system::after { margin-top: 0; }
+
+/* ===== Tablet & mobile: layar "desktop only" (.mg). Satu dari 3 animasi dipilih acak oleh script.js (data-anim) ===== */
+.mg { display: none; }
+@media (max-width: 1024px), (hover: none) and (pointer: coarse) {
+  html, body { height: 100%; overflow: hidden; background: rgb(11, 11, 11); }
+  body > :not(.mg) { display: none !important; }
+  .mg {
+    position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: clamp(28px, 6dvh, 64px); padding: max(32px, env(safe-area-inset-top)) 24px max(32px, env(safe-area-inset-bottom));
+    background: radial-gradient(70% 40% at 50% 36%, rgba(0, 245, 208, .08), transparent 70%), rgb(11, 11, 11);
+    color: #fff; text-align: center; overflow: hidden;
+  }
+  .mg-stage { position: relative; width: min(88vw, 640px); height: min(38dvh, 62vw, 440px); flex: none; }
+  .mg-anim { display: none; position: absolute; inset: 0; animation: mg-in 1s cubic-bezier(.2, .8, .2, 1) both; }
+  .mg[data-anim="steer"] .mg-steer, .mg[data-anim="helmet"] .mg-helmet, .mg[data-anim="tire"] .mg-tire { display: block; }
+  .mg-anim img { display: block; max-width: none; }
+
+  /* 1. setir: belok kiri → kanan → kiri, berulang */
+  .mg-steer img { position: absolute; inset: 0; margin: auto; width: 86%; height: 86%; object-fit: contain;
+    animation: mg-steer 3.6s cubic-bezier(.45, 0, .55, 1) infinite alternate; }
+
+  /* 2. helm: wireframe → helm asli (sapuan garis scan) → kembali ke wireframe, berulang */
+  .mg-hbox { position: absolute; top: 50%; left: 50%; height: 116%; aspect-ratio: 1636 / 1448; max-width: 108%; transform: translate(-50%, -50%); }
+  .mg-hbox img { position: absolute; }
+  .mg-real { inset: 0; width: 100%; height: 100%; animation: mg-real 7s cubic-bezier(.65, 0, .35, 1) infinite; }
+  .mg-wire { left: 10.6%; top: 16.8%; width: 84.55%; height: 75.5%; opacity: .85; }
+  .mg-wl { position: absolute; inset: 0; animation: mg-wire 7s cubic-bezier(.65, 0, .35, 1) infinite; }
+  .mg-scan { position: absolute; top: 4%; bottom: 4%; left: 0; width: 2px; margin-left: -1px; background: #00F5D0;
+    box-shadow: 0 0 12px 2px rgba(0, 245, 208, .7), 0 0 40px 8px rgba(0, 245, 208, .25); animation: mg-scan 7s cubic-bezier(.65, 0, .35, 1) infinite; }
+
+  /* 3. roda: berputar pelan di porosnya (bayangan bawaan PNG dipotong seperti di section podium) */
+  .mg-tire { width: auto; aspect-ratio: 1; height: min(100%, 260px); margin: auto; }
+  .mg-tire img { position: absolute; left: -39.25%; top: -26.75%; width: 179.07%; height: 179.07%;
+    clip-path: circle(28.08% at 49.84% 42.86%); transform-origin: 49.84% 42.86%; animation: mg-tire 14s linear infinite; }
+  .mg-tire::after { content: ""; position: absolute; left: 8%; right: 8%; bottom: -14%; height: 12%; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(0, 0, 0, .9), transparent); }
+
+  .mg-copy { display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 520px; animation: mg-in 1s .15s cubic-bezier(.2, .8, .2, 1) both; }
+  .mg-title { font-family: "SCHABO", "Anton", Impact, sans-serif; font-weight: 400; text-transform: uppercase;
+    font-size: clamp(40px, 11vw, 72px); line-height: .95; letter-spacing: .01em; }
+  .mg-thanks { font-size: 16px; line-height: 1.4; letter-spacing: -.02em; color: rgba(255, 255, 255, .6); }
+  .mg-cta { margin-top: 20px; display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 22px 0 26px;
+    border: 1px solid rgba(0, 245, 208, .5); border-radius: 999px; background: rgba(0, 245, 208, .08); color: #00F5D0;
+    font: 500 15px/1 "Geist", "Helvetica Neue", system-ui, sans-serif; letter-spacing: -.02em; cursor: pointer;
+    -webkit-tap-highlight-color: transparent; transition: background .3s, transform .2s; }
+  .mg-cta:active { transform: scale(.97); background: rgba(0, 245, 208, .16); }
+  .mg-cta:focus-visible { outline: 2px solid #00F5D0; outline-offset: 3px; }
+  .mg-cta svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  .mg-cta.is-done svg { display: none; }
+}
+@keyframes mg-in { from { opacity: 0; transform: translateY(16px); filter: blur(8px); } }
+@keyframes mg-steer { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
+@keyframes mg-tire { to { transform: rotate(360deg); } }
+@keyframes mg-real { 0%, 14% { clip-path: inset(0 100% 0 0); } 40%, 60% { clip-path: inset(0 0 0 0); } 86%, 100% { clip-path: inset(0 100% 0 0); } }
+@keyframes mg-wire { 0%, 14% { clip-path: inset(0 0 0 0); } 40%, 60% { clip-path: inset(0 0 0 100%); } 86%, 100% { clip-path: inset(0 0 0 0); } }
+@keyframes mg-scan { 0%, 14% { left: 0; opacity: 0; } 16% { opacity: 1; } 38% { opacity: 1; } 40%, 60% { left: 100%; opacity: 0; } 62% { opacity: 1; } 84% { opacity: 1; } 86%, 100% { left: 0; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .mg-anim, .mg-anim *, .mg-copy { animation-duration: .01s !important; animation-iteration-count: 1 !important; } }

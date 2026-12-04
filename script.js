@@ -1,3 +1,24 @@
+/* ===== Tablet & mobile: layar "desktop only". Tiap kunjungan dapat 1 dari 3 animasi secara acak; CTA kirim link ke desktop ===== */
+(() => {
+  const mg = document.querySelector('.mg');
+  if (!mg) return;
+  const kinds = ['steer', 'helmet', 'tire'];
+  mg.dataset.anim = kinds[Math.floor(Math.random() * kinds.length)];
+  const btn = mg.querySelector('.mg-cta'), txt = btn.querySelector('.mg-cta-t'), label = txt.textContent;
+  let tm = 0;
+  const done = s => { txt.textContent = s; btn.classList.add('is-done'); clearTimeout(tm); tm = setTimeout(() => { txt.textContent = label; btn.classList.remove('is-done'); }, 2400); };
+  btn.addEventListener('click', async () => {
+    const url = location.href.split('#')[0];
+    // share sheet bawaan HP (AirDrop, email, chat ke diri sendiri); kalau tidak ada / gagal → salin link
+    if (navigator.share) { try { await navigator.share({ title: document.title, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    try { await navigator.clipboard.writeText(url); }
+    catch (e) { const t = document.createElement('textarea'); t.value = url; t.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+    done('Link copied');
+  });
+})();
+
+/* halaman desktop: tidak dijalankan di tablet & mobile (html.is-gate diset di <head>) */
+if (!document.documentElement.classList.contains('is-gate')) {
 /* Skala layar besar: desain 1440px diperbesar (CSS zoom) mengikuti lebar layar; --z diset di <head> index.html */
 const ZM = () => window.__amgZ || 1;
 
@@ -2031,3 +2052,4 @@ window.__amgSeq = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
     el.addEventListener('mouseenter', () => { el.classList.remove('lk-play'); void el.offsetWidth; el.classList.add('lk-play'); });
   });
 })();
+}

@@ -19,6 +19,8 @@
         window.__amgZ = z; d.style.setProperty('--z', z); d.classList.toggle('is-scaled', z > 1);
         return true;
       }
+      /* tablet & mobile: hanya layar "desktop only" (.mg), skrip halaman tidak dijalankan */
+      if (matchMedia('(max-width: 1024px), (hover: none) and (pointer: coarse)').matches) { d.classList.add('is-gate'); return; }
       set();
       /* loading screen: halaman dikunci di atas sampai aset hero siap, hero dalam state awal (sebelum appear) */
       d.classList.add('is-loading', 'hero-pre');
@@ -27,9 +29,21 @@
       addEventListener('DOMContentLoaded', function () { if (set()) dispatchEvent(new Event('resize')); });
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=20261204a">
+  <link rel="stylesheet" href="style.css?v=20261204b">
 </head>
 <body>
+<div class="mg" role="dialog" aria-modal="true" aria-labelledby="mg-title">
+  <div class="mg-stage" aria-hidden="true">
+    <div class="mg-anim mg-steer"><img src="assets/74a4c0485ba8.avif" alt="" loading="lazy" decoding="async" /></div>
+    <div class="mg-anim mg-helmet"><div class="mg-hbox"><img class="mg-real" src="assets/b989f7257872.avif" alt="" loading="lazy" decoding="async" /><div class="mg-wl"><img class="mg-wire" src="assets/helmet-wire.avif" alt="" loading="lazy" decoding="async" /></div><i class="mg-scan"></i></div></div>
+    <div class="mg-anim mg-tire"><img src="assets/dd2d5ef9bb6f.avif" alt="" loading="lazy" decoding="async" /></div>
+  </div>
+  <div class="mg-copy">
+    <h1 id="mg-title" class="mg-title">Sorry, we are only available in desktop.</h1>
+    <p class="mg-thanks">Thanks</p>
+    <button type="button" class="mg-cta"><span class="mg-cta-t">Send this link to your desktop</span><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5"/></svg></button>
+  </div>
+</div>
 <div class="ld" role="status" aria-live="polite" aria-label="Loading">
   <div class="ld-bg" aria-hidden="true"></div>
   <div class="ld-ui">
@@ -1554,6 +1568,6 @@
 <div class="cm-panel cm-ui" role="dialog" aria-label="Komentar"><header><b class="cm-total"></b><button type="button" class="cm-copy" title="Salin semua untuk Claude, lalu kosongkan">Copy</button></header><div class="cm-list"></div></div>
 <div class="cm-editor cm-ui" role="dialog" aria-label="Tulis komentar"><button type="button" class="cm-icon cm-remove" title="Hapus komentar" aria-label="Hapus komentar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button><textarea rows="1" placeholder="Tambah komentar…" aria-label="Komentar"></textarea><button type="button" class="cm-icon cm-send" title="Kirim (Enter)" aria-label="Kirim"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div>
 <div class="cm-toast cm-ui" role="status"><span></span><button type="button"></button></div>
-<script src="script.js?v=20261204a"></script>
+<script src="script.js?v=20261204b"></script>
 </body>
 </html>
