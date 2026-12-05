@@ -880,14 +880,20 @@ window.RC_CFG = Object.assign({}, window.RC_DEFAULTS);
     ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
   }
 
-  let heroDone = false, folded = false;   // heroDone: sequence pernah sampai akhir (tidak diputar ulang)
+  let heroDone = false, folded = false, armed = false;   // heroDone: sequence pernah sampai akhir (tidak diputar ulang)
   const clamp01 = v => Math.min(1, Math.max(0, v));
   function update(force) {
     const r = pin.getBoundingClientRect();
     const total = r.height - Math.max(innerHeight, hero.getBoundingClientRect().height);
     let p = total > 0 ? clamp01(-r.top / total) : 0, fade = 1;
     if (p >= 1) heroDone = true;
-    if (folded) {
+    if (folded && !armed) {
+      // baru dilipat & hero masih di layar (user sedang turun ke podium): tetap frame terakhir (hitam), jangan kembali
+      // ke state 1. Mode "kembali dari podium" baru aktif setelah hero benar-benar keluar layar
+      if (hero.getBoundingClientRect().bottom <= 0) armed = true;
+      p = 1;
+    }
+    if (folded && armed) {
       // feedback 4/12: hero sudah jadi section biasa. Saat user kembali dari podium, frame terakhir (hitam) berganti ke
       // state 1 secara bertahap mengikuti seberapa banyak hero terlihat, bukan layar hitam lalu konten muncul tiba-tiba
       p = 0;
@@ -905,7 +911,7 @@ window.RC_CFG = Object.assign({}, window.RC_DEFAULTS);
 
     // feedback 4/12: SILVER, ARROWS & Closest Races dissolve begitu sequence mencapai 30% (muncul lagi di bawah 30%);
     // setelah dilipat: muncul saat lebih dari separuh hero terlihat
-    const gone = folded ? fade < 0.5 : p >= 0.3;
+    const gone = folded && armed ? fade < 0.5 : p >= 0.3;
     if (movers.gone !== gone) { movers.gone = gone; movers.forEach(el => el.classList.toggle('hero-gone', gone)); }
   }
 
