@@ -74,6 +74,67 @@ window.__amgLetters = (el, box, d0, fromRight) => {
   return { measure, restore: () => { el.textContent = t; box.style.removeProperty('--w'); } };
 };
 
+/* ===== Frame sequence (hero, helm Statement, Aero, Footer): feedback 5/12 (patah-patah). Dulu tiap frame AVIF di-decode
+   sinkron di main thread saat drawImage (frame 1080p Aero/Footer: 24× per detik) → scroll & hover tersendat.
+   Sekarang frame diunduh sebagai blob, lalu hanya jendela kecil di sekitar frame yang sedang dipakai di-decode di luar
+   main thread (createImageBitmap). Frame yang belum siap → frame terdekat yang sudah siap (tidak pernah menahan scroll).
+   want(centers, dir): frame yang dibutuhkan sekarang • get(i): bitmap frame i (atau terdekat) • free(): lepas memori ===== */
+window.__amgFrames = (url, n, { ahead = 12, behind = 4, loop = false, onReady } = {}) => {
+  const blobs = new Array(n), bmp = new Map(), busy = new Set();
+  const fast = 'createImageBitmap' in window && 'fetch' in window;
+  const imgs = fast ? null : [];
+  let started = false, centers = [0], dir = 1, inflight = 0;
+  const norm = i => loop ? ((i % n) + n) % n : i;
+  const inWin = i => centers.some(c => { const d = loop ? ((i - c) * dir % n + n) % n : (i - c) * dir; return loop ? (d <= ahead || n - d <= behind) : (d >= -behind && d <= ahead); });
+  function pump() {
+    if (!fast) return;
+    for (const [i, b] of bmp) if (!inWin(i)) { b.close(); bmp.delete(i); }
+    const order = [];
+    for (let k = 0; k <= ahead; k++) centers.forEach(c => order.push(norm(c + k * dir)));
+    for (let k = 1; k <= behind; k++) centers.forEach(c => order.push(norm(c - k * dir)));
+    for (const i of order) {
+      if (inflight >= 3) break;
+      if (i < 0 || i >= n || !blobs[i] || bmp.has(i) || busy.has(i)) continue;
+      busy.add(i); inflight++;
+      createImageBitmap(blobs[i]).then(b => {
+        if (inWin(i)) { bmp.set(i, b); onReady && onReady(i); } else b.close();
+      }, () => {}).finally(() => { busy.delete(i); inflight--; pump(); });
+    }
+  }
+  function load() {
+    if (started) return; started = true;
+    if (!fast) {
+      for (let i = 0; i < n; i++) { const im = new Image(); im.decoding = 'async'; im.src = url(i); im.onload = () => onReady && onReady(i); imgs.push(im); }
+      return;
+    }
+    let next = 0;
+    const worker = async () => {                       // 6 unduhan paralel, urut dari frame awal
+      while (next < n) {
+        const i = next++;
+        try { const r = await fetch(url(i)); if (r.ok) blobs[i] = await r.blob(); } catch (e) {}
+        if (inWin(i)) pump();
+      }
+    };
+    for (let k = 0; k < 6; k++) worker();
+  }
+  return {
+    load,
+    want(c, d) { centers = (Array.isArray(c) ? c : [c]).map(norm); if (d) dir = d > 0 ? 1 : -1; pump(); },
+    // bitmap frame i; bila belum siap → frame terdekat yang siap (utamakan ke arah belakang)
+    get(i) {
+      if (!fast) { for (let k = i; k >= 0; k--) { const im = imgs[k]; if (im && im.complete && im.naturalWidth) return { im, i: k }; } return null; }
+      if (bmp.has(i)) return { im: bmp.get(i), i };
+      for (let k = 1; k <= Math.max(ahead, behind) + 2; k++) {
+        const a = norm(i - k * dir), b = norm(i + k * dir);
+        if (bmp.has(a)) return { im: bmp.get(a), i: a };
+        if (bmp.has(b)) return { im: bmp.get(b), i: b };
+      }
+      return null;
+    },
+    free() { for (const b of bmp.values()) b.close(); bmp.clear(); },
+  };
+};
+
 /* ===== Loading screen (tepat 4 detik): jajargenjang ke-k berkedip lalu menyala, persen & garis mengikuti waktu. 100% → konten loader hilang →
    potongan jajargenjang latar naik bergantian → appear hero (mobil, SILVER/ARROWS per huruf, nav, kartu). ===== */
 (() => {
@@ -795,8 +856,8 @@ window.RC_CFG = Object.assign({}, window.RC_DEFAULTS);
   if (!pin || !hero || !canvas) return;
   const ctx = canvas.getContext('2d', { alpha: false });
   const movers = [...document.querySelectorAll('.hero-move')];
-  const W = 1440, H = 900, imgs = [];
-  let current = -1;
+  const W = 1440, H = 900;
+  let current = -1, shown = -1, lastDir = 1;
 
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   // resolusi canvas = resolusi asli frame (1280×720) setelah object-fit cover. Lebih besar dari itu tidak menambah detail
@@ -804,29 +865,18 @@ window.RC_CFG = Object.assign({}, window.RC_DEFAULTS);
   const sizeCanvas = () => {
     const hh = hero.clientHeight || H, k = Math.min(dpr * ZM(), 1 / Math.max(W / 1280, hh / 720));
     const w = Math.round(W * k), h = Math.round(hh * k);
-    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; current = -1; }
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; current = shown = -1; }
   };
   sizeCanvas();
 
-  const name = i => 'frame_' + String(i).padStart(4, '0') + EXT;
-
-  function load() {
-    for (let i = 1; i <= FRAMES; i++) {
-      const img = new Image();
-      img.decoding = 'async';
-      img.src = 'frame/' + name(i);
-      img.onload = () => { if (i === 1 || i - 1 === current) update(true); };
-      imgs.push(img);
-    }
-    update(true);
-  }
-
-  function ready(img) { return img && img.complete && img.naturalWidth > 0; }
+  // frame di-decode di luar main thread, hanya di sekitar posisi scroll (lihat __amgFrames)
+  const F = window.__amgFrames(i => 'frame/frame_' + String(i + 1).padStart(4, '0') + EXT, FRAMES,
+    { ahead: 16, behind: 6, onReady: i => { if (i === current && shown !== current) update(true); else if (shown < 0) update(true); } });
 
   function draw(img) {            // object-fit: cover
-    const cw = canvas.width, ch = canvas.height;
-    const s = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
-    const w = img.naturalWidth * s, h = img.naturalHeight * s;
+    const cw = canvas.width, ch = canvas.height, iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+    const s = Math.max(cw / iw, ch / ih);
+    const w = iw * s, h = ih * s;
     ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
   }
 
@@ -846,14 +896,11 @@ window.RC_CFG = Object.assign({}, window.RC_DEFAULTS);
     } else if (heroDone) p = 1;                       // menunggu dilipat: tahan frame terakhir (tidak lompat ke state 1)
     if (canvas.__fade !== fade) { canvas.style.opacity = fade >= 1 ? '' : fade.toFixed(3); canvas.__fade = fade; }
 
-    if (imgs.length) {
-      const idx = Math.min(FRAMES - 1, Math.floor(p * FRAMES));
-      if (force || idx !== current) {
-        let k = idx;
-        while (k > 0 && !ready(imgs[k])) k--;
-        if (ready(imgs[k])) draw(imgs[k]);
-        current = idx;
-      }
+    const idx = Math.min(FRAMES - 1, Math.floor(p * FRAMES));
+    if (idx !== current) { if (current >= 0) lastDir = idx > current ? 1 : -1; current = idx; F.want(idx, lastDir); }
+    if (force || shown !== idx) {
+      const f = F.get(idx);
+      if (f && (force || f.i !== shown)) { draw(f.im); shown = f.i; }
     }
 
     // feedback 4/12: SILVER, ARROWS & Closest Races dissolve begitu sequence mencapai 30% (muncul lagi di bawah 30%);
@@ -884,8 +931,7 @@ window.RC_CFG = Object.assign({}, window.RC_DEFAULTS);
     requestAnimationFrame(() => { fold(); update(); ticking = false; });
   }, { passive: true });
   addEventListener('resize', () => { sizeCanvas(); update(true); });
-  update(true);
-  load();
+  F.want(0, 1); F.load(); update(true);
 })();
 
 /* Statement: pin + sequence helmet + teks (komposisi Figma) */
@@ -897,14 +943,18 @@ window.RC_CFG = Object.assign({}, window.RC_DEFAULTS);
   const helmet = stage.querySelector('.st-helmet');
   const L = stage.querySelector('.st-left'), R = stage.querySelector('.st-right');
   const v1 = stage.querySelector('.st-v1'), v2 = stage.querySelector('.st-v2');
-  const N = 180, frames = [];
-  // frame helmet dimuat saat section mendekat (bukan saat halaman dibuka, supaya tidak berebut dengan frame hero)
-  const loadFrames = () => { if (frames.length) return; for (let i = 1; i <= N; i++) { const im = new Image(); im.decoding = 'async'; im.src = `helmet/frame_${String(i).padStart(4, '0')}.avif`; frames.push(im); } frames[0].onload = () => render(cur); };
-  const fio = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { fio.disconnect(); loadFrames(); } }, { rootMargin: '2500px 0px' });
+  const N = 180;
+  // frame helmet dimuat saat section mendekat (bukan saat halaman dibuka, supaya tidak berebut dengan frame hero);
+  // di-decode di luar main thread di sekitar posisi scroll (lihat __amgFrames)
+  let want = 0, lastFrame = -1, fdir = 1;
+  const F = window.__amgFrames(i => `helmet/frame_${String(i + 1).padStart(4, '0')}.avif`, N,
+    { ahead: 14, behind: 4, onReady: i => { if (lastFrame !== want && !seen) draw(want); } });
+  const fio = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { fio.disconnect(); F.want(0, 1); F.load(); } }, { rootMargin: '2500px 0px' });
   fio.observe(sec);
-  let lastFrame = -1;
   function draw(i) {
-    for (let k = i; k >= 0; k--) { const im = frames[k]; if (im && im.complete && im.naturalWidth) { if (k !== lastFrame) { g.drawImage(im, 0, 0, 1280, 720); lastFrame = k; } return; } }
+    if (i !== want) { fdir = i > want ? 1 : -1; want = i; F.want(i, fdir); }
+    const f = F.get(i);
+    if (f && f.i !== lastFrame) { g.drawImage(f.im, 0, 0, 1280, 720); lastFrame = f.i; }
   }
   const clamp = v => Math.min(1, Math.max(0, v));
   const seg = (p, a, b) => clamp((p - a) / (b - a));
@@ -942,6 +992,7 @@ window.RC_CFG = Object.assign({}, window.RC_DEFAULTS);
     // feedback: setelah teks pernah masuk, scroll naik dari section bawah tidak memutar mundur wireframe & tidak
     // memudarkan teks: helmet tetap utuh di tengah, teks hanya bergeser
     if (!seen) draw(Math.round(seg(p, 0, 0.3) * (N - 1)));            // 1) titik → wireframe
+    else if (lastFrame >= 0) { F.free(); lastFrame = -2; }            // wireframe tidak dipakai lagi: lepas memori frame
     const x = seen ? 1 : smooth(seg(p, 0.28, 0.4));                    // 2) wireframe → helmet Figma
     canvas.style.opacity = (1 - x).toFixed(3);
     helmet.style.opacity = x.toFixed(3);
@@ -1468,40 +1519,48 @@ window.__amgSeq = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
   // resolusi canvas = frame HD 1920×1080 (ukuran tampil tetap dari CSS)
   const c = document.createElement('canvas'); c.className = img.className; c.width = 1920; c.height = 1080;
   c.setAttribute('aria-hidden', 'true'); img.after(c); c.style.visibility = 'hidden';
-  const g = c.getContext('2d'), frames = [];
-  let loaded = false, on = false, raf = 0, t0 = 0;
-  const load = () => {
-    if (loaded) return; loaded = true;
-    for (let i = 1; i <= n; i++) { const im = new Image(); im.decoding = 'async'; im.src = `${dir}/frame_${String(i).padStart(4, '0')}.avif`; frames.push(im); }
-    frames[0].onload = () => { draw(want); c.style.visibility = ''; img.style.visibility = 'hidden'; };
-    frames.forEach((im, k) => { if (k) im.onload = () => { if (k === want && !on) draw(k); }; });
-  };
-  let want = 0;
-  const ok = im => im && im.complete && im.naturalWidth;
-  let last = 0;
-  function draw(i) {
-    if (!ok(frames[i])) i = last; else last = i;
-    if (!ok(frames[i])) return;
-    g.globalAlpha = 1; g.drawImage(frames[i], 0, 0, c.width, c.height);
-    const k = i - (n - xfade);                                // frame ujung → campur dengan frame awal
-    if (xfade && k >= 0 && ok(frames[k])) { g.globalAlpha = (k + 1) / (xfade + 1); g.drawImage(frames[k], 0, 0, c.width, c.height); }
-  }
+  const g = c.getContext('2d');
+  let on = false, raf = 0, t0 = 0, want = 0, shown = -1, first = true;
+  // frame di-decode di luar main thread, ±0,5 dtk ke depan dari frame yang diputar (+ frame awal untuk crossfade loop)
+  const F = window.__amgFrames(i => `${dir}/frame_${String(i + 1).padStart(4, '0')}.avif`, n, { ahead: 12, behind: 2,
+    onReady: i => { if (first && i === want) { draw(want); } else if (!on && i === want) draw(want); } });
   const span = n - xfade;                                     // panjang loop setelah crossfade
-  let shown = -1;
+  const blendOf = i => i - (n - xfade);                       // frame ujung → campur dengan frame awal
+  function draw(i) {
+    const f = F.get(i); if (!f || f.i === shown) return;        // frame (atau penggantinya) sudah tampil: tidak digambar ulang
+    g.globalAlpha = 1; g.drawImage(f.im, 0, 0, c.width, c.height);
+    const k = blendOf(f.i);
+    if (xfade && k >= 0) { const b = F.get(k); if (b && b.i === k) { g.globalAlpha = (k + 1) / (xfade + 1); g.drawImage(b.im, 0, 0, c.width, c.height); } }
+    shown = f.i;
+    if (first) { first = false; c.style.visibility = ''; img.style.visibility = 'hidden'; }
+  }
+  const frameAt = t => { const f = Math.floor((t - t0) / 1000 * fps); return f < n ? f : xfade + (f - n) % span; };
   function tick(t) {
     if (!on) return;
-    const f = Math.floor((t - t0) / 1000 * fps), i = f < n ? f : xfade + (f - n) % span;
-    if (i !== shown || last !== i) { draw(i); shown = i; }   // gambar hanya saat frame berganti (24 fps), bukan tiap refresh layar
+    const i = frameAt(t);
+    if (i !== want) {
+      want = i;
+      const cs = [i], k = blendOf(i);
+      if (xfade && (k >= 0 || blendOf(i + 12) >= 0)) cs.push(Math.max(0, k));   // frame awal untuk crossfade
+      if (i + 12 >= n) cs.push(xfade);                                          // titik kembali loop
+      F.want(cs, 1);
+    }
+    if (want !== shown) draw(want);                           // gambar hanya saat frame berganti (24 fps), bukan tiap refresh layar
     raf = requestAnimationFrame(tick);
   }
-  const play = () => { if (on) return; load(); on = true; t0 = performance.now(); raf = requestAnimationFrame(tick); };
+  const load = () => F.load();
+  const play = () => { if (on) return; load(); on = true; t0 = performance.now(); want = -1; raf = requestAnimationFrame(tick); };
   const restart = () => { t0 = performance.now(); };          // putar ulang dari frame awal (tetap berjalan)
   const stop = () => { on = false; cancelAnimationFrame(raf); };
   new IntersectionObserver(es => es.forEach(e => e.isIntersecting && load()), { rootMargin: '1500px 0px' }).observe(img);
   let vis = false;                                           // putar otomatis hanya selama terlihat (frame tidak dimuat saat halaman dibuka)
-  new IntersectionObserver(es => es.forEach(e => { vis = e.isIntersecting; vis ? (c.dataset.auto && play()) : stop(); }), { rootMargin: '200px 0px' }).observe(img.parentElement);
+  new IntersectionObserver(es => es.forEach(e => {
+    vis = e.isIntersecting;
+    if (vis) { c.dataset.auto && play(); } else { stop(); F.want([want < 0 ? 0 : want], 1); }
+  }), { rootMargin: '200px 0px' }).observe(img.parentElement);
+  F.want([0], 1);
   // frame(i): tampilkan frame tertentu (mode scrub, tanpa putar otomatis)
-  return { canvas: c, play: () => { c.dataset.auto = 1; if (vis) play(); }, stop, load, restart, frame: i => { want = Math.max(0, Math.min(n - 1, i)); draw(want); } };
+  return { canvas: c, play: () => { c.dataset.auto = 1; if (vis) play(); }, stop, load, restart, frame: i => { want = Math.max(0, Math.min(n - 1, i)); F.want([want], 1); draw(want); } };
 };
 
 /* ===== Aero-12: masuk → mobil mengecil ke posisinya → judul → tulisan tangan → gauge → 5 nilai step per scroll ===== */

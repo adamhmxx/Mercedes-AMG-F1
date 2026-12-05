@@ -29,7 +29,7 @@
       addEventListener('DOMContentLoaded', function () { if (set()) dispatchEvent(new Event('resize')); });
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=20261204f">
+  <link rel="stylesheet" href="style.css?v=20261205a">
 </head>
 <body>
 <div class="mg" role="dialog" aria-modal="true" aria-labelledby="mg-title">
@@ -68,7 +68,7 @@
     <feMerge result="m"><feMergeNode in="tint"/><feMergeNode in="inner"/><feMergeNode in="outer"/></feMerge>
     <feFlood flood-color="#fff"/><feComposite in2="m" operator="in"/>
   </filter>
-  <filter id="hl-outer" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+  <filter id="hl-outer" x="-100%" y="-100%" width="300%" height="300%" color-interpolation-filters="sRGB">
     <!-- outer glow putih di luar bentuk masking (diputar lewat mask conic di .hl-spot) -->
     <!-- feedback 4/12: lebih halus – 3 lapis blur (dekat, sedang, jauh) dengan falloff bertahap, tanpa tepi tegas -->
     <feGaussianBlur in="SourceAlpha" stdDeviation="4" result="o1"/>
@@ -801,6 +801,6 @@
 </div>
 </div>
 
-<script src="script.js?v=20261204f"></script>
+<script src="script.js?v=20261205a"></script>
 </body>
 </html>

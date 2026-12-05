@@ -7,6 +7,9 @@
 *, *::before, *::after { box-sizing: border-box; }
 /* matikan efek bounce/rubber-band saat scroll mentok di atas (hero) */
 html, body { overscroll-behavior-y: none; }
+/* feedback 5/12 (podium melompat ke hero): posisi scroll seluruhnya diatur script (pin, kunci section, lipat hero).
+   Scroll anchoring browser ikut mengoreksi saat pin hero dilipat → koreksi dobel → halaman naik ±2 layar ke hero */
+html, body { overflow-anchor: none; }
 body {
   margin: 0;
   overflow-x: hidden;
@@ -647,6 +650,8 @@ html:not(.hero-anim) .hero-secition > .hero-move { transition: opacity .6s ease,
 .frame-2095586604 > .is-active .cs-act { opacity: 1; }
 .frame-2095586604 > .is-active .cs-def { opacity: 0; }
 .frame-2095586604 > :is(.frame-2095586505, .frame-2095586506, .frame-2095586507, .frame-2095586508, .frame-2095586509) { transform: translate(var(--tx, 0px), var(--ty, 0px)) matrix(var(--ma, .9613), var(--mb, .2756), 0, 1, 0, 0) !important; }
+/* feedback 5/12: tiap kartu punya layer sendiri → saat hover bergeser, isi kartu (garis sirkuit dengan filter SVG) tidak dirender ulang */
+.frame-2095586604.rc-live > :is(.frame-2095586505, .frame-2095586506, .frame-2095586507, .frame-2095586508, .frame-2095586509) { will-change: transform; }
 /* Lintasan sirkuit: satu garis tengah (centerline) dengan ketebalan & ukuran kotak yang sama di semua kartu,
    diletakkan di tengah ruang antara nomor urutan dan garis pemisah statistik */
 .frame-2095586604 .track-box {
@@ -861,7 +866,10 @@ html:not(.hero-anim) .hero-secition > .hero-move { transition: opacity .6s ease,
 @property --hl-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
 .option-3 .hl-fx { position: absolute; inset: -80px; z-index: 3; pointer-events: none; }   /* PAD di script.js: ruang untuk glow luar */
 .option-3 .hl-glow { filter: url(#hl-glow); opacity: 1; }
-.option-3 .hl-spot { opacity: 1; filter: url(#hl-outer);   /* outer glow putih yang berputar terus mengelilingi bentuk masking (sudut --hl-a diputar JS) */
+/* feedback 5/12 (patah-patah): filter blur 3 lapis dulu ada di elemen yang mask-nya berputar tiap frame → filter dihitung ulang
+   60×/dtk. Sekarang filter di gambar anak (layer sendiri, dirender sekali), mask conic tetap di pembungkus: hasil sama */
+.option-3 .hl-spot > img { filter: url(#hl-outer); will-change: transform; }
+.option-3 .hl-spot { opacity: 1; filter: none;   /* outer glow putih yang berputar terus mengelilingi bentuk masking (sudut --hl-a diputar JS) */
   -webkit-mask-image: conic-gradient(from var(--hl-a, 0deg), transparent 0deg, rgba(0,0,0,.08) 25deg, rgba(0,0,0,.3) 50deg, rgba(0,0,0,.65) 75deg, #000 100deg, rgba(0,0,0,.65) 125deg, rgba(0,0,0,.3) 150deg, rgba(0,0,0,.08) 175deg, transparent 200deg, transparent 360deg);
   mask-image: conic-gradient(from var(--hl-a, 0deg), transparent 0deg, rgba(0,0,0,.08) 25deg, rgba(0,0,0,.3) 50deg, rgba(0,0,0,.65) 75deg, #000 100deg, rgba(0,0,0,.65) 125deg, rgba(0,0,0,.3) 150deg, rgba(0,0,0,.08) 175deg, transparent 200deg, transparent 360deg); }
 .option-3 .an-outline { position: absolute; inset: 0; overflow: visible; }
