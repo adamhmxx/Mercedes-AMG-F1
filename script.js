@@ -263,11 +263,17 @@ window.__amgFrames = (url, n, { ahead = 12, behind = 4, loop = false, onReady } 
   // scroll ke ATAS (wheel / swipe / tombol) langsung melepas kunci dan menyelesaikan animasi itu seketika (L.wait
   // selesai, L.dir = −1 → section keluar ke atas, L.to hanya boleh ke atas). Fase interaktif (L.dir, mobil Aero
   // mengecil) tidak terpengaruh karena sudah menangani scroll ke atas sendiri (L.inter > 0).
-  const waits = new Set(), aborts = new Set();
+  const waits = new Set(), aborts = new Set(), phases = new Set();
   let upUntil = 0;
   L.inter = 0;
   L.up = () => performance.now() < upUntil;
   L.onUp = f => { aborts.add(f); return () => aborts.delete(f); };
+  // fase interaktif yang sedang menunggu scroll user (L.dir, mobil Aero mengecil). L.flush() (dipanggil menu sebelum
+  // melompat, saat L.ff aktif) menyelesaikan semuanya ke arah bawah + semua jeda & animasi otomatis. Tanpa ini section
+  // yang ditinggalkan lewat menu tetap mendengarkan scroll di belakang layar: scroll berikutnya "ditelan" (terasa macet)
+  // dan L.inter tertahan > 0 sehingga scroll ke atas tidak lagi menyelesaikan animasi terkunci
+  L.phase = f => { phases.add(f); return () => phases.delete(f); };
+  L.flush = () => { [...phases].forEach(f => f()); [...waits].forEach(f => f()); [...aborts].forEach(f => f()); };
   L.wait = t => new Promise(r => {
     if (L.ff || L.up()) return setTimeout(r, 0);
     const f = () => { clearTimeout(id); waits.delete(f); r(); }, id = setTimeout(f, t * 1000);
@@ -288,19 +294,37 @@ window.__amgFrames = (url, n, { ahead = 12, behind = 4, loop = false, onReady } 
     const check = () => { if (el.getBoundingClientRect().top > innerHeight * frac) return; removeEventListener('scroll', check); r(); };
     addEventListener('scroll', check, { passive: true }); check();
   });
-  let toId = 0, toP = null;
+  let toId = 0, toP = null, anc = null;
+  // ukuran jendela berubah saat terkunci (fullscreen, DevTools, pindah layar): posisi kunci lama (px) tidak lagi
+  // menunjuk ke tempat yang sama → section bergeser keluar layar & user tidak bisa scroll. Posisi kunci disimpan
+  // relatif terhadap section tempatnya berada, lalu dihitung ulang setelah resize
+  const anchor = y => {
+    anc = null;
+    for (const el of document.querySelectorAll('.landing-page > *')) {
+      const r = el.getBoundingClientRect(), t = r.top + scrollY;
+      if (y >= t && y < t + r.height) { anc = { el, f: (y - t) / r.height, y }; return; }
+    }
+  };
+  let rq = 0;
+  addEventListener('resize', () => { cancelAnimationFrame(rq); rq = requestAnimationFrame(() => {
+    if (L.y === null || !anc || anc.y !== L.y) return;
+    const r = anc.el.getBoundingClientRect();
+    const y = Math.max(0, Math.min(Math.round(r.top + scrollY + anc.f * r.height), document.documentElement.scrollHeight - innerHeight));
+    L.y = anc.y = y;
+    if (!L.auto) scrollTo(0, y);
+  }); });
   L.to = (y, dur) => {                                 // geser halus ke y lalu kunci di sana; resolve true bila selesai,
     y = Math.max(0, Math.min(Math.round(y), document.documentElement.scrollHeight - innerHeight));
     if (L.auto && L.y === y && toP) return toP;        // tujuan sama & masih bergerak: pakai animasi yang sama (tanpa hentakan)
     // lompat via menu (fast-forward): section yang dilewati menyelesaikan urutannya seketika, tanpa menggeser/mengunci halaman
     if (L.ff || (L.up() && y >= scrollY)) { L.y = null; return Promise.resolve(true); }
     const id = ++toId;                                 // false bila diambil alih L.to lain (mis. section berikutnya)
-    L.y = y; L.auto = true;
-    const from = scrollY, dist = y - from;
-    dur = dur || Math.min(1100, Math.max(500, Math.abs(dist) * 0.9));
+    L.y = y; L.auto = true; anchor(y);
+    const from = scrollY;
+    dur = dur || Math.min(1100, Math.max(500, Math.abs(y - from) * 0.9));
     return toP = new Promise(res => { const t0 = performance.now(); (function step() {
       if (id !== toId) return res(false);
-      const t = Math.min(1, (performance.now() - t0) / dur); scrollTo(0, from + dist * ease(t));
+      const t = Math.min(1, (performance.now() - t0) / dur); scrollTo(0, from + ((L.y ?? y) - from) * ease(t));
       if (t < 1) requestAnimationFrame(step); else { L.auto = false; res(true); } })(); });
   };
   L.release = () => { L.y = null; };
@@ -311,7 +335,9 @@ window.__amgFrames = (url, n, { ahead = 12, behind = 4, loop = false, onReady } 
     let ty = null;
     const t0 = performance.now();                      // fresh: abaikan sisa momentum gesture yang mulai sebelum ini
     L.inter++;
-    const done = (e, d) => { if (e && e.cancelable) e.preventDefault(); off(); L.inter--; res(d); };
+    let fin = false;
+    const done = (e, d) => { if (fin) return; fin = true; if (e && e.cancelable) e.preventDefault(); off(); offP(); L.inter--; res(d); };
+    const offP = L.phase(() => done(null, 1));
     const onWheel = e => { if (fresh && L.gesture() < t0) { if (e.cancelable) e.preventDefault(); return; } if (Math.abs(e.deltaY) > 2) done(e, e.deltaY > 0 ? 1 : -1); };
     const onTS = e => { ty = e.touches[0].clientY; };
     const onTM = e => { if (ty === null) return; const d = ty - e.touches[0].clientY; if (Math.abs(d) > 8) done(e, d > 0 ? 1 : -1); };
@@ -1618,7 +1644,8 @@ window.__amgSeq = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
     const SPAN = 900;                                  // jarak scroll (px delta) untuk mengecil penuh
     let pt = 0, pc = 0, raf = 0, ty = null, done = false;
     L.inter++;                                         // fase interaktif: menangani scroll ke atas sendiri
-    const finish = d => { if (done) return; done = true; L.inter--; off(); cancelAnimationFrame(raf); res(d); };
+    const finish = d => { if (done) return; done = true; L.inter--; off(); offP(); cancelAnimationFrame(raf); res(d); };
+    const offP = L.phase(() => { if (done) return; setShrink(0); toFrame(ENTRY_F); finish(1); });   // menu melompat: selesai
     const push = dy => {
       if (dy < 0 && pt <= 0 && pc < 0.02) return finish(-1);
       pt = Math.min(1, Math.max(0, pt + dy / SPAN));
@@ -1899,10 +1926,12 @@ window.__amgSeq = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
   const block = e => { if (open && e.cancelable) e.preventDefault(); };                         // halaman tidak ikut scroll saat menu terbuka
   addEventListener('wheel', block, { passive: false }); addEventListener('touchmove', block, { passive: false });
   const target = k => k === 'aero' ? (document.querySelector('.aerodynamic-mechanism') || {}).closest?.('.nerve-system') : document.querySelector(k);
+  let jumping = false;                                  // klik menu lagi saat lompatan masih berjalan: diabaikan
   links.forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
     const el = target(a.dataset.go); set(false);
-    if (!el) return;
+    if (!el || jumping) return;
+    jumping = true;
     // Lompat ke section: layar ditutup hitam sebentar, halaman di-fast-forward melewati section di tengah
     // (urutan animasi & kunci scroll mereka selesai seketika), lalu berhenti tepat di section tujuan yang diputar normal
     const L = window.__amgLock, frame = () => new Promise(r => setTimeout(r, 40));
@@ -1910,7 +1939,13 @@ window.__amgSeq = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
     const destY = () => el.getBoundingClientRect().top + scrollY;
     setTimeout(async () => {
       cover.classList.add('is-on'); await new Promise(r => setTimeout(r, 320));
-      if (L) { L.release(); L.auto = false; }
+      if (L) {
+        // section yang sedang aktif (intro otomatis / menunggu scroll) diselesaikan dulu di balik layar hitam,
+        // supaya tidak ada yang tertinggal mendengarkan scroll setelah lompat (lihat L.flush)
+        L.cancel(); L.ff = true;
+        for (let i = 0; i < 6; i++) { L.flush(); await frame(); }
+        L.ff = false; L.release(); L.auto = false;
+      }
       if (L && destY() > scrollY + innerHeight) {
         L.ff = true;
         // berhenti saat tepi atas tujuan tepat di bawah layar: section sebelumnya sudah terpicu & selesai, tujuan belum
@@ -1928,7 +1963,7 @@ window.__amgSeq = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
         L.ff = false; L.release();
       }
       for (let i = 0; i < 3; i++) { scrollTo({ top: destY(), behavior: 'instant' }); await frame(); await frame(); }
-      cover.classList.remove('is-on');
+      cover.classList.remove('is-on'); jumping = false;
     }, 380);
   }));
 })();
