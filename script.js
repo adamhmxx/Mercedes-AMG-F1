@@ -1547,7 +1547,8 @@ window.RC_CFG = Object.assign({}, window.RC_DEFAULTS);
     if (L.y !== null) return;
     const r = pin.getBoundingClientRect();
     if (dirY > 0 && r.top <= innerHeight * 0.6 && r.top > -innerHeight * 0.5) run();
-    else if (dirY < 0 && r.bottom > 0 && r.top < innerHeight * 0.5) { started = true; showFeatures(); }
+    // dari bawah, atau melompat langsung ke tengah pin (tarik scrollbar): tanpa intro, langsung fitur sesuai posisi
+    else if (r.bottom > 0 && r.top < (dirY < 0 ? innerHeight * 0.5 : 0)) { started = true; showFeatures(); update(); }
   }, { passive: true });
   if (pin.getBoundingClientRect().top <= innerHeight * 0.6) run();
 })();
@@ -1731,22 +1732,26 @@ window.__amgSeq = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
   // (dari 5.0G keluar ke atas ke Steering). Masuk lagi dari atas/bawah → langsung ke nilai pertama/terakhir.
   const top = () => sec.getBoundingClientRect().top + scrollY;
   let state = 'above', intro = false, lastY = scrollY, dirY = 1;
+  // feedback 24/12: total animasi otomatis 2,5 detik = geser masuk 0,45 + urutan setelah mobil mengecil 2,05 (tempo asli 3,6
+  // detik dikali tk, urutan & easing sama). --tk ikut mempercepat transisi CSS, hanya selama intro
+  const TOTAL = 2.5, SLIDE = 0.45, tk = (TOTAL - SLIDE) / 3.6;
   async function playIntro() {
     seq.restart();                                             // feedback 3/12: sequence mulai dari awal saat tiba
-    await L.to(top(), 450);
+    await L.to(top(), SLIDE * 1000);
     entryDone = true; removeEventListener('scroll', onEntryScroll); setShrink(1);
     if (await shrink() < 0) return false;               // scroll ke atas sebelum mengecil: keluar ke atas
-    sec.classList.add('ae-in');
-    await L.wait(0.5);
+    sec.style.setProperty('--tk', tk.toFixed(4)); sec.classList.add('ae-in');
+    await L.wait(0.5 * tk);
     title.classList.add('is-in');                              // AERO-12 blur → tajam
-    await L.wait(0.5);
+    await L.wait(0.5 * tk);
     hands.forEach(h => h.classList.add('is-in'));              // "Aerodynamic Mechanism"
-    await L.wait(0.9);
+    await L.wait(0.9 * tk);
     arcs.forEach(a => a.classList.add('is-in'));               // gauge tergambar
-    vals.forEach((v, k) => setTimeout(() => v.classList.add('is-in'), 200 + k * 90));
-    await L.wait(1.1);
+    vals.forEach((v, k) => setTimeout(() => v.classList.add('is-in'), (200 + k * 90) * tk));
+    await L.wait(1.1 * tk);
     vi = 0; setVal(0, true); desc.classList.add('is-in');      // 5.0G
-    await L.wait(0.6);
+    await L.wait(0.6 * tk);
+    sec.style.removeProperty('--tk');
     return true;
   }
   async function run() {

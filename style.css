@@ -993,7 +993,7 @@ html.is-scaled .option-4 > .sw-ringwrap { margin-top: 0; }
 .nerve-system .ae-asset .rectangle-33 { left: 0 !important; top: 0 !important; height: 100% !important; z-index: 2 !important; }   /* gradient menempel di tepi kiri sequence */
 .nerve-system .ae-car { transform-origin: 100% 100%; will-change: transform; }   /* mengecil mengikuti scroll (JS) */
 /* asap kini dari image sequence aero/ (pengganti animasi "breathe" sementara) */
-.nerve-system .ae-p { transition: opacity .6s ease, filter .7s ease, transform .7s cubic-bezier(.16, 1, .3, 1); }
+.nerve-system .ae-p { transition: opacity calc(.6s * var(--tk, 1)) ease, filter calc(.7s * var(--tk, 1)) ease, transform calc(.7s * var(--tk, 1)) cubic-bezier(.16, 1, .3, 1); }
 .nerve-system.ae-ready .ae-p:not(.is-in) { opacity: 0 !important; filter: blur(10px); }
 /* speedometer (video): busur dasar tergambar atas → bawah + tick, lalu busur progres putih tumbuh ke tiap nilai */
 
@@ -1010,18 +1010,18 @@ html.is-scaled .nerve-system > .ae-left { margin-top: 0; }
 .nerve-system .ae-left [class^="the-w15-s-floor"] { left: 40px; top: 417px; width: 211px; height: 66px; }
 .nerve-system .ae-gauge { position: absolute; left: 0; top: 0; width: 470px; height: 900px; z-index: 6; pointer-events: none; overflow: visible; }
 .nerve-system .ae-gauge path { fill: none; stroke-linecap: round; }
-.nerve-system .ae-base { stroke: rgba(255, 255, 255, .22); stroke-width: 1.5; stroke-dasharray: 180; stroke-dashoffset: 180; transition: stroke-dashoffset 1.1s cubic-bezier(.65, 0, .35, 1); }
+.nerve-system .ae-base { stroke: rgba(255, 255, 255, .22); stroke-width: 1.5; stroke-dasharray: 180; stroke-dashoffset: 180; transition: stroke-dashoffset calc(1.1s * var(--tk, 1)) cubic-bezier(.65, 0, .35, 1); }
 .nerve-system .ae-gauge.is-in .ae-base { stroke-dashoffset: 0; }
-.nerve-system .ae-prog { stroke: #fff; stroke-width: 2.5; stroke-dasharray: 180; stroke-dashoffset: 180; transition: stroke-dashoffset .8s cubic-bezier(.65, 0, .35, 1); }
-.nerve-system .ae-tick { stroke: rgba(255, 255, 255, .35); stroke-width: 1.5; opacity: 0; transition: opacity .25s ease var(--d, 0s), stroke .4s ease; }
+.nerve-system .ae-prog { stroke: #fff; stroke-width: 2.5; stroke-dasharray: 180; stroke-dashoffset: 180; transition: stroke-dashoffset calc(.8s * var(--tk, 1)) cubic-bezier(.65, 0, .35, 1); }
+.nerve-system .ae-tick { stroke: rgba(255, 255, 255, .35); stroke-width: 1.5; opacity: 0; transition: opacity calc(.25s * var(--tk, 1)) ease calc(var(--d, 0s) * var(--tk, 1)), stroke calc(.4s * var(--tk, 1)) ease; }
 .nerve-system .ae-gauge.is-in .ae-tick { opacity: 1; }
 .nerve-system .ae-tick.is-on { stroke: rgba(255, 255, 255, .85); }
-.nerve-system .ae-val { color: rgba(255, 255, 255, .2) !important; transition: color .5s ease, opacity .5s ease, filter .5s ease; }
+.nerve-system .ae-val { color: rgba(255, 255, 255, .2) !important; transition: color calc(.5s * var(--tk, 1)) ease, opacity calc(.5s * var(--tk, 1)) ease, filter calc(.5s * var(--tk, 1)) ease; }
 .nerve-system .ae-val.is-on { color: #fff !important; }
 .nerve-system .ae-desc.is-out { opacity: 0; filter: blur(6px); }
-.nerve-system .ae-desc { transition: opacity .35s ease, filter .35s ease; }
+.nerve-system .ae-desc { transition: opacity calc(.35s * var(--tk, 1)) ease, filter calc(.35s * var(--tk, 1)) ease; }
 .nerve-system .aerodynamic-mechanism .ae-hand { display: inline-block; clip-path: inset(-30% 100% -30% 0); }
-.nerve-system .aerodynamic-mechanism .ae-hand.is-in { clip-path: inset(-30% -20% -30% -10%); transition: clip-path var(--sd, .4s) linear var(--d, 0s); }
+.nerve-system .aerodynamic-mechanism .ae-hand.is-in { clip-path: inset(-30% -20% -30% -10%); transition: clip-path calc(var(--sd, .4s) * var(--tk, 1)) linear calc(var(--d, 0s) * var(--tk, 1)); }
 
 /* ===== Driven Ecosystem (sesuai video): otomatis saat terlihat; logo partner bergulir terus (dua kolom berlawanan) ===== */
 .option-5 .de-p { transition: opacity .7s ease var(--d, 0s), filter .8s ease var(--d, 0s), transform .8s cubic-bezier(.16, 1, .3, 1) var(--d, 0s); }
