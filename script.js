@@ -242,7 +242,7 @@ window.__amgFrames = (url, n, { ahead = 12, behind = 4, loop = false, onReady } 
   requestAnimationFrame(tick);
 })();
 
-/* ===== Kunci scroll bersama (Podium, Statement, Anatomy, Teams, Steering, Aero, Footer) =====
+/* ===== Kunci scroll bersama (Podium, Statement, Teams, Steering, Aero, Footer) =====
    L.to(y): geser halus lalu kunci • L.release() • L.dir(): tunggu satu gerakan scroll (1 bawah / -1 atas) ===== */
 (() => {
   const KEYS = new Set(['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ', 'Spacebar']);
@@ -1201,7 +1201,7 @@ window.RC_CFG = Object.assign({}, window.RC_DEFAULTS);
   io.observe(sec);
 })();
 
-/* ===== Anatomy of Speed: step per scroll (sesuai video) ===== */
+/* ===== Anatomy of Speed: scroll bebas, callout aktif mengikuti posisi scroll ===== */
 (() => {
   const sec = document.querySelector('.option-3'), L = window.__amgLock;
   if (!sec || !L) return;
@@ -1289,57 +1289,37 @@ window.RC_CFG = Object.assign({}, window.RC_DEFAULTS);
     if (SPIN && lit && !spinRaf) spinRaf = requestAnimationFrame(spin);
     show(c.car, 0); show(c.line, 0.05); show(c.end, 0.42);
     show(c.box, 0.45); show(c.num, 0.5); show(c.text, 0.6); show(c.illu, 0.85);
-    return L.wait(1.6);
   }
-  const top = () => sec.getBoundingClientRect().top + scrollY;
-  const OFF = [20, -5, -40, -75];                  // koreksi posisi tiap langkah (registrasi ke video; kotak masih +10px saat dihitung)
-  const stopY = i => OFF[i] * ZM() + (i === 0 ? top() : (() => { const r = C[i].box.getBoundingClientRect(); return scrollY + r.top + r.height / 2 - innerHeight / 2; })());
   const hideCallout = c => ['car', 'line', 'end', 'box', 'num', 'text', 'illu'].forEach(k => { if (!c[k]) return; clearTimeout(timers.get(c[k])); timers.delete(c[k]); c[k].classList.remove('an-show'); });
   const finish = () => { writeTitle(); sec.classList.add('an-ready', 'an-car'); C.forEach(c => Object.entries(c).forEach(([k, e]) => e && e.classList && k !== 'hlEl' && e.classList.add('an-show'))); };
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || sec.getBoundingClientRect().top < innerHeight * 0.6) { finish(); return; }
   sec.classList.add('an-ready');
-  // langkah per scroll, dua arah: bawah → callout berikutnya (setelah 004 meluncur ke Teams), atas → callout sebelumnya
-  // (dari 001 keluar ke atas). Masuk lagi dari bawah (scroll naik dari Teams) → langsung di 004.
-  const teams = document.querySelector('.frame-2095586364');
-  let idx = -1, state = 'above', intro = false, lastY = scrollY, dirY = 1;
+  // feedback 24/12: tanpa step per scroll & tanpa kunci. Callout yang kotaknya paling dekat ke tengah layar aktif (satu
+  // sekaligus), dua arah; di luar section semuanya padam (dan sorotan berhenti berputar)
+  let idx = -1, intro = false, ready = false, queued = false;
   const offAll = () => { if (lit) lit.classList.remove('an-hl'); lit = null; };
-  async function goStep(i) {
+  const activate = i => {
+    if (i === idx) return;
     offAll(); if (idx >= 0) hideCallout(C[idx]);
-    await L.to(stopY(i), 900);
-    idx = i; playCallout(C[i]); await L.wait(0.7);    // jeda singkat supaya satu gesture = satu langkah
-  }
-  async function run(start) {
-    state = 'active';
-    if (!intro) {                                      // pertama kali: judul ditulis, mobil naik, callout 001
-      intro = true; writeTitle(); sec.classList.add('an-car');   // feedback: mobil langsung naik tanpa jeda
-      await L.to(stopY(0)); await L.wait(0.5);
-      idx = 0; playCallout(C[0]); await L.wait(0.9);
-    } else await goStep(start);
-    L.inter++;                                         // mode step: scroll ke atas = callout sebelumnya (bukan batal)
-    for (;;) {
-      const d = await L.dir();
-      if (d > 0 && idx < C.length - 1) { await goStep(idx + 1); continue; }
-      if (d < 0 && idx > 0) { await goStep(idx - 1); continue; }
-      L.inter--;
-      offAll(); hideCallout(C[idx]);
-      if (d > 0) {                                     // keluar ke bawah: satu luncuran halus ke Teams (+240)
-        state = 'below';
-        const done = await L.to(teams.getBoundingClientRect().top + scrollY + 240 * ZM(), 1200);
-        if (done && !teams.dataset.tlBusy) L.release(); // Teams sedang memutar animasinya → Teams yang melepas kunci
-      } else {                                         // keluar ke atas
-        state = 'above';
-        await L.to(Math.max(0, stopY(0) - innerHeight * 0.75), 700); L.release();
-      }
-      idx = -1; return;
+    idx = i; if (i >= 0) playCallout(C[i]);
+  };
+  function update() {
+    queued = false;
+    const r = sec.getBoundingClientRect(), vh = innerHeight;
+    if (!intro) {                                      // pertama kali: judul ditulis, mobil naik; callout setelah mobil sampai
+      if (r.top > vh * 0.6) return;
+      intro = true; writeTitle(); sec.classList.add('an-car');
+      setTimeout(() => { ready = true; update(); }, L.ff ? 0 : 1300);
     }
+    if (!ready) return;
+    if (r.top > vh * 0.35 || r.bottom < vh * 0.15) return activate(-1);
+    const dist = C.map(c => { const b = c.box.getBoundingClientRect(); return Math.abs(b.top + b.height / 2 - vh / 2); });
+    const near = dist.indexOf(Math.min(...dist));
+    if (idx < 0 || dist[idx] - dist[near] > vh * 0.08) activate(near);   // selisih kecil: tidak bolak-balik di perbatasan
   }
-  addEventListener('scroll', () => {
-    const y = scrollY; if (y !== lastY) dirY = y > lastY ? 1 : -1; lastY = y;
-    if (L.y !== null || state === 'active') return;
-    if (state === 'above' && dirY > 0 && sec.getBoundingClientRect().top <= innerHeight * 0.6) run(0);
-    else if (state === 'below' && dirY < 0 && y <= stopY(C.length - 1) + 40) run(C.length - 1);
-  }, { passive: true });
-  if (sec.getBoundingClientRect().top <= innerHeight * 0.6) run(0);
+  const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll);
+  update();
 })();
 
 /* ===== Teams Line Up: otomatis saat tiba (sesuai video) ===== */
