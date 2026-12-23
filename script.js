@@ -1344,12 +1344,16 @@ window.RC_CFG = Object.assign({}, window.RC_DEFAULTS);
   [gPts, kPts].forEach(e => e && e.classList.add('tl-p', 'tl-blur'));            // video: poin muncul dari blur sambil scramble
   [gSign, kSign].forEach(e => e && e.classList.add('tl-sign'));
   const at = (el, d, extra) => { if (!el) return; el.style.setProperty('--d', d + 's'); if (extra) el.style.setProperty('--sd', extra + 's'); el.classList.add('tl-show'); };
+  // feedback 24/12: total 2,8 detik = luncuran ke section (SLIDE) + isi. Waktu isi di bawah ditulis dalam tempo asli
+  // video (3,6 detik), lalu dikali tk (CSS: --tk)
+  const TOTAL = 2.8, SLIDE = 0.7, tk = (TOTAL - SLIDE) / 3.6;
+  sec.style.setProperty('--tk', tk.toFixed(4));
   const arrive = () => { sec.classList.add('tl-in'); at(title, 0.15); hands.forEach(h => h.classList.add('tl-show')); };
   const drivers = () => {                              // timing dari video (George dulu, lalu Kimi)
     at(gGlass, 0); at(gPhoto, 0); at(kGlass, 0.1); at(kPhoto, 0.1);   // video (0 = scroll): kaca + foto dari blur ±0.5s
     at(gSign, 0.8, 0.6);                               // tanda tangan George 0.8–1.4
-    at(gPts, 1.2); L.scramble(gPts && gPts.querySelector('h1'), 1.2, 0.5); at(gName, 1.35);
-    at(kPts, 1.3); L.scramble(kPts && kPts.querySelector('h1'), 1.3, 0.7);
+    at(gPts, 1.2); L.scramble(gPts && gPts.querySelector('h1'), 1.2 * tk, 0.5 * tk); at(gName, 1.35);
+    at(kPts, 1.3); L.scramble(kPts && kPts.querySelector('h1'), 1.3 * tk, 0.7 * tk);
     at(kSign, 1.35, 0.65); at(kName, 2.0);             // Kimi selesai ±2.0s
   };
   // parallax setelah animasi muncul selesai: tiap lapis bergerak dengan kecepatan berbeda saat discroll
@@ -1373,17 +1377,17 @@ window.RC_CFG = Object.assign({}, window.RC_DEFAULTS);
   (async () => {
     await L.reached(sec);
     sec.dataset.tlBusy = '1';                          // Teams memegang kunci sampai animasinya selesai
-    await L.to(sec.getBoundingClientRect().top + scrollY + 240 * ZM());   // masuk: section terkunci
+    await L.to(sec.getBoundingClientRect().top + scrollY + 240 * ZM(), SLIDE * 1000);   // masuk: section terkunci
     arrive();                                          // video 17.0s: latar, judul, "Our Drivers"
-    await L.wait(0.9);
+    await L.wait(0.9 * tk);
     drivers();                                         // video 17.9s: langsung lanjut tanpa scroll
-    await L.wait(2.3);
+    await L.wait(2.3 * tk);
     parallax();                                        // animasi muncul selesai → parallax aktif
     delete sec.dataset.tlBusy; L.release();
   })();
 })();
 
-/* ===== Steering Systems: intro kokpit (cincin 0→100% otomatis 3 detik, terkunci), lalu 5 fitur step per scroll (pinned) ===== */
+/* ===== Steering Systems: intro kokpit (cincin 0→100% otomatis, terkunci), lalu 5 fitur mengikuti posisi scroll (sticky) ===== */
 (() => {
   const sec = document.querySelector('.option-4'), L = window.__amgLock;
   if (!sec || !L) return;
@@ -1399,8 +1403,9 @@ window.RC_CFG = Object.assign({}, window.RC_DEFAULTS);
   // kemiringan setir per fitur (diukur dari video; aset setir tunggal, tanpa image sequence)
   // ukuran dari video (diukur per piksel, 1440×900): state 1 setir ±874×519 berpusat (720, 468) → kotak dasar 674×400 di
   // (383, 128) digeser 140px & skala 1.2967; state 2 kembali ke kotak dasar (720, 328) lalu miring per fitur
-  const WHEEL = 'translateY(var(--swy, 140px)) scale(calc(1.2967 * var(--swk, 1)))';
-  const POSE = [-27, -8, 2, 12, 18].map(a => `rotate(${a}deg)`);   // video state 2: kotak Figma 674×400 berpusat (720, 328)
+  const WHEEL = 'translateY(var(--swy, 140px)) scale(calc(1.2967 * var(--swk, 1))) rotate(0deg)';
+  // state 2: skala & posisi dari fitPose() supaya setir yang miring tidak pernah menyentuh garis progres
+  const POSE = [-27, -8, 2, 12, 18].map(a => `translateY(var(--sw2y, 0px)) scale(var(--sw2s, 1)) rotate(${a}deg)`);
   const COCKPIT = 'assets/7c79d5f20fa9.avif';   // aset State 1 (Figma sizing guide Steering): kokpit 1440×900, setir di foto pas dengan setir overlay
   const wheel = $('[class^="magnific-generate-gambar-setirnya"]'); wheel.classList.add('sw-wheel');
   wheel.src = 'assets/2f72531108af.avif';   // aset setir baru (transparan)
@@ -1429,7 +1434,7 @@ window.RC_CFG = Object.assign({}, window.RC_DEFAULTS);
   const hint = document.createElement('div'); hint.className = 'sw-label sw-hint'; hint.textContent = 'Scroll now';
   const pct = document.createElement('div'); pct.className = 'sw-label sw-pct'; pct.textContent = '(0%)';
   sec.append(hint, pct);
-  let cur = -1;
+  let cur = -1, introDone = false;
   function setFeature(i, first) {
     cur = i;
     const t = titles[i];
@@ -1444,13 +1449,29 @@ window.RC_CFG = Object.assign({}, window.RC_DEFAULTS);
     else { [desc, num].forEach(e => e.classList.add('is-out')); setTimeout(() => { swap(); [desc, num].forEach(e => e.classList.remove('is-out')); }, 350); }
   }
   // menu: klik / Enter pada thumbnail → fitur itu (aktif setelah intro selesai)
+  // komposisi state 2 (feedback 24/12): garis progres & judul mengikuti tinggi layar, dulu setir tetap 674×400 di y 328 →
+  // menabrak garis. Tinggi setir pada kemiringan terbesar (−27°) = 535px (diukur dari piksel aset, ±267 dari pusat).
+  // Setir diskalakan & dipusatkan di antara 9% tinggi layar (tulisan tangan hanya menimpa tepi atas setir) dan 28px di atas garis
+  const fitPose = () => {
+    const H = sec.offsetHeight, y0 = H * 0.09, y1 = H * 0.66667 - 28;
+    sec.style.setProperty('--sw2s', Math.min(1, (y1 - y0) / 535).toFixed(4));
+    sec.style.setProperty('--sw2y', ((y0 + y1) / 2 - 328).toFixed(1) + 'px');
+  };
+  fitPose(); addEventListener('resize', fitPose);
+  // fitur yang aktif = posisi scroll di dalam pin (0–1) dibagi 5
+  const pin = sec.parentElement;
+  const travel = () => pin.getBoundingClientRect().height - innerHeight;
+  const goTo = k => {                                  // klik thumbnail: geser ke tengah rentang fitur itu
+    if (travel() <= 10) return setFeature(k);
+    L.to(pin.getBoundingClientRect().top + scrollY + travel() * (k + 0.5) / FEAT.length, 600).then(ok => { if (ok) L.release(); });
+  };
   thumbs.forEach((g, k) => {
     g.setAttribute('role', 'button'); g.tabIndex = 0; g.setAttribute('aria-label', FEAT[k][0]);
-    const go = () => { if (!sec.classList.contains('sw-intro') && k !== cur) setFeature(k); };
+    const go = () => { if (introDone && k !== cur) goTo(k); };
     g.addEventListener('click', go);
     g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
   });
-  const finish = () => { sec.classList.remove('sw-intro'); ui.forEach(e => e.classList.remove('sw-hidden')); hands.forEach(h => h.classList.add('is-in')); setFeature(0, true); };
+  const finish = () => { introDone = true; sec.classList.remove('sw-intro'); ui.forEach(e => e.classList.remove('sw-hidden')); hands.forEach(h => h.classList.add('is-in')); setFeature(0, true); };
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || sec.getBoundingClientRect().top < innerHeight * 0.6) { finish(); return; }
   sec.classList.add('sw-intro'); ui.forEach(e => e.classList.add('sw-hidden'));
   setFeature(0, true); track.style.transform += ' translateX(160px)';
@@ -1476,9 +1497,9 @@ window.RC_CFG = Object.assign({}, window.RC_DEFAULTS);
   };
   fitRing(); addEventListener('resize', fitRing);
   // alur (video): masuk & terkunci → cincin 0→100% (3 dtk) → cincin hilang → kokpit blur & memudar (setir diam) → setir naik ke
-  // tengah (ukuran sama, tanpa putar) → setir miring ke pose fitur 01 + judul/konten → fitur per scroll, dua arah
-  const top = () => sec.getBoundingClientRect().top + scrollY;
-  let state = 'above', intro = false, lastY = scrollY, dirY = 1;
+  // tengah (ukuran sama, tanpa putar) → setir miring ke pose fitur 01 + judul/konten → kunci dilepas, fitur mengikuti posisi scroll
+  const top = () => pin.getBoundingClientRect().top + scrollY;
+  let started = false, lastY = scrollY, dirY = 1, queued = false;
   async function playIntro() {
     await L.to(top());                                         // masuk: terkunci, tampilan kokpit
     await fillRing();                                          // cincin 0% → 100% (3 detik, otomatis)
@@ -1498,40 +1519,33 @@ window.RC_CFG = Object.assign({}, window.RC_DEFAULTS);
     await L.wait(0.6);
     wheel.style.transition = '';
   }
-  function showFeatures(i) {                                   // masuk lagi (intro sudah pernah): langsung ke fitur
-    sec.classList.add('sw-out'); sec.classList.remove('sw-intro'); sec.querySelector('.sw-cockpit').style.opacity = '0';
+  function showFeatures() {                                    // belum pernah masuk, datang dari bawah: tanpa intro
+    introDone = true; sec.classList.add('sw-out'); sec.classList.remove('sw-intro'); sec.querySelector('.sw-cockpit').style.opacity = '0';
     hands.forEach(h => h.classList.add('is-in')); ui.forEach(e => e.classList.remove('sw-hidden'));
-    setFeature(i, true);
+    setFeature(FEAT.length - 1, true);
   }
-  // feedback 3/12: fitur kembali di-pin, satu fitur per scroll (bawah → berikutnya, atas → sebelumnya). Setelah fitur 05 →
-  // lanjut ke Aero. Dari fitur 01 scroll ke atas → keluar ke Teams; masuk lagi dari atas → pin lagi (tanpa intro kokpit).
-  // Pin hanya nonaktif setelah user menyelesaikan section ini lalu kembali lagi (dari bawah atau atas): fitur dipilih lewat klik.
-  let introDone = false;
-  async function features() {
-    L.inter++;                                         // mode step: scroll ke atas = fitur sebelumnya (bukan batal)
-    for (;;) {
-      const d = await L.dir();
-      if (d > 0 && cur < FEAT.length - 1) { setFeature(cur + 1); await L.wait(0.7); continue; }
-      if (d < 0 && cur > 0) { setFeature(cur - 1); await L.wait(0.7); continue; }
-      L.inter--;
-      return d;
-    }
+  // feedback 24/12: tanpa step per scroll. Setelah intro selesai kunci dilepas, fitur mengikuti posisi scroll dua arah
+  function update() {
+    queued = false;
+    const t = travel(); if (!introDone || t <= 10) return;
+    const p = Math.min(1, Math.max(0, -pin.getBoundingClientRect().top / t)) * FEAT.length;
+    if (p > cur - 0.06 && p < cur + 1.06) return;      // toleransi kecil: tidak bolak-balik di perbatasan
+    setFeature(Math.min(FEAT.length - 1, Math.floor(p)));
   }
   async function run() {
-    state = 'active';
-    if (!introDone) { await playIntro(); introDone = true; }
-    else { await L.to(top(), 600); showFeatures(0); }
-    if (await features() > 0) { L.release(); state = 'done'; return; }
-    await L.to(Math.max(0, top() - innerHeight * 0.75), 700); L.release(); state = 'above';
+    started = true;
+    await playIntro(); introDone = true;
+    L.release(); update();
   }
   addEventListener('scroll', () => {
     const y = scrollY; if (y !== lastY) dirY = y > lastY ? 1 : -1; lastY = y;
-    if (L.y !== null || state !== 'above') return;
-    const r = sec.getBoundingClientRect();
+    if (started) { if (!queued) { queued = true; requestAnimationFrame(update); } return; }
+    if (L.y !== null) return;
+    const r = pin.getBoundingClientRect();
     if (dirY > 0 && r.top <= innerHeight * 0.6 && r.top > -innerHeight * 0.5) run();
-    else if (dirY < 0 && r.top > -innerHeight && r.top < innerHeight * 0.5) { state = 'done'; showFeatures(0); }   // belum pernah masuk, datang dari bawah: tanpa pin
+    else if (dirY < 0 && r.bottom > 0 && r.top < innerHeight * 0.5) { started = true; showFeatures(); }
   }, { passive: true });
-  if (sec.getBoundingClientRect().top <= innerHeight * 0.6) run();
+  if (pin.getBoundingClientRect().top <= innerHeight * 0.6) run();
 })();
 
 /* ===== Image sequence berulang (Aero: aero/, footer: footer/) — canvas menggantikan <img>, frame dimuat saat section
