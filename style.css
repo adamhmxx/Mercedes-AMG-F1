@@ -1065,6 +1065,8 @@ html.is-scaled .nerve-system > .ae-left { margin-top: 0; }
 .option-3 .hl-fx img { position: absolute; max-width: none; }
 /* outline kartu lebih tipis (feedback): stroke 1px → ±0,5px terlihat di dalam bentuk kartu */
 .option-3 .an-outline path { stroke-width: 1; }
+/* kartu 002 satu-satunya di atas dinding abu terang: putih 3% menyatu dengan latarnya → 50% supaya garis tipisnya terlihat */
+.option-3 .union-10-box .an-outline path { stroke: rgba(255, 255, 255, .5); }
 /* Driven: kolom logo rata atas (rumus loop: kolom mulai dari tepi atas area logo) */
 .option-5 .frame-2095586622, .option-5 .frame-2095586624 { align-self: flex-start; }
 /* Statement: gradient pemisah section (feedback) – hitam 100% di tepi section → 0% ke dalam, ikut scroll bersama section
