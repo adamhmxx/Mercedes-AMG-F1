@@ -1434,6 +1434,9 @@ window.RC_CFG = Object.assign({}, window.RC_DEFAULTS);
   const hint = document.createElement('div'); hint.className = 'sw-label sw-hint'; hint.textContent = 'Scroll now';
   const pct = document.createElement('div'); pct.className = 'sw-label sw-pct'; pct.textContent = '(0%)';
   sec.append(hint, pct);
+  // feedback 24/12: total intro 3 detik = geser masuk 0,5 + urutan 2,5 (tempo asli 4,85 detik dikali tk, urutan & easing sama).
+  // --tk ikut mempercepat transisi CSS, hanya selama intro
+  const TOTAL = 3, SLIDE = 0.5, tk = (TOTAL - SLIDE) / 4.85;
   let cur = -1, introDone = false;
   function setFeature(i, first) {
     cur = i;
@@ -1480,7 +1483,7 @@ window.RC_CFG = Object.assign({}, window.RC_DEFAULTS);
   const fillRing = () => new Promise(res => {
     const render = p => { fg.style.strokeDashoffset = (1 - p).toFixed(4); tickEls.forEach(t => t.classList.toggle('is-on', p > 0 && +t.dataset.a <= p * 360 + 0.5)); pct.textContent = `(${Math.round(p * 100)}%)`; };
     if (L.ff || L.up()) { render(1); return res(); }
-    const DUR = 2000, t0 = performance.now(), ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    const DUR = 2000 * tk, t0 = performance.now(), ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
     hint.classList.add('is-gone');
     let up = false; const off = L.onUp(() => { up = true; });     // scroll ke atas: cincin langsung penuh
     (function tick(now) { const t = up ? 1 : Math.min(1, (now - t0) / DUR); render(ease(t)); if (t < 1) requestAnimationFrame(tick); else { off(); res(); } })(t0);
@@ -1501,23 +1504,24 @@ window.RC_CFG = Object.assign({}, window.RC_DEFAULTS);
   const top = () => pin.getBoundingClientRect().top + scrollY;
   let started = false, lastY = scrollY, dirY = 1, queued = false;
   async function playIntro() {
-    await L.to(top());                                         // masuk: terkunci, tampilan kokpit
+    sec.style.setProperty('--tk', tk.toFixed(4));
+    await L.to(top(), SLIDE * 1000);                                         // masuk: terkunci, tampilan kokpit
     await fillRing();                                          // cincin 0% → 100% (3 detik, otomatis)
     sec.classList.add('sw-out');                               // video 2.6s: cincin & label hilang
-    await L.wait(0.35);
+    await L.wait(0.35 * tk);
     sec.classList.remove('sw-intro');                          // video 2.8–3.4s: kokpit blur + memudar
     sec.querySelector('.sw-cockpit').style.opacity = '0';
     wheel.style.transform = WHEEL;                             // video 2.6–4.2s: setir diam di posisi intro selama kokpit hilang
-    await L.wait(1.5);
-    wheel.style.transition = 'transform .6s cubic-bezier(.45, 0, .2, 1)';
+    await L.wait(1.5 * tk);
+    wheel.style.transition = `transform ${(0.6 * tk).toFixed(3)}s cubic-bezier(.45, 0, .2, 1)`;
     wheel.style.transform = POSE[0];                           // video 4.2–4.7s: setir miring ke pose fitur 01 (ukuran tetap)
-    await L.wait(0.25);
+    await L.wait(0.25 * tk);
     setFeature(0, true);
-    ui.forEach((e, k) => setTimeout(() => e.classList.remove('sw-hidden'), k * 80));   // video 4.5s: judul, garis, thumbnail, teks
-    await L.wait(0.15);
+    ui.forEach((e, k) => setTimeout(() => e.classList.remove('sw-hidden'), k * 80 * tk));   // video 4.5s: judul, garis, thumbnail, teks
+    await L.wait(0.15 * tk);
     hands.forEach(h => h.classList.add('is-in'));              // video 4.6s: "Steering Systems" ditulis
-    await L.wait(0.6);
-    wheel.style.transition = '';
+    await L.wait(0.6 * tk);
+    wheel.style.transition = ''; sec.style.removeProperty('--tk');
   }
   function showFeatures() {                                    // belum pernah masuk, datang dari bawah: tanpa intro
     introDone = true; sec.classList.add('sw-out'); sec.classList.remove('sw-intro'); sec.querySelector('.sw-cockpit').style.opacity = '0';

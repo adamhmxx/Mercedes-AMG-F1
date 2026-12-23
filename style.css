@@ -925,7 +925,7 @@ html:not(.hero-anim) .hero-secition > .hero-move { transition: opacity .6s ease,
 /* ===== Steering Systems (sesuai video): intro kokpit di-scrub (0→100%), lalu 5 fitur step per scroll =====
    aset image sequence kokpit/putaran setir belum ada → sementara pakai gambar setir yang sama (zoom, blur, rotasi) */
 .option-4 { overflow: hidden; }
-.option-4 .sw-cockpit { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .9s ease; }
+.option-4 .sw-cockpit { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity calc(.9s * var(--tk, 1)) ease; }
 .option-4 .sw-cockpit { background: none; }
 /* section setinggi layar (100vh); foto kokpit tidak dipaksa menutup (kiri-kanan tidak terpotong) → tepi atas & bawah
    dibaurkan ke latar dengan gradient supaya transisinya halus */
@@ -938,9 +938,9 @@ html:not(.hero-anim) .hero-secition > .hero-move { transition: opacity .6s ease,
 .option-4 .sw-cockpit::before { top: 0; height: 160px; background: linear-gradient(rgba(11, 11, 11, .85), rgba(11, 11, 11, 0)); }
 .option-4 .sw-cockpit::after { bottom: 0; height: 200px; background: linear-gradient(rgba(11, 11, 11, 0), rgba(11, 11, 11, .7) 60%, rgb(11, 11, 11)); }
 /* State 1 Figma: foto kokpit penuh (1500px lebar, rata atas → strip abu di bawah foto terpotong) */
-.option-4 .sw-cockpit img { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; object-fit: fill;   /* sizing guide Figma: kokpit 1440×900 penuh */ filter: none; opacity: 1; transform: translateY(var(--scy, 18px)) scale(calc(1.1522 * var(--swk, 1))); transform-origin: 720px 450px; transition: filter .8s ease, opacity .8s ease; }   /* ikut skala setir agar setir di foto tetap tertutup */
+.option-4 .sw-cockpit img { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; object-fit: fill;   /* sizing guide Figma: kokpit 1440×900 penuh */ filter: none; opacity: 1; transform: translateY(var(--scy, 18px)) scale(calc(1.1522 * var(--swk, 1))); transform-origin: 720px 450px; transition: filter calc(.8s * var(--tk, 1)) ease, opacity calc(.8s * var(--tk, 1)) ease; }   /* ikut skala setir agar setir di foto tetap tertutup */
 /* keluar dari intro (video): cincin & label hilang dulu, lalu kokpit blur + memudar, setir masih di tempat */
-.option-4.sw-out .sw-ring, .option-4.sw-out .sw-label { opacity: 0 !important; transition-duration: .35s; }
+.option-4.sw-out .sw-ring, .option-4.sw-out .sw-label { opacity: 0 !important; transition-duration: calc(.35s * var(--tk, 1)); }
 .option-4.sw-out .sw-cockpit img { filter: blur(60px) brightness(.35); opacity: 0; }
 .option-4.sw-intro .sw-cockpit { opacity: 1; }
 .option-4 .sw-wheel { transition: transform 1s cubic-bezier(.65, 0, .35, 1), filter .9s ease; transform-origin: 50% 50%; will-change: transform; }
@@ -948,7 +948,7 @@ html:not(.hero-anim) .hero-secition > .hero-move { transition: opacity .6s ease,
 /* feedback 3/12: cincin + label dalam bingkai 900px, diskalakan --swk agar muat tinggi section (tidak terpotong di layar besar) */
 .option-4 .sw-ringwrap { position: absolute; left: 50%; top: calc(50% - 2px); width: 900px; height: 900px; transform: translate(-50%, -50%) scale(var(--swk, 1)); z-index: 2; pointer-events: none; }
 html.is-scaled .option-4 > .sw-ringwrap { margin-top: 0; }
-.option-4 .sw-ring { position: absolute; left: 0; top: 0; width: 900px; height: 900px; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .5s ease; overflow: visible; }
+.option-4 .sw-ring { position: absolute; left: 0; top: 0; width: 900px; height: 900px; z-index: 2; pointer-events: none; opacity: 0; transition: opacity calc(.5s * var(--tk, 1)) ease; overflow: visible; }
 .option-4.sw-intro .sw-ring { opacity: 1; }
 /* video: lingkaran tipis + busur putih yang tumbuh searah jarum jam dari atas (0 → 100% mengikuti scroll);
    12 garis kecil (tiap 30°) di dalam lingkaran menyala saat dilewati busur. Lingkaran di belakang setir. */
@@ -957,18 +957,18 @@ html.is-scaled .option-4 > .sw-ringwrap { margin-top: 0; }
 .option-4 .sw-ring .sw-ring-fg { stroke: rgba(255, 255, 255, .9); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .25s ease-out; }
 .option-4 .sw-ring line { stroke: rgba(255, 255, 255, .22); stroke-width: 1.5; transition: stroke .25s ease; }
 .option-4 .sw-ring line.is-on { stroke: rgba(255, 255, 255, .9); }
-.option-4 .sw-label { position: absolute; left: 0; width: 100%; text-align: center; z-index: 3; pointer-events: none; font: 400 12px/1.4 "Geist", "Helvetica Neue", sans-serif; color: rgba(255, 255, 255, .85); opacity: 0; transition: opacity .5s ease; letter-spacing: -0.02em; }
-.option-4 .sw-hint { top: 141px; transition: opacity .4s ease; }
+.option-4 .sw-label { position: absolute; left: 0; width: 100%; text-align: center; z-index: 3; pointer-events: none; font: 400 12px/1.4 "Geist", "Helvetica Neue", sans-serif; color: rgba(255, 255, 255, .85); opacity: 0; transition: opacity calc(.5s * var(--tk, 1)) ease; letter-spacing: -0.02em; }
+.option-4 .sw-hint { top: 141px; transition: opacity calc(.4s * var(--tk, 1)) ease; }
 .option-4 .sw-pct { top: 760px; }   /* feedback 3/12: jauh dari garis tick bawah cincin (y 803) */
 .option-4.sw-intro .sw-hint.is-gone { opacity: 0; }
 .option-4.sw-intro .sw-label { opacity: 1; }
 .option-4 .overtake-button-button-ot, .option-4 .differential-dials-rotary-switches, .option-4 .brake-balance-toggle-bbal { display: none !important; }
 .option-4 .sw-track { position: absolute; left: 0; top: calc(66.6665% - 186px); /* selalu 186px di atas garis (900px: 414) */ z-index: 2; display: flex; gap: 36px; white-space: nowrap; will-change: transform;
-  transition: transform .9s cubic-bezier(.65, 0, .35, 1), opacity .7s ease; }
+  transition: transform calc(.9s * var(--tk, 1)) cubic-bezier(.65, 0, .35, 1), opacity calc(.7s * var(--tk, 1)) ease; }
 .option-4 .sw-track h1 { margin: 0; color: rgba(255, 255, 255, .14); transition: color .6s ease, filter .6s ease; }
 .option-4 .sw-track h1.is-on { color: #fff; }
 
-.option-4 .sw-fade { transition: opacity .7s ease, filter .7s ease, transform .7s cubic-bezier(.16, 1, .3, 1); }
+.option-4 .sw-fade { transition: opacity calc(.7s * var(--tk, 1)) ease, filter calc(.7s * var(--tk, 1)) ease, transform calc(.7s * var(--tk, 1)) cubic-bezier(.16, 1, .3, 1); }
 .option-4 .sw-hidden { opacity: 0 !important; filter: blur(8px); transform: translateY(10px); }
 .option-4 .frame-2095586563 > div { background: rgba(255, 255, 255, .12) !important; transition: background-color .6s ease; }
 .option-4 .frame-2095586563 > div.is-on { background: rgba(255, 255, 255, .12) !important; }
@@ -983,7 +983,7 @@ html.is-scaled .option-4 > .sw-ringwrap { margin-top: 0; }
 .option-4 .sw-swap.is-out { opacity: 0; filter: blur(6px); }
 .option-4 .steering-systems { translate: 0 -25px; }   /* video: sedikit lebih tinggi */
 .option-4 .steering-systems .sw-hand { display: inline-block; clip-path: inset(-30% 100% -30% 0); }
-.option-4 .steering-systems .sw-hand.is-in { clip-path: inset(-30% -20% -30% -10%); transition: clip-path var(--sd, .4s) linear var(--d, 0s); }
+.option-4 .steering-systems .sw-hand.is-in { clip-path: inset(-30% -20% -30% -10%); transition: clip-path calc(var(--sd, .4s) * var(--tk, 1)) linear calc(var(--d, 0s) * var(--tk, 1)); }
 
 /* ===== Aero-12 (sesuai video): mobil + asap masuk & mengecil ke posisinya → judul blur-in → tulisan tangan → gauge
    tergambar → nilai menyala berurutan (step per scroll), deskripsi berganti ===== */
