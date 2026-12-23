@@ -794,17 +794,17 @@ window.RC_CFG = Object.assign({}, window.RC_DEFAULTS);
       el.setAttribute('aria-label', `${v[u]} ${u.toLowerCase()}`);
     });
   }
-  function play() {
+  function play(k = 1) {                             // k: pengali tempo (urutan Next Races)
     const end = parts();
     if (reduced) { set(end); els.forEach(el => el.style.opacity = '1'); return; }
     const t0 = performance.now();
     const ease = t => 1 - Math.pow(1 - t, 3);         // cepat di awal, melambat di akhir
     (function step(now) {
-      const t = Math.min(1, (now - t0) / DUR), e = ease(t);
+      const t = Math.min(1, (now - t0) / (DUR * k)), e = ease(t);
       const v = {};
       for (const u in end) v[u] = Math.round(end[u] + EXTRA[u] * (1 - e));
       set(v);
-      const f = ease(Math.min(1, (now - t0) / 350));   // video: redup (±25%) → putih penuh dalam ±0.35s, hitungan tetap jalan
+      const f = ease(Math.min(1, (now - t0) / (350 * k)));   // video: redup (±25%) → putih penuh dalam ±0.35s, hitungan tetap jalan
       els.forEach(el => el.style.opacity = (0.25 + 0.75 * f).toFixed(3));
       if (t < 1) requestAnimationFrame(step);
       else { set(parts()); setInterval(() => set(parts()), 1000); }   // live
@@ -1180,18 +1180,21 @@ window.RC_CFG = Object.assign({}, window.RC_DEFAULTS);
   if (reduced || sec.getBoundingClientRect().top < innerHeight * 0.6) { finish(); return; }
   sec.classList.add('nr-ready');
   // tanpa pin: animasi jalan begitu section terlihat (kartu membesar → countdown → konten), scroll tetap bebas
-  const wait = t => new Promise(r => setTimeout(r, t * 1000));
+  // feedback 24/12: total 2,5 detik. Waktu di bawah ditulis dalam tempo asli video (3,9 detik), lalu dikali tk (CSS: --tk)
+  const TOTAL = 2.5, tk = TOTAL / 3.9;
+  sec.style.setProperty('--tk', tk.toFixed(4));
+  const wait = t => new Promise(r => setTimeout(r, t * tk * 1000));
   const io = new IntersectionObserver(async es => {
     if (!es.some(e => e.isIntersecting)) return;
     io.disconnect();
     sec.classList.add('nr-s1');                        // kartu membesar
     await wait(1.15);
-    window.__nrCountdown && window.__nrCountdown();   // countdown hitung mundur (±0.8s)
+    window.__nrCountdown && window.__nrCountdown(tk); // countdown hitung mundur (±0.8s × tk)
     await wait(1.1);
     sec.classList.add('nr-s2');                        // label, JEDDAH, Length/Distance, tulisan tangan
-    scramble(sec.querySelector('.node-152662'), 0.2);  // angka Length & Distance di-scramble saat muncul
-    scramble(sec.querySelector('.node-152667'), 0.4);
-    await wait(1.7);
+    scramble(sec.querySelector('.node-152662'), 0.2 * tk, 0.9 * tk);  // angka Length & Distance di-scramble saat muncul
+    scramble(sec.querySelector('.node-152667'), 0.4 * tk, 0.9 * tk);
+    await wait(1.65);
     sec.classList.add('nr-done');
     addEventListener('scroll', parallax, { passive: true }); parallax();
   }, { threshold: 0.55 });

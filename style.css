@@ -835,8 +835,8 @@ html:not(.hero-anim) .hero-secition > .hero-move { transition: opacity .6s ease,
 .frame-2095586544 .closest-race { --k: 380; }
 
 .frame-2095586544 .closest-race .cr-hand { display: inline-block; clip-path: inset(-25% 100% -25% 0); }   /* tersembunyi penuh sebelum ditulis */
-.frame-2095586544.nr-s2 .closest-race .cr-hand { clip-path: inset(-25% -40% -25% -10%); transition: clip-path var(--hd, .5s) linear var(--hdl, 0s); }
-.frame-2095586544 .frame-2095586508-3, .frame-2095586544 .node-152654 { transition: transform 1s cubic-bezier(.65, 0, .35, 1); }
+.frame-2095586544.nr-s2 .closest-race .cr-hand { clip-path: inset(-25% -40% -25% -10%); transition: clip-path calc(var(--hd, .5s) * var(--tk, 1)) linear calc(var(--hdl, 0s) * var(--tk, 1)); }
+.frame-2095586544 .frame-2095586508-3, .frame-2095586544 .node-152654 { transition: transform calc(1s * var(--tk, 1)) cubic-bezier(.65, 0, .35, 1); }
 .frame-2095586544 .node-152654 { transform-origin: 271px 160px; }        /* titik tengah kartu (logo F1 ikut skala) */
 .frame-2095586544.nr-ready:not(.nr-s1) .frame-2095586508-3, .frame-2095586544.nr-ready:not(.nr-s1) .node-152654 { transform: scale(.77); }
 .frame-2095586544.nr-ready .nr-count { opacity: 0; }
@@ -844,7 +844,7 @@ html:not(.hero-anim) .hero-secition > .hero-move { transition: opacity .6s ease,
 .frame-2095586544.nr-ready .nr-step2 { opacity: 0; filter: blur(10px); }
 .frame-2095586544.nr-s2 .nr-step2 {
   opacity: 1; filter: blur(0);
-  transition: opacity .45s cubic-bezier(.33, 0, .2, 1) var(--sd, 0s), filter .5s cubic-bezier(.33, 0, .2, 1) var(--sd, 0s);
+  transition: opacity calc(.45s * var(--tk, 1)) cubic-bezier(.33, 0, .2, 1) calc(var(--sd, 0s) * var(--tk, 1)), filter calc(.5s * var(--tk, 1)) cubic-bezier(.33, 0, .2, 1) calc(var(--sd, 0s) * var(--tk, 1));
 }
 @media (prefers-reduced-motion: reduce) {
   .frame-2095586544 .frame-2095586508-3, .frame-2095586544 .node-152654 { transition: none; }
