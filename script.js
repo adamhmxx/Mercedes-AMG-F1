@@ -381,7 +381,7 @@ window.RC_DEFAULTS = Object.freeze({
   spreadRight: 177, driftLeft: 0.29, driftRight: 0.1,
   hoverIn: 0.5, hoverOut: 0.45, zSwitch: 0.6,
   easeIn: 'cubic-bezier(.25, .8, .25, 1)', easeOut: 'cubic-bezier(.45, 0, .25, 1)',
-  enterDur: 1.3, enterStagger: 0.3, enterEase: 'cubic-bezier(.16, 1, .3, 1)',
+  enterDur: 0.78, enterStagger: 0.18, enterEase: 'cubic-bezier(.16, 1, .3, 1)',
   glassBlur: 24, tealGlow: 0.35, cursor: true
 });
 window.RC_CFG = Object.assign({}, window.RC_DEFAULTS);
@@ -412,6 +412,11 @@ window.RC_CFG = Object.assign({}, window.RC_DEFAULTS);
   placeLine();
   setupHover();
   if (reduced) return;
+
+  // feedback 24/12: total durasi fase 1 (roda → garis → negara) & fase 2 (mobil, RACE/PODIUM, Latest Races), detik.
+  // Semua waktu di dalam fase ditulis dalam tempo asli video, lalu dikali --tk supaya totalnya tepat sebesar ini.
+  // Fase 3 (5 kartu, total 1,5 detik): RC_DEFAULTS enterDur + 4 × enterStagger
+  const PHASE1 = 2.5, PHASE2 = 1.2;
 
   // ---------- Fase 1: roda ----------
   // PNG 308x308: ban ada di x 68-239, y 46-218 -> poros (153.5, 132); sisanya bayangan bawaan (dipotong lewat CSS)
@@ -471,7 +476,9 @@ window.RC_CFG = Object.assign({}, window.RC_DEFAULTS);
       const side = x < cx ? cx : W - cx;
       i.style.setProperty('--d', (WHEEL_END + Math.abs(x - cx) / side * dur).toFixed(3) + 's');
     });
-    return Math.max(WHEEL_END + dur, ...items.map(i => parseFloat(i.style.getPropertyValue('--d')) + 1.12));   // bendera + 3 teks bertahap
+    const raw = Math.max(WHEEL_END + dur, ...items.map(i => parseFloat(i.style.getPropertyValue('--d')) + 1.12));   // bendera + 3 teks bertahap
+    row.style.setProperty('--tk', (PHASE1 / raw).toFixed(4));
+    return PHASE1;
   }
 
   // "Latest Races": tiap baris dibungkus span supaya bisa "ditulis" kiri -> kanan, baris demi baris
@@ -564,14 +571,13 @@ window.RC_CFG = Object.assign({}, window.RC_DEFAULTS);
       // gradient teks (background-clip: text) tidak menembus huruf inline-block → tiap huruf membawa potongan gradient-nya
       ['.race', '.podium'].forEach(q => { const t = car.querySelector(q); if (!t) return; t.style.setProperty('--bw', t.offsetWidth + 'px');
         t.querySelectorAll('.hl-ch').forEach(s => s.style.setProperty('--bx', -s.offsetLeft + 'px')); });
+      const LETTERS = 0.55 + 1.1 + 0.3;                 // huruf terakhir PODIUM selesai
+      const raw = Math.max(LETTERS, latest ? 1.2 + (+latest.dataset.dur || 0) + 0.3 : 0), tk = PHASE2 / raw;
+      car.style.setProperty('--tk', tk.toFixed(4));
       car.style.setProperty('--car-d', '0s'); car.classList.add('car-play');
-      setTimeout(() => raceTxt.forEach(s => s.restore()), (0.55 + 1.1 + 0.3) * 1000 + 100);
-      let p2 = 0.55 + 1.1;
-      if (latest) {
-        latest.style.setProperty('--lr-d', '1.2s'); latest.classList.add('lr-play');
-        p2 = Math.max(p2, 1.2 + (+latest.dataset.dur || 0) + 0.3);
-      }
-      await wait(p2);
+      setTimeout(() => raceTxt.forEach(s => s.restore()), LETTERS * tk * 1000 + 100);
+      if (latest) { latest.style.setProperty('--lr-d', '1.2s'); latest.classList.add('lr-play'); }
+      await wait(PHASE2);
     }
     unlock();
 
@@ -1116,7 +1122,7 @@ window.RC_CFG = Object.assign({}, window.RC_DEFAULTS);
   new MutationObserver(() => {
     if (!deck.classList.contains('rc-play') || deck.__tlPlayed) return;
     deck.__tlPlayed = true;
-    const C = window.RC_CFG || { enterStagger: .3, enterDur: 1.3 };
+    const C = window.RC_CFG || { enterStagger: .18, enterDur: .78 };
     const order = ['.frame-2095586505', '.frame-2095586506', '.frame-2095586507', '.frame-2095586508', '.frame-2095586509'];
     // feedback: garis tiap kartu selesai tepat saat kartunya selesai menumpuk (mulai & durasi = entrance kartu)
     order.forEach((sel, i) => { const svg = deck.querySelector(sel + ' .track-line'); if (svg) draw(svg, i * +C.enterStagger, +C.enterDur); });
