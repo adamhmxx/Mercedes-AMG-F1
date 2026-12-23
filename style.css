@@ -766,7 +766,7 @@ html:not(.hero-anim) .hero-secition > .hero-move { transition: opacity .6s ease,
    helmet 924×800 diputar −15° di tengah frame, "Vision & Misson" 48px (skala Rock Salt) −12.45° di tengah + (361.47, 279.15).
    Section di-pin; helmet tetap di tengah layar, lapisan teks bergeser (parallax) – di tengah perjalanan
    posisinya persis seperti Figma. Scroll dihaluskan (lerp) supaya gerakan elegan. */
-.option-2 { height: calc(520vh / var(--z)) !important; min-height: 0 !important; overflow: clip !important; }
+.option-2 { height: calc(400vh / var(--z)) !important; min-height: 0 !important; overflow: clip !important; }
 .option-2 .st-stage { position: sticky; top: 0; height: calc(100vh / var(--z)); width: 1440px; overflow: hidden; background: rgb(15, 15, 15); }   /* = latar frame sequence helmet */
 .option-2 { background-color: rgb(15, 15, 15) !important; }
 /* tepi atas & bawah layar statement: gradient hitam 100% → 0% supaya teks yang bergeser membaur ke latar */
