@@ -1603,7 +1603,7 @@ window.__amgSeq = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
   return { canvas: c, play: () => { c.dataset.auto = 1; if (vis) play(); }, stop, load, restart, frame: i => { want = Math.max(0, Math.min(n - 1, i)); F.want([want], 1); draw(want); } };
 };
 
-/* ===== Aero-12: masuk → mobil mengecil ke posisinya → judul → tulisan tangan → gauge → 5 nilai step per scroll ===== */
+/* ===== Aero-12: masuk → mobil mengecil ke posisinya → judul → tulisan tangan → gauge → 5 nilai mengikuti posisi scroll (sticky) ===== */
 (() => {
   const sec = document.querySelector('.nerve-system'), L = window.__amgLock;
   if (!sec || !L) return;
@@ -1622,7 +1622,7 @@ window.__amgSeq = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
   seq.canvas.before(car); car.append(seq.canvas); const grad = $('.rectangle-33'); if (grad) car.append(grad);
   // feedback 3/12: sequence TIDAK lagi digerakkan scroll (dulu sudah jalan sendiri saat user masih di Steering dan tiba
   // di frame terakhir). Sekarang diputar terus berulang selama terlihat, dan mulai dari awal saat user tiba di section.
-  const ENTRY_F = 120, STEP_F = 24;
+  const ENTRY_F = 120;
   const toFrame = () => {};                            // (dulu: scrub frame per scroll)
   seq.play();
   // mobil + asap mengecil ke posisinya mengikuti scroll saat section masuk (0 = section baru muncul di bawah, 1 = pas di layar)
@@ -1715,23 +1715,26 @@ window.__amgSeq = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
     const swap = () => { desc.textContent = DATA[i][1]; };
     if (first) swap(); else { desc.classList.add('is-out'); setTimeout(() => { swap(); desc.classList.remove('is-out'); }, 350); }
   }
-  let vi = 0;
-  const finish = () => { entryDone = true; car.style.transform = 'none'; seq.play(); sec.classList.add('ae-ready', 'ae-in'); [title, desc, ...vals, ...arcs].forEach(e => e.classList.add('is-in')); hands.forEach(h => h.classList.add('is-in')); setVal(DATA.length - 1, true); };
-  // feedback: pin 5 langkah hanya saat pertama datang dari atas; dari bawah / setelahnya section bebas di-scroll dan
-  // nilai 5.0G, 30s, … bisa diklik untuk mengganti deskripsi
+  let vi = 0, introDone = false;
+  const finish = () => { introDone = entryDone = true; vi = DATA.length - 1; car.style.transform = 'none'; seq.play(); sec.classList.add('ae-ready', 'ae-in'); [title, desc, ...vals, ...arcs].forEach(e => e.classList.add('is-in')); hands.forEach(h => h.classList.add('is-in')); setVal(DATA.length - 1, true); };
+  // nilai yang aktif = posisi scroll di dalam pin (0–1) dibagi 5; klik nilai → geser ke tengah rentang nilai itu
+  const pin = sec.parentElement;
+  const travel = () => pin.getBoundingClientRect().height - sec.getBoundingClientRect().height;
+  const goTo = k => {
+    if (travel() <= 10) { vi = k; return setVal(k); }
+    L.to(pin.getBoundingClientRect().top + scrollY + travel() * (k + 0.5) / DATA.length, 600).then(ok => { if (ok) L.release(); });
+  };
   vals.forEach((v, k) => {
     v.setAttribute('role', 'button'); v.tabIndex = 0;
-    const go = () => { if (!sec.classList.contains('ae-in') || k === vi) return; vi = k; setVal(k); toFrame(ENTRY_F + k * STEP_F); };
+    const go = () => { if (introDone && k !== vi) goTo(k); };
     v.addEventListener('click', go);
     v.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
   });
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || sec.getBoundingClientRect().top < innerHeight * 0.6) { finish(); return; }
   sec.classList.add('ae-ready');
   addEventListener('scroll', onEntryScroll, { passive: true }); entry();
-  // nilai per scroll, dua arah: bawah → nilai berikutnya (setelah 35% lanjut ke Driven), atas → nilai sebelumnya
-  // (dari 5.0G keluar ke atas ke Steering). Masuk lagi dari atas/bawah → langsung ke nilai pertama/terakhir.
-  const top = () => sec.getBoundingClientRect().top + scrollY;
-  let state = 'above', intro = false, lastY = scrollY, dirY = 1;
+  const top = () => pin.getBoundingClientRect().top + scrollY;
+  let started = false, lastY = scrollY, dirY = 1, queued = false;
   // feedback 24/12: total animasi otomatis 2,5 detik = geser masuk 0,45 + urutan setelah mobil mengecil 2,05 (tempo asli 3,6
   // detik dikali tk, urutan & easing sama). --tk ikut mempercepat transisi CSS, hanya selama intro
   const TOTAL = 2.5, SLIDE = 0.45, tk = (TOTAL - SLIDE) / 3.6;
@@ -1754,30 +1757,30 @@ window.__amgSeq = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
     sec.style.removeProperty('--tk');
     return true;
   }
+  // feedback 24/12: tanpa step per scroll. Setelah intro selesai kunci dilepas, nilai mengikuti posisi scroll dua arah
+  function update() {
+    queued = false;
+    const d = travel(); if (!introDone || d <= 10) return;
+    const p = Math.min(1, Math.max(0, -pin.getBoundingClientRect().top / d)) * DATA.length;
+    if (p > vi - 0.06 && p < vi + 1.06) return;        // toleransi kecil: tidak bolak-balik di perbatasan
+    vi = Math.min(DATA.length - 1, Math.floor(p)); setVal(vi);
+  }
   async function run() {
-    state = 'active';
-    intro = true;
+    started = true;
     if (!await playIntro()) {                          // batal di fase mengecil → kembali ke atas, siap masuk lagi
       entryDone = false; addEventListener('scroll', onEntryScroll, { passive: true });
-      await L.to(Math.max(0, top() - innerHeight * 0.75), 700); L.release(); entry(); state = 'above'; return;
+      await L.to(Math.max(0, top() - innerHeight * 0.75), 700); L.release(); entry(); started = false; return;
     }
-    L.inter++;                                         // mode step: scroll ke atas = nilai sebelumnya (bukan batal)
-    for (;;) {
-      const d = await L.dir(true);
-      if (d > 0 && vi < DATA.length - 1) { vi++; setVal(vi); toFrame(ENTRY_F + vi * STEP_F); await L.wait(0.6); continue; }
-      if (d < 0 && vi > 0) { vi--; setVal(vi); toFrame(ENTRY_F + vi * STEP_F); await L.wait(0.6); continue; }
-      L.inter--;
-      if (d > 0) { toFrame(239); await L.to(top() + innerHeight * 0.35, 600); }
-      else await L.to(Math.max(0, top() - innerHeight * 0.75), 700);
-      L.release(); state = 'done'; return;              // feedback: setelah itu tidak di-pin lagi (nilai dipilih dengan klik)
-    }
+    introDone = true; L.release(); update();
   }
   addEventListener('scroll', () => {
     const y = scrollY; if (y !== lastY) dirY = y > lastY ? 1 : -1; lastY = y;
-    if (L.y !== null || state !== 'above') return;
-    const r = sec.getBoundingClientRect();
-    if (dirY > 0 && r.top <= innerHeight * 0.04 && r.top > -innerHeight * 0.5) run(0);
-    else if (dirY < 0 && r.top > -innerHeight && r.top < innerHeight * 0.5) { state = 'done'; finish(); vi = DATA.length - 1; }   // dari bawah: langsung tampil, tanpa pin
+    if (started) { if (!queued) { queued = true; requestAnimationFrame(update); } return; }
+    if (L.y !== null) return;
+    const r = pin.getBoundingClientRect();
+    if (dirY > 0 && r.top <= innerHeight * 0.04 && r.top > -innerHeight * 0.5) run();
+    // dari bawah, atau melompat langsung ke tengah pin (tarik scrollbar): tanpa intro, langsung nilai sesuai posisi
+    else if (r.bottom > 0 && r.top < (dirY < 0 ? innerHeight * 0.5 : 0)) { started = true; finish(); update(); }
   }, { passive: true });
 })();
 
@@ -1943,7 +1946,10 @@ window.__amgSeq = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
   addEventListener('keydown', e => { if (open && e.key === 'Escape') { set(false); btn.focus(); } });
   const block = e => { if (open && e.cancelable) e.preventDefault(); };                         // halaman tidak ikut scroll saat menu terbuka
   addEventListener('wheel', block, { passive: false }); addEventListener('touchmove', block, { passive: false });
-  const target = k => k === 'aero' ? (document.querySelector('.aerodynamic-mechanism') || {}).closest?.('.nerve-system') : document.querySelector(k);
+  const target = k => {
+    const el = k === 'aero' ? document.querySelector('.nerve-system') : document.querySelector(k);
+    return el && (el.closest('.sw-pin, .ae-pin') || el);  // section sticky: tujuan = awal pin, bukan posisi menempelnya saat ini
+  };
   let jumping = false;                                  // klik menu lagi saat lompatan masih berjalan: diabaikan
   links.forEach(a => a.addEventListener('click', e => {
     e.preventDefault();

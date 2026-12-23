@@ -1123,6 +1123,11 @@ html.is-scaled .hero-secition > .saudi-arabia { top: calc(100% - 264px); }
 html.is-scaled .frame-2095586544 > * { margin-top: calc((100vh / var(--z) - 900px) / 2); }
 /* Aero setinggi layar (dipin di layar): konten desain 900px dipusatkan vertikal, aset kanan-bawah tetap menempel bawah */
 html.is-scaled .nerve-system { height: calc(100vh / var(--z)); min-height: 0; }
+/* feedback 24/12: scroll bebas. Aero menempel di layar selama 2 layar scroll, 5.0G–35% menyala mengikuti posisi scroll */
+.ae-pin { position: relative; width: 1440px; height: calc(900px + 200vh / var(--z)); flex-shrink: 0; z-index: 8; background: rgb(11, 11, 11); }
+html.is-scaled .ae-pin { height: calc(300vh / var(--z)); }
+.ae-pin > .nerve-system { position: sticky; top: 0; }
+@media (prefers-reduced-motion: reduce) { .ae-pin, html.is-scaled .ae-pin { height: auto; } }
 html.is-scaled .nerve-system > * { margin-top: calc((100vh / var(--z) - 900px) / 2); }
 /* Driven: setinggi layar seperti di 1440×900 (konten flex tetap di tengah) */
 html.is-scaled .option-5 { height: calc(100vh / var(--z)); min-height: 0; }
