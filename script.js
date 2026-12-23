@@ -1815,8 +1815,10 @@ window.__amgSeq = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
       if (visible && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); }
     }, { rootMargin: '200px 0px' }).observe(sec);
   }
+  // feedback 24/12: total 2,5 detik (tempo asli 3,55 detik dikali tk, urutan & easing sama; --tk = transisi CSS)
+  const tk = 2.5 / 3.55; sec.style.setProperty('--tk', tk.toFixed(4));
   const title = $('.driven-ecosystem'), stat = $('.frame-2095586405-3'), text = $('[class^="a-showcase-of-confidence"]'), logos = $('.frame-2095586625');
-  const at = (e, d) => { if (!e) return; e.style.setProperty('--d', d + 's'); e.classList.add('is-in'); };
+  const at = (e, d) => { if (!e) return; e.style.setProperty('--d', (d * tk).toFixed(3) + 's'); e.classList.add('is-in'); };
   [title, stat, text, logos].forEach(e => e && e.classList.add('de-p'));
   // video: "Our Partner" di ujung kanan bawah ECOSYSTEM (export Figma menaruhnya di dalam kolom logo yang ter-clip)
   const op = $('.our-partner');
@@ -1826,8 +1828,8 @@ window.__amgSeq = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
   }
   const hands = window.__amgHand($('.our-partner'), 'de-hand', [[0, .3], [.3, .45]]);
   const play = () => {
-    at(title, 0); hands.forEach(h => setTimeout(() => h.classList.add('is-in'), 700));
-    at(stat, 1.4); L && L.scramble(stat && stat.querySelector('h1'), 1.4, 0.8); at(text, 1.6);
+    at(title, 0); hands.forEach(h => setTimeout(() => h.classList.add('is-in'), 700 * tk));
+    at(stat, 1.4); L && L.scramble(stat && stat.querySelector('h1'), 1.4 * tk, 0.8 * tk); at(text, 1.6);
     at(logos, 2.0); at($('.frame-2095586622'), 2.0); at($('.frame-2095586624'), 2.15);   // logo masuk dari atas & bawah
   };
   if (sec.getBoundingClientRect().top < innerHeight * 0.5) { at(title, 0); [stat, text, logos, $('.frame-2095586622'), $('.frame-2095586624')].forEach(e => at(e, 0)); hands.forEach(h => h.classList.add('is-in')); return; }
@@ -1846,13 +1848,17 @@ window.__amgSeq = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
   // video: roda berputar selama mobil masuk (frame mengikuti scroll) lalu diam di frame terakhir (ban hitam)
   const seq = window.__amgSeq($('img[class^="magnific-generate-image-ini"]'), 'footer', 180);
   const car = seq.canvas; car.classList.add('jc-car', 'jc-seq');
+  // feedback 24/12: scroll terkunci 3,5 detik (tempo asli 5,5 detik dikali tk, urutan & easing sama; --tk = transisi CSS).
+  // Baris link footer punya animasi sendiri setelah kunci lepas: temponya tetap (--tk 1)
+  const tk = 3.5 / 5.5; sec.style.setProperty('--tk', tk.toFixed(4));
   const push = $('.pushing'), move = $('.movement'), news = $('[class^="get-weekly-race"]'), form = $('.frame-2095586580'), foot = $('.frame-2095586634'), foot2 = $('.frame-2095586438');
   [push, move].forEach(e => e && e.classList.add('jc-p'));
   [news, form, foot, foot2].forEach(e => e && e.classList.add('jc-p', 'jc-up'));
+  [foot, foot2].forEach(e => e && e.style.setProperty('--tk', 1));
   const hands = window.__amgHand($('.join-our-community'), 'jc-hand', [[0, .4], [.35, .55]]);
   const at = (e, d) => { if (!e) return; e.style.setProperty('--d', d + 's'); e.classList.add('is-in'); };
   let played = false;
-  const play = () => { played = true; at(push, 0); at(move, 0.2); hands.forEach(h => setTimeout(() => h.classList.add('is-in'), 550)); at(news, 1.1); at(form, 1.25); };
+  const play = () => { played = true; at(push, 0); at(move, 0.2 * tk); hands.forEach(h => setTimeout(() => h.classList.add('is-in'), 550 * tk)); at(news, 1.1 * tk); at(form, 1.25 * tk); };
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduced || sec.getBoundingClientRect().top < innerHeight * 0.2) { seq.load(); seq.frame(179); play(); [foot, foot2].forEach(e => at(e, 0)); return; }
   sec.classList.add('jc-ready');
@@ -1860,17 +1866,17 @@ window.__amgSeq = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
   // berhenti di frame terakhir/ban hitam) → setelah sampai, baru konten (PUSHING/MOVEMENT, tulisan tangan, form) muncul
   car.style.transform = 'translate3d(3500px, 0, 0)';
   let started = false;
-  const DRIVE = 3120;                                  // ms (feedback: 30% lebih lama)
+  const DRIVE = 3120 * tk;                             // ms
   async function drive() {
     started = true; seq.load();
     const L = window.__amgLock;
-    if (L) await L.to(sec.getBoundingClientRect().top + scrollY, 780);   // pinned: tunggu mobil sampai & konten muncul
+    if (L) await L.to(sec.getBoundingClientRect().top + scrollY, 780 * tk);   // pinned: tunggu mobil sampai & konten muncul
     const t0 = performance.now();
     (function step(now) {
       const t = Math.min(1, (now - t0) / DRIVE), e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;   // ease-in-out: mulai & berhenti halus
       car.style.transform = `translate3d(${((1 - e) * 3500).toFixed(1)}px, 0, 0)`;
       seq.frame(Math.round(t * 179));
-      if (t < 1) requestAnimationFrame(step); else { play(); setTimeout(() => { L && L.release(); update(); }, 1600); }   // konten selesai → lepas pin
+      if (t < 1) requestAnimationFrame(step); else { play(); setTimeout(() => { L && L.release(); update(); }, 1600 * tk); }   // konten selesai → lepas pin
     })(t0);
   }
   function update() {
