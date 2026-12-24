@@ -864,13 +864,16 @@ window.RC_CFG = Object.assign({}, window.RC_DEFAULTS);
   const heroEnd = () => pin.getBoundingClientRect().bottom + scrollY - innerHeight;
   // progres sequence hero (0–1), sama dengan perhitungan di script hero
   const heroP = () => { const r = pin.getBoundingClientRect(), t = r.height - innerHeight; return t > 0 ? Math.min(1, Math.max(0, -r.top / t)) : 0; };
+  // feedback 24/12: selama Aero menempel di layar navbar tetap tersembunyi (logo & ikon menu menimpa 5.0G dan AERO-12)
+  const aero = document.querySelector('.nerve-system');
+  const aeroPinned = () => !!aero && Math.abs(aero.getBoundingClientRect().top) < 2;
   // feedback 4/12: di hero navbar dissolve saat sequence ≥ 30%; setelah itu navbar hanya muncul saat scroll ke atas
   function onScroll() {
     const y = scrollY, dy = y - lastY;
     if (nav.classList.contains('menu-open')) { lastY = y; ticking = false; return; }
     if (y <= heroEnd() && heroP() < 0.3) nav.classList.remove('is-hidden', 'nav-gone');   // awal hero: selalu tampil
     else if (y <= heroEnd()) { if (dy > 4) nav.classList.add('nav-gone'); else if (dy < -4) nav.classList.remove('nav-gone', 'is-hidden'); }
-    else if (dy > 4) nav.classList.add('is-hidden');              // scroll ke bawah: sembunyi
+    else if (dy > 4 || aeroPinned()) nav.classList.add('is-hidden');   // scroll ke bawah: sembunyi
     else if (dy < -4) nav.classList.remove('is-hidden', 'nav-gone');   // scroll ke atas: muncul
     if (Math.abs(dy) > 4) lastY = y;
     ticking = false;
