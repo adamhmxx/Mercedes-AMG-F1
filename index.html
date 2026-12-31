@@ -8,15 +8,15 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Antonio:wght@700&family=Geist:wght@100..900&family=Rock+Salt&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Geist:wght@100..900&family=Rock+Salt&display=swap" rel="stylesheet">
   <script>
-    /* layar > 1440px: desain diperbesar proporsional (zoom = lebar / 1440) */
+    /* desain 1440px diperbesar / diperkecil proporsional mengikuti lebar layar (zoom = lebar / 1440) */
     (function () {
       var d = document.documentElement;
       function set() {
-        var z = Math.max(1, d.clientWidth / 1440);
+        var z = d.clientWidth / 1440;
         if (z === window.__amgZ) return false;
-        window.__amgZ = z; d.style.setProperty('--z', z); d.classList.toggle('is-scaled', z > 1);
+        window.__amgZ = z; d.style.setProperty('--z', z);
         return true;
       }
       /* tablet & mobile: hanya layar "desktop only" (.mg), skrip halaman tidak dijalankan */
@@ -29,7 +29,7 @@
       addEventListener('DOMContentLoaded', function () { if (set()) dispatchEvent(new Event('resize')); });
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=20261224o">
+  <link rel="stylesheet" href="style.css?v=20261225h">
 </head>
 <body>
 <div class="mg" role="dialog" aria-modal="true" aria-labelledby="mg-title">
@@ -805,6 +805,6 @@
 </div>
 </div>
 
-<script src="script.js?v=20261224o"></script>
+<script src="script.js?v=20261225h"></script>
 </body>
 </html>
