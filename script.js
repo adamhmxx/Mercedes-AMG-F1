@@ -1924,6 +1924,21 @@ const loopSequence = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
   }));
 })();
 
+/* Newsletter (prototipe): email dicek lalu pesan sukses muncul. Belum ada backend: email tidak disimpan / dikirim */
+(() => {
+  const form = document.querySelector('.option-6 form');
+  if (!form) return;
+  const input = form.querySelector('input'), msg = form.querySelector('.nl-msg');
+  const say = (text, bad) => { msg.textContent = text; bad ? input.setAttribute('aria-invalid', 'true') : input.removeAttribute('aria-invalid'); };
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = input.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { say(v ? 'Please enter a valid email' : 'Please enter your email', true); input.focus({ preventScroll: true }); return; }
+    form.reset(); say('Thank you for joining');
+  });
+  input.addEventListener('input', () => say(''));
+})();
+
 /* Link teks (footer + menu): hover → huruf dissolve blur, muncul lagi dari kiri ke kanan sampai utuh (feedback: arah dibalik) */
 (() => {
   const links = document.querySelectorAll('.option-6 .subscribe, .option-6 .frame-2095586584 > h5, .option-6 .frame-2095586438 > div > div > h5, .nm-list a');

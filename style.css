@@ -1161,6 +1161,15 @@ html.hero-anim .hero-secition > .hero-races { transition: opacity .8s ease 1.1s,
 .nav-cover { position: fixed; inset: 0; z-index: 998; background: rgb(11, 11, 11); opacity: 0; pointer-events: none; transition: opacity .3s ease; }
 .nav-cover.is-on { opacity: 1; pointer-events: auto; }
 
+/* Newsletter: input & tombol tanpa gaya bawaan browser (tampilan = teks Figma), pesan di bawah garis */
+.option-6 :is(.write-your-email-to-continue, .subscribe) { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; outline: none; }
+.option-6 .write-your-email-to-continue { color: #fff; caret-color: #00F5D0; }
+.option-6 .write-your-email-to-continue::placeholder { color: rgba(255, 255, 255, .4); opacity: 1; }
+.option-6 .write-your-email-to-continue:-webkit-autofill { -webkit-text-fill-color: #fff; transition: background-color 9999s; }
+.option-6 .frame-2095586580:focus-within { border-bottom-color: rgba(255, 255, 255, .6); }
+.option-6 .subscribe:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+.option-6 .nl-msg { position: absolute; left: 0; top: calc(100% + 8px); font: 500 14px/1.4 "Geist", "Helvetica Neue", sans-serif; letter-spacing: -.02em; color: rgba(255, 255, 255, .8); white-space: nowrap; }
+
 /* Footer (feedback 3/12): hover link → huruf dissolve blur lalu muncul lagi dari kanan ke kiri sampai utuh */
 .ft-link { cursor: pointer; }
 .ft-link .lk-c { display: inline-block; white-space: pre; text-decoration: inherit; }
