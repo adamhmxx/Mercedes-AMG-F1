@@ -82,19 +82,19 @@ const inOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 const EASES = { lembut: 'cubic-bezier(.2, .75, .25, 1)', cepat: 'cubic-bezier(.16, 1, .3, 1)', dua: 'cubic-bezier(.45, 0, .25, 1)', pantul: 'cubic-bezier(.34, 1.3, .64, 1)', rata: 'linear' };
 const CFG0 = {
   umum: { halus: 0.1 },
-  loader: { total: 4, potongan: 0.064 },
-  hero: { huruf: 1.1, jarak: 0.06, zoom: 1.8, nav: 0.9, kartu: 1.1, layar: 2, hilang: 0.3, ease: 'cepat' },
-  podium1: { total: 3, roda: 1.56, garis: 0.7, jarak: 0.1, putar: 14 },
-  podium2: { total: 1.7, awal: 0.3, mobil: 0.7, teks: 0.55, jarak: 0.06, huruf: 1.1, tulisan: 1.2, ease: 'lembut' },
-  kartu: { total: 2, awal: 0.3, jarak: 0.2, ease: 'lembut' },
-  next: { total: 3, besar: 1, hitung: 1.15, angka: 0.8, teks: 2.25, tulisan: 0.5, gerak: 1 },
-  statement: { total: 2, awal: 0.3, tahan: 0.35, jarak: 90, blur: 8, layar: 3 },
-  anatomy: { mobil: 1.3, garis: 0.05, kotak: 0.45, teks: 0.6, gambar: 0.85, gerak: 1, putar: 4.5, ease: 'cepat' },
-  teams: { total: 3.5, awal: 0.4, geser: 0.7, pembalap: 0.9, selisih: 0.1, ttd: 0.8, gerak: 1, ease: 'lembut' },
-  steering: { total: 3.4, awal: 0.4, geser: 0.5, cincin: 2, kokpit: 1.5, putar: 0.8, jarak: 0.08, gerak: 1, layar: 2, ease: 'lembut' },
-  aero: { total: 3, awal: 0.5, geser: 0.45, kecil: 900, judul: 0.5, tulisan: 1, busur: 1.9, jarak: 0.09, angka: 3, gerak: 1, layar: 2, ease: 'lembut' },
-  driven: { total: 2.9, tulisan: 0.7, angka: 1.4, teks: 1.6, logo: 2, lamaLogo: 1.4, kiri: 32, kanan: 28, gerak: 1, ease: 'lembut' },
-  footer: { total: 4.2, awal: 0.5, geser: 0.78, mobil: 3.12, konten: 0.9, tulisan: 0.55, form: 1.1, gerak: 1, ease: 'lembut' },
+  loader: { total: 3.6, potongan: 0.1 },
+  hero: { huruf: 1.2, jarak: 0.08, zoom: 2.4, nav: 1.1, kartu: 1.1, layar: 2, hilang: 0.25, ease: 'cepat' },
+  podium1: { total: 3, roda: 1.45, garis: 0.7, jarak: 0.18, putar: 14 },
+  podium2: { total: 1.7, awal: 0.25, mobil: 0.65, teks: 0.5, jarak: 0.07, huruf: 1.1, tulisan: 1.05, ease: 'lembut' },
+  kartu: { total: 2, awal: 0.3, jarak: 0.25, ease: 'lembut' },
+  next: { total: 3, besar: 0.8, hitung: 1, angka: 0.7, teks: 1.85, tulisan: 0.5, gerak: 1 },
+  statement: { total: 1, awal: 0.25, tahan: 0.3, jarak: 80, blur: 4, layar: 2.5 },
+  anatomy: { mobil: 1, garis: 0.15, kotak: 0.5, teks: 0.6, gambar: 0.8, gerak: 0.95, putar: 3.5, ease: 'cepat' },
+  teams: { total: 3.2, awal: 0.35, geser: 0.6, pembalap: 0.8, selisih: 0.1, ttd: 0.75, gerak: 0.95, ease: 'lembut' },
+  steering: { total: 3.4, awal: 0.4, geser: 0.5, cincin: 2.2, kokpit: 1.45, putar: 0.85, jarak: 0.1, gerak: 1, layar: 5, ease: 'lembut' },
+  aero: { total: 3, awal: 0.5, geser: 0.45, kecil: 900, judul: 0.4, tulisan: 0.8, busur: 1.6, jarak: 0.07, angka: 2.35, gerak: 0.95, layar: 2, ease: 'lembut' },
+  driven: { total: 2.9, tulisan: 0.7, angka: 1.4, teks: 1.4, logo: 0.8, lamaLogo: 1.5, kiri: 32, kanan: 32, gerak: 1, ease: 'lembut' },
+  footer: { total: 4, awal: 0.5, geser: 0.75, mobil: 3.7, konten: 0.85, tulisan: 0.6, form: 1.05, gerak: 0.95, ease: 'lembut' },
 };
 const PANEL = new URLSearchParams(location.search).get('panel') === '1';
 const CFG = JSON.parse(JSON.stringify(CFG0));
@@ -216,7 +216,7 @@ const frameLoader = (url, n, { ahead = 12, behind = 4, loop = false, onReady } =
   };
 };
 
-/* ===== Loading screen (tepat 4 detik): jajargenjang ke-k berkedip lalu menyala, persen & garis mengikuti waktu. 100% → konten loader hilang →
+/* ===== Loading screen (lama tetap: CFG.loader.total): jajargenjang ke-k berkedip lalu menyala, persen & garis mengikuti waktu. 100% → konten loader hilang →
    potongan jajargenjang latar naik bergantian → appear hero (mobil, SILVER/ARROWS per huruf, nav, kartu). ===== */
 (() => {
   const root = document.documentElement, ld = document.querySelector('.ld');
@@ -255,7 +255,7 @@ const frameLoader = (url, n, { ahead = 12, behind = 4, loop = false, onReady } =
   const onResize = () => { if (!ld.classList.contains('is-out')) slices(); };
   addEventListener('resize', onResize);
 
-  // feedback 4/12: loader selalu tepat 4 detik total (5 jajargenjang 5 × 0,4 dtk + keluar ±2 dtk), tidak menunggu aset.
+  // feedback 4/12: lama loader selalu tetap (CFG.loader.total), tidak menunggu aset.
   // Frame hero yang belum selesai tetap dimuat di belakang; selama itu hero memakai frame terdekat yang sudah ada.
   const pctEl = ld.querySelector('.ld-pct span'), desc = ld.querySelector('.ld-desc'), line = ld.querySelector('.ld-line');
   const polys = [...ld.querySelectorAll('.ld-segs polygon')];
