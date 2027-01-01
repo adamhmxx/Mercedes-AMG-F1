@@ -1238,5 +1238,3 @@ html.hero-anim .hero-secition > .hero-races { transition: opacity .8s ease var(-
 @keyframes mg-steer { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
 @keyframes mg-tire { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .mg-anim, .mg-anim *, .mg-copy { animation-duration: .01s !important; animation-iteration-count: 1 !important; } }
-/* putar ulang animasi (panel.js): kembali ke keadaan awal tanpa transisi */
-.no-tr, .no-tr *, html.no-tr .site-nav > * { transition: none !important; }
