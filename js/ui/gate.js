@@ -19,7 +19,7 @@ export default function gate() {
   function gateHelmet(mg) {
     const box = mg.querySelector('.mg-helmet'), hd = box.querySelector('.mg-hd'), cv = box.querySelector('.mg-cv'), hl = box.querySelector('.mg-hl');
     const g = cv.getContext('2d');
-    // lebar helmet (px desktop, setelah diputar) = 900 → diskalakan selebar stage (25vw)
+    // lebar helmet (px desktop, setelah diputar) = 900 → diskalakan selebar stage
     const fit = () => hd.style.setProperty('--hsc', (box.clientWidth / 900).toFixed(4));
     fit(); onResize(fit);
     const ids = []; for (let i = 1; i <= 180; i += 3) ids.push(i); ids.push(180);

@@ -2,7 +2,7 @@
 /* ===== Tablet & mobile: layar "desktop only" (.mg). Satu dari 3 animasi dipilih acak oleh script.js (data-anim) ===== */
 .mg { display: none; }
 @media (max-width: 1024px), (hover: none) and (pointer: coarse) {
-  html, body { height: 100%; overflow: hidden; background: rgb(11, 11, 11); }
+  html, body { height: 100%; overflow: hidden; background: rgb(15, 15, 15); }   /* sama dengan .mg: tidak ada garis di balik toolbar Safari */
   body > :not(.mg) { display: none !important; }
   .mg {
     position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -10,10 +10,10 @@
     background: rgb(15, 15, 15);
     color: #fff; text-align: center; overflow: hidden;
   }
-  /* lebar gambar animasi = 25vw, tinggi mengikuti proporsi gambarnya */
-  .mg-stage { position: relative; width: 25vw; flex: none; aspect-ratio: 1350 / 800; }
-  .mg[data-anim="helmet"] .mg-stage { aspect-ratio: 900 / 682; }
-  .mg[data-anim="tire"] .mg-stage { aspect-ratio: 1; }
+  /* lebar gambar animasi = 72vw (maks 420px), tinggi maks 34% layar supaya muat saat HP diputar. --ar = proporsi gambarnya */
+  .mg-stage { position: relative; --ar: calc(1350 / 800); width: min(72vw, 420px, 34dvh * var(--ar)); flex: none; aspect-ratio: var(--ar); }
+  .mg[data-anim="helmet"] .mg-stage { --ar: calc(900 / 682); }
+  .mg[data-anim="tire"] .mg-stage { --ar: 1; }
   .mg-anim { display: none; position: absolute; inset: 0; animation: mg-in 1s cubic-bezier(.2, .8, .2, 1) both; }
   .mg[data-anim="steer"] .mg-steer, .mg[data-anim="helmet"] .mg-helmet, .mg[data-anim="tire"] .mg-tire { display: block; }
   .mg-anim img { display: block; max-width: none; }
@@ -39,12 +39,12 @@
   .mg-tire::after { content: ""; position: absolute; left: 8%; right: 8%; bottom: -14%; height: 12%; border-radius: 50%;
     background: radial-gradient(closest-side, rgba(0, 0, 0, .9), transparent); }
 
-  .mg-copy { display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 520px; animation: mg-in 1s .15s cubic-bezier(.2, .8, .2, 1) both; }
+  .mg-copy { display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 560px; animation: mg-in 1s .15s cubic-bezier(.2, .8, .2, 1) both; }
   .mg-title { font-family: "SCHABO", "Anton", Impact, sans-serif; font-weight: 400; text-transform: uppercase;
-    font-size: 24px; line-height: 1.1; letter-spacing: .01em; }
+    font-size: clamp(28px, min(12vw, 11dvh), 64px); line-height: 1; letter-spacing: .01em; text-wrap: balance; }
   /* CTA: text link saja, area klik 40px */
   .mg-cta { margin-top: 8px; display: inline-flex; align-items: center; min-height: 40px; padding: 0 8px; border: 0; background: none; color: #fff;
-    font: 500 16px/1 "Geist", "Helvetica Neue", system-ui, sans-serif; letter-spacing: -.02em; text-decoration: underline; text-underline-offset: 4px;
+    font: 500 18px/1 "Geist", "Helvetica Neue", system-ui, sans-serif; letter-spacing: -.02em; text-decoration: underline; text-underline-offset: 4px;
     text-decoration-color: rgba(255, 255, 255, .4); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: opacity .2s; }
   .mg-cta:active { opacity: .6; }
   .mg-cta:focus-visible { outline: 1px solid #fff; outline-offset: 2px; }
