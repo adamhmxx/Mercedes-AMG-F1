@@ -1,0 +1,72 @@
+/* ===== Next Races ===== */
+.frame-2095586544 { height: max(100vh / var(--z), 660px); flex-shrink: 0; min-height: 0; width: 1440px; position: relative; background-color: rgb(11, 11, 11); overflow: hidden; z-index: 3; }
+.node-151922 { position: absolute; z-index: 1; left: 66.736086%; top: 40.111308%; width: 29.916666%; height: auto; font-size: 240.000015px; font-family: "SCHABO", "Anton", Impact, sans-serif; font-weight: 400; color: rgb(93, 93, 93); text-transform: uppercase; line-height: 0.8999999761581421; text-align: left; white-space: nowrap; }
+.node-151923 { position: absolute; z-index: 2; left: 3.333333%; top: 40.111308%; width: 30.124999%; height: auto; font-size: 240.000015px; font-family: "SCHABO", "Anton", Impact, sans-serif; font-weight: 400; color: rgb(255, 255, 255); text-transform: uppercase; line-height: 0.8999999761581421; text-align: left; white-space: nowrap; }
+.frame-2095586508-3 { position: absolute; left: 425.000397px; top: 269.001953px; width: 590px; height: 399.999969px; z-index: 4; }
+.union-8 { position: absolute; left: -102.155859px; top: -110.156641px; width: 794.4140625px; height: 620.3125px; z-index: 1; border-radius: 7.068105px; box-shadow: 0px 0px 100.000008px 0px rgba(0, 245, 208, 0.07); backdrop-filter: blur(12.895px); -webkit-backdrop-filter: blur(12.895px); display: block; }
+.node-152654 { position: absolute; left: 449.000397px; top: 309.001282px; width: 96px; height: 24px; z-index: 5; display: block; }
+.line-7 { position: absolute; left: 1353px; top: 122.001076px; width: 87px; height: 1px; z-index: 6; background-color: rgba(255, 255, 255, 0.10); box-sizing: border-box; transform: translate(0px, -0.5px); transform-origin: top left; }
+.frame-2095586535 { position: absolute; left: 30.625000000000004%; top: 14.722363%; width: 13.125%; height: 18.111111%; z-index: 7; display: flex; flex-direction: column; gap: 8px; justify-content: flex-start; align-items: flex-start; }
+.next-races-start-in { align-self: stretch; height: 22px; flex-shrink: 0; width: 100%; min-width: 0; font-size: 16px; font-family: "Geist", "Helvetica Neue", sans-serif; font-weight: 500; color: rgba(255, 255, 255, 0.60); line-height: 1.399999976158142; text-align: left; white-space: pre-wrap; position: relative; z-index: 1; letter-spacing: -0.02em; }
+.jeddah-2 { align-self: stretch; height: 133px; flex-shrink: 0; width: 100%; min-width: 0; font-size: 80px; font-family: "SCHABO", "Anton", Impact, sans-serif; font-weight: 400; color: rgb(255, 255, 255); text-transform: uppercase; line-height: 1; text-align: left; white-space: pre-wrap; position: relative; z-index: 2; }
+.frame-2095586406 { position: absolute; left: 30.65275%; top: 74.166782%; width: 7.305555%; height: 8.666667%; z-index: 8; display: flex; flex-direction: column; gap: 8px; justify-content: flex-start; align-items: center; }
+.length { align-self: stretch; height: 22px; flex-shrink: 0; width: 100%; min-width: 0; font-size: 16px; font-family: "Geist", "Helvetica Neue", sans-serif; font-weight: 500; color: rgba(255, 255, 255, 0.40); line-height: 1.399999976158142; text-align: left; white-space: pre-wrap; position: relative; z-index: 1; letter-spacing: -0.02em; }
+.frame-2095586405 { align-self: stretch; height: 48px; flex-shrink: 0; width: 100%; min-width: 0; display: flex; flex-direction: row; gap: 5px; justify-content: flex-start; align-items: flex-start; position: relative; z-index: 2; }
+.node-152662 { width: 72px; flex-shrink: 0; height: 48px; font-size: 48px; font-family: "SCHABO", "Anton", Impact, sans-serif; font-weight: 400; color: rgb(255, 255, 255); text-transform: uppercase; line-height: 1; text-align: left; white-space: nowrap; position: relative; z-index: 1; }
+.km { width: 28.200001px; flex-shrink: 0; height: 38.400002px; font-size: 32px; font-family: "SCHABO", "Anton", Impact, sans-serif; font-weight: 400; color: rgb(1, 245, 208); text-transform: uppercase; line-height: 1.2; text-align: left; white-space: nowrap; position: relative; z-index: 2; }
+.frame-2095586408 { position: absolute; left: 60.604168%; top: 74.166782%; width: 8.722223%; height: 8.666667%; z-index: 9; display: flex; flex-direction: column; gap: 8px; justify-content: flex-start; align-items: center; }
+.distance { align-self: stretch; height: 22px; flex-shrink: 0; width: 100%; min-width: 0; font-size: 16px; font-family: "Geist", "Helvetica Neue", sans-serif; font-weight: 500; color: rgba(255, 255, 255, 0.40); line-height: 1.399999976158142; text-align: left; white-space: pre-wrap; position: relative; z-index: 1; letter-spacing: -0.02em; }
+.frame-2095586405-2 { align-self: stretch; height: 48px; flex-shrink: 0; width: 100%; min-width: 0; display: flex; flex-direction: row; gap: 5px; justify-content: flex-start; align-items: flex-start; position: relative; z-index: 2; }
+.node-152667 { width: 92.400002px; flex-shrink: 0; height: 48px; font-size: 48px; font-family: "SCHABO", "Anton", Impact, sans-serif; font-weight: 400; color: rgb(255, 255, 255); text-transform: uppercase; line-height: 1; text-align: left; white-space: nowrap; position: relative; z-index: 1; }
+.km-2 { width: 28.200001px; flex-shrink: 0; height: 38.400002px; font-size: 32px; font-family: "SCHABO", "Anton", Impact, sans-serif; font-weight: 400; color: rgb(1, 245, 208); text-transform: uppercase; line-height: 1.2; text-align: left; white-space: nowrap; position: relative; z-index: 2; }
+.closest-race { position: absolute; z-index: 11; left: 45.460044%; top: 21.930968%; width: 12.569444%; height: auto; font-size: 48px; font-family: "Rock Salt", cursive; font-weight: 400; color: rgb(255, 255, 255); letter-spacing: -0.03em; line-height: 0.8999999761581421; text-align: center; white-space: nowrap; transform: rotate(11.136deg); transform-origin: top left; mix-blend-mode: difference; }
+/* Next Races: angka Length/Distance tidak lagi menimpa satuan "Km" (lebar mengikuti isi, sejajar baseline) */
+.frame-2095586406, .frame-2095586408 { width: auto !important; align-items: flex-start !important; }
+.frame-2095586405, .frame-2095586405-2 { width: auto !important; align-items: baseline !important; gap: 6px !important; }
+.node-152662, .node-152667, .km, .km-2 { width: auto !important; height: auto !important; }
+/* Next Races: kaca blur di dalam bentuk frame tengah */
+.frame-2095586508-3 .nr-glass {
+  position: absolute; left: -102.16px; top: -110.16px; width: 794.41px; height: 620.31px; z-index: 0; pointer-events: none;
+  clip-path: polygon(12.67% 20.07%, 36% 20.07%, 39.2% 16.23%, 61.2% 16.23%, 64.13% 20.07%, 87.33% 20.07%, 87.33% 79.85%, 64.13% 79.85%, 61.2% 83.69%, 39.2% 83.69%, 36% 79.85%, 12.67% 79.85%);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); background: rgba(11, 11, 11, .25);
+}
+.frame-2095586508-3 .union-8 { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important; border-radius: 0 !important; z-index: 1; }
+/* tekstur halus di belakang kartu */
+/* Countdown: putih semua, kiri & kanan simetris, tengah vertikal sejajar kartu */
+.frame-2095586544 .nr-count { color: #fff !important; top: 349px !important; width: auto !important; line-height: 1 !important; display: flex; align-items: flex-start; }
+.nr-count .cd-num, .nr-count .cd-unit { display: inline-block; line-height: 1; }
+/* Next Races (sesuai video, pinned 2x scroll):
+   masuk → kartu membesar .77 → 1 → countdown hitung mundur (scramble) ; scroll ke-2 → label, JEDDAH, Length/Distance,
+   tulisan tangan "closest Race", progress bar */
+/* posisi teks pakai px desain 900px (dulu % tinggi section → di layar 1920×1080 section hanya 810px desain,
+   teks naik menindih kartu sirkuit). Tepi kartu di sisi kiri/kanan: atas 283px, bawah 654px → jarak 24px */
+.frame-2095586544 .frame-2095586406, .frame-2095586544 .frame-2095586408 { top: 678px; }   /* Length & Distance di bawah kartu */
+/* parallax saat keluar section: tiap komponen punya kecepatan sendiri (px tambahan ke atas selama section keluar).
+   Komponen bergerak naik lebih cepat (atau tekstur sedikit lebih lambat) → tidak ada yang terpotong oleh section berikutnya.
+   Memakai properti `translate` supaya tidak bentrok dengan transform yang sudah ada (skala kartu, rotasi tulisan tangan). */
+.frame-2095586544.nr-done .nr-par { translate: 0 calc(var(--nr-p, 0) * var(--k, 0) * -1px); will-change: translate; }   /* layer komposit: geser tanpa repaint */
+.frame-2095586544 .nr-texture { position: absolute; left: 50%; top: 469px; width: 600px; height: 600px; transform: translate(-50%, -50%); background-size: contain; background-repeat: no-repeat; background-position: center; opacity: .9; z-index: 0; pointer-events: none; --k: -60; }
+.frame-2095586544 .frame-2095586406 { --k: 120; }
+.frame-2095586544 .node-151922 { left: auto !important; right: 48px; background: linear-gradient(270deg, #fff 35%, #6b6b6b 100%); -webkit-background-clip: text; background-clip: text; color: transparent !important; --k: 140; }
+.frame-2095586544 .frame-2095586408 { --k: 180; }
+.frame-2095586544 .node-151923 { left: 48px !important; background: linear-gradient(90deg, #fff 35%, #6b6b6b 100%); -webkit-background-clip: text; background-clip: text; color: transparent !important; --k: 220; }
+.frame-2095586544 .frame-2095586535 { top: 149px; --k: 300; }
+.frame-2095586544 .closest-race { left: 692px !important; top: 197.4px; --k: 380; }
+.frame-2095586544 .closest-race .cr-hand { display: inline-block; clip-path: inset(-25% 100% -25% 0); }   /* tersembunyi penuh sebelum ditulis */
+.frame-2095586544.nr-s2 .closest-race .cr-hand { clip-path: inset(-25% -40% -25% -10%); transition: clip-path calc(var(--hd, .5s) * var(--fs, 1)) cubic-bezier(.37, 0, .63, 1) calc(var(--hdl, 0s) * var(--tk, 1)); }
+.frame-2095586544 .frame-2095586508-3, .frame-2095586544 .node-152654 { --k: 60; transition: transform var(--grow, 1s) cubic-bezier(.45, 0, .25, 1); }
+.frame-2095586544 .node-152654 { transform-origin: 271px 160px; }   /* titik tengah kartu (logo F1 ikut skala) */
+.frame-2095586544.nr-ready:not(.nr-s1) .frame-2095586508-3, .frame-2095586544.nr-ready:not(.nr-s1) .node-152654 { transform: scale(.77); }
+.frame-2095586544.nr-ready .nr-count { opacity: 0; }
+/* scroll 2 (video 2.95s →): tiap teks muncul dari blur + transparan ke tajam + putih, tanpa bergeser */
+.frame-2095586544.nr-ready .nr-step2 { opacity: 0; filter: blur(10px); }
+.frame-2095586544.nr-s2 .nr-step2 {
+  opacity: 1; filter: blur(0);
+  transition: opacity calc(.45s * var(--fs, 1)) cubic-bezier(.33, 0, .2, 1) calc(var(--sd, 0s) * var(--tk, 1)), filter calc(.5s * var(--fs, 1)) cubic-bezier(.33, 0, .2, 1) calc(var(--sd, 0s) * var(--tk, 1));
+}
+@media (prefers-reduced-motion: reduce) {
+  .frame-2095586544 .frame-2095586508-3, .frame-2095586544 .node-152654 { transition: none; }
+}
+/* section setinggi layar (desain 900px): konten digeser supaya tetap di tengah vertikal layar */
+/* tinggi minimum 660px: di layar sangat lebar & pendek (21:9) isi section tidak terpotong */
+.frame-2095586544 > * { margin-top: calc((max(100vh / var(--z), 660px) - 900px) / 2); }

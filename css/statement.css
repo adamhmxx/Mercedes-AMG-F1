@@ -1,0 +1,52 @@
+/* ===== Statement ===== */
+.craft-machines-with-speed-and-precision-we-are-we-dedicated-to-push-boundaries-of-our-technology-and-company-forward { position: absolute; z-index: 1; left: 59.097248%; top: 9.500123%; width: 38.125%; height: 81.000006%; font-size: 120.000008px; font-family: "SCHABO", "Anton", Impact, sans-serif; font-weight: 400; color: rgba(255, 255, 255, 0.15); text-transform: uppercase; line-height: 0.8999999761581421; text-align: right; white-space: pre-wrap; }
+.we-don-t-just-build-cars-we-push-tech-boundaries { position: absolute; z-index: 3; left: 2.777751%; top: 9.500123%; width: 76.041667%; height: 81.000006%; font-size: 240.000015px; font-family: "SCHABO", "Anton", Impact, sans-serif; font-weight: 400; color: rgb(255, 255, 255); text-transform: uppercase; line-height: 0.8999999761581421; text-align: left; white-space: pre-wrap; mix-blend-mode: exclusion; }
+.vision-misson { position: absolute; z-index: 4; left: 61.82145%; top: 65.925397%; width: 25.208333%; height: auto; font-size: 48px; font-family: "Rock Salt", cursive; font-weight: 400; color: rgb(255, 255, 255); letter-spacing: -0.05em; line-height: 0.8999999761581421; text-align: center; white-space: nowrap; transform: rotate(-12.448deg); transform-origin: top left; mix-blend-mode: difference; }
+/* Statement – komposisi 100% Figma (node 2254:928, frame 1440×1600):
+   teks kiri 240px (x 40, tengah vertikal frame), teks kanan 120px rata kanan (kanan 1400, bawah 1448),
+   helmet 924×800 diputar −15° di tengah frame, "Vision & Misson" 48px (skala Rock Salt) −12.45° di tengah + (361.47, 279.15).
+   Section di-pin; helmet tetap di tengah layar, lapisan teks bergeser (parallax) – di tengah perjalanan
+   posisinya persis seperti Figma. Scroll dihaluskan (lerp) supaya gerakan elegan. */
+.option-2 .st-stage { position: sticky; top: 0; height: calc(100vh / var(--z)); width: 1440px; overflow: hidden; background: rgb(15, 15, 15); }   /* = latar frame sequence helmet */
+.option-2 { flex-shrink: 0; width: 1440px; position: relative; z-index: 4; height: calc((var(--layar, 3) + 1) * 100vh / var(--z)) !important; min-height: 0 !important; overflow: clip !important; background-color: rgb(15, 15, 15) !important; }
+/* tepi atas & bawah layar statement: gradient hitam 100% → 0% supaya teks yang bergeser membaur ke latar */
+/* gradient atas & bawah (hitam 100% → 0%, 180px) DI BELAKANG teks: diterapkan sebagai mask pada lapisan helmet
+   & wireframe saja → keduanya memudar ke latar di tepi layar, teks kiri/kanan tetap terang penuh (teks kanan tetap di
+   belakang helmet seperti Figma). Stage = 100vh, jadi tepi layar dihitung dari tengah elemen (50%) ± 50vh */
+.option-2 .st-stage .st-canvas {
+  -webkit-mask-image: radial-gradient(closest-side, #000 82%, transparent), linear-gradient(transparent calc(calc(-50vh / var(--z)) - var(--cv-t, -369px)), #000 calc(calc(-50vh / var(--z)) - var(--cv-t, -369px) + 180px), #000 calc(calc(50vh / var(--z)) - var(--cv-t, -369px) - 180px), transparent calc(calc(50vh / var(--z)) - var(--cv-t, -369px)));
+  mask-image: radial-gradient(closest-side, #000 82%, transparent), linear-gradient(transparent calc(calc(-50vh / var(--z)) - var(--cv-t, -369px)), #000 calc(calc(-50vh / var(--z)) - var(--cv-t, -369px) + 180px), #000 calc(calc(50vh / var(--z)) - var(--cv-t, -369px) - 180px), transparent calc(calc(50vh / var(--z)) - var(--cv-t, -369px)));
+  -webkit-mask-composite: source-in; mask-composite: intersect; }
+.option-2 .st-canvas {
+  position: absolute; left: var(--cv-l, 63px); top: calc(50% + var(--cv-t, -369px)); width: var(--cv-w, 1329px); height: var(--cv-h, 748px);
+  z-index: 2; pointer-events: none; mix-blend-mode: lighten;
+  -webkit-mask-image: radial-gradient(closest-side, #000 82%, transparent); mask-image: radial-gradient(closest-side, #000 82%, transparent);
+}
+.option-2 .st-helmet { -webkit-mask-image: linear-gradient(transparent calc(50% - calc(50vh / var(--z))), #000 calc(50% - calc(50vh / var(--z)) + 180px), #000 calc(50% + calc(50vh / var(--z)) - 180px), transparent calc(50% + calc(50vh / var(--z)))); mask-image: linear-gradient(transparent calc(50% - calc(50vh / var(--z))), #000 calc(50% - calc(50vh / var(--z)) + 180px), #000 calc(50% + calc(50vh / var(--z)) - 180px), transparent calc(50% + calc(50vh / var(--z))));
+  position: absolute; left: 50%; top: 50%; width: 1099.6px; height: 1011.9px; z-index: 2; pointer-events: none;
+  transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: center; opacity: 0; will-change: opacity;
+}
+.option-2 .st-hbox { position: relative; flex: none; width: 924.031px; height: 800px; transform: rotate(-15deg) scale(var(--hs, 1)); box-shadow: none; }   /* tanpa bayangan kotak: helmet menyatu dengan latar */   /* --hs: lebar helmet tampil = 920px */
+.option-2 .st-hbox > div { position: absolute; inset: 0; overflow: hidden; }
+.option-2 .st-hbox img { position: absolute; left: -9.8%; top: -8.68%; width: 109.8%; height: 112.25%; max-width: none; }
+.option-2 .st-left, .option-2 .st-right { top: 0 !important; height: auto !important; opacity: 0; will-change: transform, opacity, filter; }
+.option-2 .st-left { left: 40px !important; width: 1095px !important; }
+.option-2 .st-right { left: auto !important; right: 40px !important; width: max-content !important; text-align: right !important; }   /* tepi kanan Figma x 1400 */
+.option-2 .st-right .st-line { display: block; white-space: nowrap; }   /* baris persis seperti Figma (12 baris) */
+.option-2 .st-vision {
+  left: calc(50% + 361.47px) !important; top: calc(50% + 279.15px) !important; width: auto !important; height: auto !important;
+  font-size: 48px !important; letter-spacing: -0.05em !important; line-height: .9 !important; text-align: center !important;
+  transform: translate(-50%, -50%) rotate(-12.45deg) !important; transform-origin: 50% 50% !important; z-index: 4;
+}
+/* tulisan tangan: tiap baris "ditulis" kiri → kanan; area potong lebar supaya huruf Rock Salt tidak terpotong */
+.option-2 .st-vision span { display: inline-block; padding: .12em .2em; margin: -.12em -.2em; clip-path: inset(-30% 100% -30% -20%); }
+.option-2 .st-vision span.is-done { clip-path: none; }
+@media (prefers-reduced-motion: reduce) {
+  .option-2 { height: auto !important; }
+  .option-2 .st-stage { position: relative; }
+}
+/* Statement: gradient pemisah section – hitam 100% di tepi section → 0% ke dalam, ikut scroll bersama section
+   (bukan menempel di layar), di atas helmet & teks hanya di batas atas/bawah section */
+.option-2::before, .option-2::after { content: ''; position: absolute; left: 0; right: 0; height: 240px; z-index: 20; pointer-events: none; }
+.option-2::before { top: 0; background: linear-gradient(rgb(11, 11, 11), rgba(11, 11, 11, 0)); }
+.option-2::after { bottom: 0; background: linear-gradient(rgba(11, 11, 11, 0), rgb(11, 11, 11)); }

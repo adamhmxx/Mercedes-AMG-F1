@@ -1,0 +1,55 @@
+/* ===== Tablet & mobile: layar "desktop only" ===== */
+/* ===== Tablet & mobile: layar "desktop only" (.mg). Satu dari 3 animasi dipilih acak oleh script.js (data-anim) ===== */
+.mg { display: none; }
+@media (max-width: 1024px), (hover: none) and (pointer: coarse) {
+  html, body { height: 100%; overflow: hidden; background: rgb(11, 11, 11); }
+  body > :not(.mg) { display: none !important; }
+  .mg {
+    position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: clamp(28px, 6dvh, 64px); padding: max(32px, env(safe-area-inset-top)) 24px max(32px, env(safe-area-inset-bottom));
+    background: rgb(15, 15, 15);
+    color: #fff; text-align: center; overflow: hidden;
+  }
+  /* lebar gambar animasi = 25vw, tinggi mengikuti proporsi gambarnya */
+  .mg-stage { position: relative; width: 25vw; flex: none; aspect-ratio: 1350 / 800; }
+  .mg[data-anim="helmet"] .mg-stage { aspect-ratio: 900 / 682; }
+  .mg[data-anim="tire"] .mg-stage { aspect-ratio: 1; }
+  .mg-anim { display: none; position: absolute; inset: 0; animation: mg-in 1s cubic-bezier(.2, .8, .2, 1) both; }
+  .mg[data-anim="steer"] .mg-steer, .mg[data-anim="helmet"] .mg-helmet, .mg[data-anim="tire"] .mg-tire { display: block; }
+  .mg-anim img { display: block; max-width: none; }
+
+  /* 1. setir: belok kiri → kanan → kiri, berulang */
+  .mg-steer img { position: absolute; inset: 0; margin: auto; width: 100%; height: 100%; object-fit: contain;
+    animation: mg-steer 3.6s cubic-bezier(.45, 0, .55, 1) infinite alternate; }
+
+  /* 2. helm: sama dengan section statement desktop. Sequence helmet/ (titik → wireframe) di canvas, lalu crossfade ke
+     helmet diputar −15° (geometri & posisi = desktop, satuan px desktop, diskalakan --hsc oleh script.js), balik ke wireframe,
+     sequence mundur, berulang */
+  .mg-hd { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: scale(var(--hsc, .38)); }
+  .mg-cv { position: absolute; left: -689.6px; top: -390.6px; width: 1391.4px; height: 782.6px; mix-blend-mode: lighten;
+    -webkit-mask-image: radial-gradient(closest-side, #000 82%, transparent); mask-image: radial-gradient(closest-side, #000 82%, transparent); }
+  .mg-hl { position: absolute; left: 0; top: 0; width: 0; height: 0; display: flex; align-items: center; justify-content: center; opacity: 0; }
+  .mg-hbox { position: relative; flex: none; width: 924.031px; height: 800px; transform: rotate(-15deg); }
+  .mg-hbox > div { position: absolute; inset: 0; overflow: hidden; }
+  .mg-hbox img { position: absolute; left: -9.8%; top: -8.68%; width: 109.8%; height: 112.25%; max-width: none; }
+
+  /* 3. roda: berputar pelan di porosnya (bayangan bawaan PNG dipotong seperti di section podium) */
+  .mg-tire img { position: absolute; left: -39.25%; top: -26.75%; width: 179.07%; height: 179.07%;
+    clip-path: circle(28.08% at 49.84% 42.86%); transform-origin: 49.84% 42.86%; animation: mg-tire 14s linear infinite; }
+  .mg-tire::after { content: ""; position: absolute; left: 8%; right: 8%; bottom: -14%; height: 12%; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(0, 0, 0, .9), transparent); }
+
+  .mg-copy { display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 520px; animation: mg-in 1s .15s cubic-bezier(.2, .8, .2, 1) both; }
+  .mg-title { font-family: "SCHABO", "Anton", Impact, sans-serif; font-weight: 400; text-transform: uppercase;
+    font-size: 24px; line-height: 1.1; letter-spacing: .01em; }
+  /* CTA: text link saja, area klik 40px */
+  .mg-cta { margin-top: 8px; display: inline-flex; align-items: center; min-height: 40px; padding: 0 8px; border: 0; background: none; color: #fff;
+    font: 500 16px/1 "Geist", "Helvetica Neue", system-ui, sans-serif; letter-spacing: -.02em; text-decoration: underline; text-underline-offset: 4px;
+    text-decoration-color: rgba(255, 255, 255, .4); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: opacity .2s; }
+  .mg-cta:active { opacity: .6; }
+  .mg-cta:focus-visible { outline: 1px solid #fff; outline-offset: 2px; }
+}
+@keyframes mg-in { from { opacity: 0; transform: translateY(16px); filter: blur(8px); } }
+@keyframes mg-steer { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
+@keyframes mg-tire { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .mg-anim, .mg-anim *, .mg-copy { animation-duration: .01s !important; animation-iteration-count: 1 !important; } }

@@ -29,7 +29,53 @@
       addEventListener('DOMContentLoaded', function () { if (set()) dispatchEvent(new Event('resize')); });
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=20270101c">
+  <link rel="preload" href="assets/b0866027a1f7.otf" as="font" type="font/otf" crossorigin>
+  <!-- satu file per section; urutan penting (lite paling akhir) -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/loader.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/podium.css">
+  <link rel="stylesheet" href="css/next-races.css">
+  <link rel="stylesheet" href="css/statement.css">
+  <link rel="stylesheet" href="css/anatomy.css">
+  <link rel="stylesheet" href="css/teams.css">
+  <link rel="stylesheet" href="css/steering.css">
+  <link rel="stylesheet" href="css/aero.css">
+  <link rel="stylesheet" href="css/driven.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/links.css">
+  <link rel="stylesheet" href="css/gate.css">
+  <link rel="stylesheet" href="css/lite.css">
+  <script type="module" src="js/main.js"></script>
+  <!-- modul diunduh bersamaan, tidak berantai -->
+  <link rel="modulepreload" href="js/page.js" media="(min-width: 1025px)">
+  <link rel="modulepreload" href="js/config.js" media="(min-width: 1025px)">
+  <link rel="modulepreload" href="js/core/ticker.js">
+  <link rel="modulepreload" href="js/core/quality.js">
+  <link rel="modulepreload" href="js/core/utils.js" media="(min-width: 1025px)">
+  <link rel="modulepreload" href="js/core/scroll.js" media="(min-width: 1025px)">
+  <link rel="modulepreload" href="js/core/sequence.js" media="(min-width: 1025px)">
+  <link rel="modulepreload" href="js/core/sticky.js" media="(min-width: 1025px)">
+  <link rel="modulepreload" href="js/sections/loader.js" media="(min-width: 1025px)">
+  <link rel="modulepreload" href="js/sections/hero.js" media="(min-width: 1025px)">
+  <link rel="modulepreload" href="js/sections/podium.js" media="(min-width: 1025px)">
+  <link rel="modulepreload" href="js/sections/podium-tracks.js" media="(min-width: 1025px)">
+  <link rel="modulepreload" href="js/sections/races-card.js" media="(min-width: 1025px)">
+  <link rel="modulepreload" href="js/sections/next-races.js" media="(min-width: 1025px)">
+  <link rel="modulepreload" href="js/sections/countdown.js" media="(min-width: 1025px)">
+  <link rel="modulepreload" href="js/sections/statement.js" media="(min-width: 1025px)">
+  <link rel="modulepreload" href="js/sections/anatomy.js" media="(min-width: 1025px)">
+  <link rel="modulepreload" href="js/sections/teams.js" media="(min-width: 1025px)">
+  <link rel="modulepreload" href="js/sections/steering.js" media="(min-width: 1025px)">
+  <link rel="modulepreload" href="js/sections/aero.js" media="(min-width: 1025px)">
+  <link rel="modulepreload" href="js/sections/driven.js" media="(min-width: 1025px)">
+  <link rel="modulepreload" href="js/sections/footer.js" media="(min-width: 1025px)">
+  <link rel="modulepreload" href="js/ui/gate.js">
+  <link rel="modulepreload" href="js/ui/navbar.js" media="(min-width: 1025px)">
+  <link rel="modulepreload" href="js/ui/menu.js" media="(min-width: 1025px)">
+  <link rel="modulepreload" href="js/ui/newsletter.js" media="(min-width: 1025px)">
+  <link rel="modulepreload" href="js/ui/text-links.js" media="(min-width: 1025px)">
 </head>
 <body>
 <div class="mg" role="dialog" aria-modal="true" aria-labelledby="mg-title">
@@ -806,6 +852,5 @@
 </div>
 </div>
 
-<script src="script.js?v=20270101c"></script>
 </body>
 </html>

@@ -1,0 +1,72 @@
+/* ===== Aero-12 ===== */
+.magnific-tambahkan-pattern-aerodynamic-seperti-img2-tapi-se-68405-2 { position: absolute; left: 462.083191px; top: 255.999603px; width: 977.9140625px; height: 644px; z-index: 1; display: block; object-fit: fill; padding: 0; border: none; }
+.rectangle-33 { position: absolute; left: 462px; top: 255.999603px; width: 343px; height: 644px; z-index: 6; background-image: linear-gradient(90deg, rgb(11, 11, 11) 0%, transparent 100%); }
+.aero-12 { position: absolute; z-index: 7; left: 58.819419%; top: 7.111198%; width: 38.416668%; height: auto; font-size: 240.000015px; font-family: "SCHABO", "Anton", Impact, sans-serif; font-weight: 400; color: rgb(255, 255, 255); text-transform: uppercase; line-height: 0.8999999761581421; text-align: left; text-box: trim-both cap alphabetic; white-space: nowrap; mix-blend-mode: difference; }
+.node-152825 { position: absolute; z-index: 8; left: 4.027751%; top: 13.111198%; width: 4.125%; height: auto; font-size: 48px; font-family: "SCHABO", "Anton", Impact, sans-serif; font-weight: 400; color: rgb(255, 255, 255); text-transform: uppercase; line-height: 1; text-align: left; text-box: trim-both cap alphabetic; white-space: nowrap; mix-blend-mode: difference; }
+.node-152826 { position: absolute; z-index: 9; left: 16.458333%; top: 26.4444%; width: 3.625%; height: auto; font-size: 48px; font-family: "SCHABO", "Anton", Impact, sans-serif; font-weight: 400; color: rgb(255, 255, 255); text-transform: uppercase; line-height: 1; text-align: left; text-box: trim-both cap alphabetic; white-space: nowrap; mix-blend-mode: difference; }
+.node-152827 { position: absolute; z-index: 10; left: 20.416667%; top: 47.777866%; width: 4.666666%; height: auto; font-size: 48px; font-family: "SCHABO", "Anton", Impact, sans-serif; font-weight: 400; color: rgb(255, 255, 255); text-transform: uppercase; line-height: 1; text-align: left; text-box: trim-both cap alphabetic; white-space: nowrap; mix-blend-mode: difference; }
+.node-152828 { position: absolute; z-index: 11; left: 14.166667%; top: 69.111199%; width: 5.333334%; height: auto; font-size: 48px; font-family: "SCHABO", "Anton", Impact, sans-serif; font-weight: 400; color: rgba(255, 255, 255, 0.20); text-transform: uppercase; line-height: 1; text-align: left; text-box: trim-both cap alphabetic; white-space: nowrap; mix-blend-mode: difference; }
+.node-152829 { position: absolute; z-index: 12; left: 4.027751%; top: 82.888801%; width: 4.416667%; height: auto; font-size: 48px; font-family: "SCHABO", "Anton", Impact, sans-serif; font-weight: 400; color: rgba(255, 255, 255, 0.20); text-transform: uppercase; line-height: 1; text-align: left; text-box: trim-both cap alphabetic; white-space: nowrap; mix-blend-mode: difference; }
+.the-w15-s-floor-and-wings-create-downforce-pressing-the-chassis-down { position: absolute; z-index: 13; left: 2.777751%; top: 46.333462%; width: 14.652778%; height: 7.333333%; font-size: 16px; font-family: "Geist", "Helvetica Neue", sans-serif; font-weight: 400; color: rgba(255, 255, 255, 0.80); line-height: 1.399999976158142; text-align: left; white-space: pre-wrap; letter-spacing: -0.02em; }
+.aerodynamic-mechanism { position: absolute; z-index: 14; left: 49.451824%; top: 18.953125%; width: 24.513889%; height: auto; font-size: 48px; font-family: "Rock Salt", cursive; font-weight: 400; color: rgb(255, 255, 255); letter-spacing: -0.03em; line-height: 0.85; text-align: center; white-space: nowrap; transform: rotate(12.354deg); transform-origin: top left; mix-blend-mode: difference; }
+/* ===== Aero-12 (sesuai video): mobil + asap masuk & mengecil ke posisinya → judul blur-in → tulisan tangan → gauge
+   tergambar → nilai menyala berurutan (step per scroll), deskripsi berganti ===== */
+/* video: sequence asap pakai rasio asli 16:9, lebih besar, roda belakang terpotong tepi kanan */
+.nerve-system .ae-asset { position: absolute; left: 398px; top: 246px; width: 1094px; height: 615px; z-index: 1; transform-origin: 100% 100%; will-change: transform; }
+.nerve-system .ae-asset canvas.ae-car { left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; }
+.nerve-system .ae-car { transform-origin: 100% 100%; will-change: transform; }   /* mengecil mengikuti scroll (JS) */
+/* asap kini dari image sequence aero/ (pengganti animasi "breathe" sementara) */
+.nerve-system .ae-p { transition: opacity calc(.6s * var(--fs, 1)) ease, filter calc(.7s * var(--fs, 1)) ease, transform calc(.7s * var(--fs, 1)) var(--ez, cubic-bezier(.2, .75, .25, 1)); }
+.nerve-system.ae-ready .ae-p:not(.is-in) { opacity: 0 !important; filter: blur(10px); }
+/* speedometer (video): busur dasar tergambar atas → bawah + tick, lalu busur progres putih tumbuh ke tiap nilai */
+/* bingkai gauge kiri: koordinat desain 900px, diskalakan --aek (tinggi section / 900) di tengah vertikal */
+.nerve-system .ae-left { position: absolute; left: 0; top: 50%; width: 1440px; height: 900px; z-index: 6; pointer-events: none;
+  transform: translateY(-50%) scale(var(--aek, 1)); transform-origin: 0 50%; }
+.nerve-system > .ae-left { margin-top: 0; }
+.nerve-system .ae-left > :not(svg) { pointer-events: auto; }
+.nerve-system .ae-left .node-152825 { left: 58px; top: 118px; width: 59.4px; }
+.nerve-system .ae-left .node-152826 { left: 237px; top: 238px; width: 52.2px; }
+.nerve-system .ae-left .node-152827 { left: 294px; top: 430px; width: 67.2px; }
+.nerve-system .ae-left .node-152828 { left: 204px; top: 622px; width: 76.8px; }
+.nerve-system .ae-left .node-152829 { left: 58px; top: 746px; width: 63.6px; }
+.nerve-system .ae-left [class^="the-w15-s-floor"] { left: 40px; top: 417px; width: 211px; height: 66px; }
+.nerve-system .ae-gauge { position: absolute; left: 0; top: 0; width: 470px; height: 900px; z-index: 6; pointer-events: none; overflow: visible; }
+.nerve-system .ae-gauge path { fill: none; stroke-linecap: round; }
+.nerve-system .ae-base { stroke: rgba(255, 255, 255, .22); stroke-width: 1.5; stroke-dasharray: 180; stroke-dashoffset: 180; transition: stroke-dashoffset calc(1.1s * var(--fs, 1)) cubic-bezier(.45, 0, .25, 1); }
+.nerve-system .ae-gauge.is-in .ae-base { stroke-dashoffset: 0; }
+.nerve-system .ae-prog { stroke: #fff; stroke-width: 2.5; stroke-dasharray: 180; stroke-dashoffset: 180; transition: stroke-dashoffset .8s cubic-bezier(.45, 0, .25, 1); }
+.nerve-system .ae-tick { stroke: rgba(255, 255, 255, .35); stroke-width: 1.5; opacity: 0; transition: opacity .25s ease calc(var(--d, 0s) * var(--tk, 1)), stroke .4s ease; }
+.nerve-system .ae-gauge.is-in .ae-tick { opacity: 1; }
+.nerve-system .ae-tick.is-on { stroke: rgba(255, 255, 255, .85); }
+.nerve-system .ae-val { color: rgba(255, 255, 255, .2) !important; transition: color .5s ease, opacity .5s ease, filter .5s ease; }
+.nerve-system .ae-val.is-on { color: #fff !important; }
+.nerve-system .ae-desc.is-out { opacity: 0; filter: blur(6px); }
+.nerve-system .ae-desc { transition: opacity .35s ease, filter .35s ease; }
+.nerve-system .aerodynamic-mechanism .ae-hand { display: inline-block; clip-path: inset(-30% 100% -30% 0); }
+.nerve-system .aerodynamic-mechanism .ae-hand.is-in { clip-path: inset(-30% -20% -30% -10%); transition: clip-path calc(var(--sd, .4s) * var(--fs, 1)) cubic-bezier(.37, 0, .63, 1) calc(var(--d, 0s) * var(--tk, 1)); }
+/* PUSHING selalu di depan mobil: tanpa blend difference (di atas bodi terang hurufnya ikut gelap → terlihat di belakang) */
+/* Aero: gradient di bagian bawah image sequence (membaur ke latar section) */
+.nerve-system .ae-asset::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 200px; z-index: 3; pointer-events: none;
+  background: linear-gradient(rgba(11, 11, 11, 0), rgb(11, 11, 11)); }
+/* gradient juga di bagian atas image sequence (atas gelap → transparan ke bawah) */
+.nerve-system .ae-asset::before { content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 200px; z-index: 3; pointer-events: none;
+  background: linear-gradient(rgb(11, 11, 11), rgba(11, 11, 11, 0)); }
+/* Aero: image sequence selebar 50vw, tinggi mengikuti rasio 16:9; tetap menempel kanan-bawah seperti sebelumnya */
+.nerve-system .ae-asset { left: auto; top: auto; right: -52px; bottom: 39px; width: calc(50vw / var(--z)); height: calc(50vw / var(--z) * 9 / 16); }
+.nerve-system .ae-asset .rectangle-33 { left: 0 !important; top: 0 !important; height: 100% !important; z-index: 2 !important; width: 31% !important; }
+.nerve-system .ae-val { cursor: pointer; }
+/* Aero setinggi layar (dipin di layar): konten desain 900px dipusatkan vertikal, aset kanan-bawah tetap menempel bawah */
+.nerve-system { flex-shrink: 0; width: 1440px; position: relative; background-color: rgb(11, 11, 11); overflow: hidden; z-index: 8; height: calc(100vh / var(--z)); min-height: 0; }
+/* scroll bebas. Aero menempel di layar selama 2 layar scroll, 5.0G–35% menyala mengikuti posisi scroll */
+.ae-pin { position: relative; width: 1440px; height: calc((var(--layar, 2) + 1) * 100vh / var(--z)); flex-shrink: 0; z-index: 8; background: rgb(11, 11, 11); }
+.ae-pin > .nerve-system { position: sticky; top: 0; }
+@media (prefers-reduced-motion: reduce) { .ae-pin { height: auto; } }
+.nerve-system > * { margin-top: calc((100vh / var(--z) - 900px) / 2); }
+/* layar pendek: judul berhenti 32px dari tepi atas (sebelumnya terdorong keluar layar), tulisan tangan ikut dengan jarak yang sama */
+.nerve-system > .aero-12 { margin-top: 0; top: max(7.111198% + (100vh / var(--z) - 900px) / 2, 32px); }
+.nerve-system > .aerodynamic-mechanism { margin-top: 0; top: max(18.953125% + (100vh / var(--z) - 900px) / 2, 32px + 11.841927%); }
+/* Aero: gradient di tepi atas & bawah section supaya tidak ada patahan dengan Steering dan Driven */
+.nerve-system::before, .nerve-system::after { content: ''; position: absolute; left: 0; right: 0; height: 160px; z-index: 2; pointer-events: none; }
+.nerve-system::before { top: 0; background: linear-gradient(rgb(11, 11, 11), rgba(11, 11, 11, 0)); }
+.nerve-system::after { bottom: 0; background: linear-gradient(rgba(11, 11, 11, 0), rgb(11, 11, 11)); }
+.nerve-system::before, .nerve-system::after { margin-top: 0; }

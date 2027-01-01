@@ -1,0 +1,92 @@
+/* ===== Navbar & menu ===== */
+.line-2 { align-self: stretch; height: 2px; flex-shrink: 0; min-height: 2px; width: 64px; min-width: 64px; background-color: rgb(255, 255, 255); box-sizing: border-box; margin-top: -1px; margin-bottom: -1px; position: relative; z-index: 1; }
+.line-1 { align-self: stretch; height: 2px; flex-shrink: 0; min-height: 2px; width: 64px; min-width: 64px; background-color: rgb(255, 255, 255); box-sizing: border-box; margin-top: -1px; margin-bottom: -1px; position: relative; z-index: 2; }
+.ellipse-30 { position: absolute; left: -333.999603px; top: -270.999237px; width: 512px; height: 512px; z-index: 9; background-color: rgba(0, 0, 0, 0.40); border-radius: 50%; filter: blur(100.000008px); }
+.group-2 { position: absolute; left: 39.999611px; top: 40.001953px; width: 98.999199px; height: 37.843513px; z-index: 10; }
+.vector { position: absolute; left: 31.708202px; top: 0.014062px; width: 22.5859375px; height: 9.796875px; z-index: 1; display: block; }
+.vector-2 { position: absolute; left: 78.688675px; top: 0.053467px; width: 20.3125px; height: 9.75px; z-index: 2; display: block; }
+.vector-3 { position: absolute; left: 47.152344px; top: 14.135595px; width: 12.8828125px; height: 12.8828125px; z-index: 3; display: block; }
+.vector-4 { position: absolute; left: 55.751564px; top: 0.044971px; width: 21.46875px; height: 9.7578125px; z-index: 4; display: block; }
+.vector-5 { position: absolute; left: 35.214455px; top: 14.515284px; width: 11.1953125px; height: 12.1015625px; z-index: 5; display: block; }
+.vector-6 { position: absolute; left: 61.689453px; top: 14.428125px; width: 11.5859375px; height: 12.25px; z-index: 6; display: block; }
+.vector-7 { position: absolute; left: 11.959765px; top: 14.45625px; width: 9.921875px; height: 12.203125px; z-index: 7; display: block; }
+.vector-8 { position: absolute; left: 74.476952px; top: 14.577246px; width: 13.453125px; height: 12.0703125px; z-index: 8; display: block; }
+.vector-9 { position: absolute; left: 0.192969px; top: -2.273737e-13px; width: 15.7421875px; height: 9.796875px; z-index: 9; display: block; }
+.vector-10 { position: absolute; left: 88.560547px; top: 14.394434px; width: 10.4375px; height: 12.3984375px; z-index: 10; display: block; }
+.vector-11 { position: absolute; left: 23.003515px; top: 14.484375px; width: 10.8359375px; height: 12.1171875px; z-index: 11; display: block; }
+.vector-12 { position: absolute; left: 10.377734px; top: 0.05625px; width: 11.3671875px; height: 9.71875px; z-index: 12; display: block; }
+.vector-13 { position: absolute; left: 16.421093px; top: 0.005566px; width: 10.59375px; height: 9.7890625px; z-index: 13; display: block; }
+.vector-14 { position: absolute; left: 22.056641px; top: 0.011279px; width: 9.703125px; height: 9.765625px; z-index: 14; display: block; }
+.vector-15 { position: absolute; left: 27.135548px; top: 0.05625px; width: 9.3203125px; height: 9.7109375px; z-index: 15; display: block; }
+.vector-16 { position: absolute; left: 35.267189px; top: 26.372753px; width: 3.4375px; height: 0.28125px; z-index: 16; display: block; }
+.vector-17 { position: absolute; left: 26.682032px; top: 26.350342px; width: 3.46875px; height: 0.3203125px; z-index: 17; display: block; }
+.vector-18 { position: absolute; left: -0.000391px; top: 14.518066px; width: 10.7734375px; height: 12.03125px; z-index: 18; display: block; }
+.vector-19 { position: absolute; left: 6.628906px; top: 31.331249px; width: 6.84375px; height: 6.5078125px; z-index: 19; display: block; }
+.vector-20 { position: absolute; left: 23.514454px; top: 31.269434px; width: 7.859375px; height: 6.5703125px; z-index: 20; display: block; }
+.vector-21 { position: absolute; left: 91.159767px; top: 31.314404px; width: 7.78125px; height: 6.53125px; z-index: 21; display: block; }
+.vector-22 { position: absolute; left: 15.791797px; top: 31.35088px; width: 5.4140625px; height: 6.4921875px; z-index: 22; display: block; }
+.vector-23 { position: absolute; left: 82.490234px; top: 31.342529px; width: 6.453125px; height: 6.5px; z-index: 23; display: block; }
+.vector-24 { position: absolute; left: 47.998436px; top: 31.342529px; width: 6.5546875px; height: 6.5px; z-index: 24; display: block; }
+.vector-25 { position: absolute; left: 33.809376px; top: 31.252441px; width: 5.59375px; height: 6.5859375px; z-index: 25; display: block; }
+.vector-26 { position: absolute; left: 75.811722px; top: 31.373438px; width: 4.5px; height: 6.46875px; z-index: 26; display: block; }
+.vector-27 { position: absolute; left: 0.114453px; top: 31.393066px; width: 4.453125px; height: 6.453125px; z-index: 27; display: block; }
+.vector-28 { position: absolute; left: 68.389061px; top: 31.359375px; width: 5.3515625px; height: 6.484375px; z-index: 28; display: block; }
+.vector-29 { position: absolute; left: 41.795704px; top: 31.291845px; width: 4.34375px; height: 6.546875px; z-index: 29; display: block; }
+.vector-30 { position: absolute; left: 59.46875px; top: 31.291845px; width: 3.265625px; height: 6.5546875px; z-index: 30; display: block; }
+.vector-31 { position: absolute; left: 0.264453px; top: 26.080372px; width: 3.3671875px; height: 0.59375px; z-index: 31; display: block; }
+/* Closest Races: numbering + panah di baris bawah kartu (bekas posisi jajargenjang) */
+/* Navbar bar icon: hover menggambar garis kiri ke kanan, atas dulu lalu bawah */
+.frame-2095586474 { position: absolute; left: 93.194495%; top: 4.444596%; width: 4.444444%; height: 1.444444%; z-index: 8; display: flex; flex-direction: column; gap: 13.000001px; justify-content: flex-start; align-items: flex-start; cursor: pointer; }
+.frame-2095586474 .line-1, .frame-2095586474 .line-2 { transform-origin: left center; }
+.frame-2095586474:hover .line-2 { animation: nav-line-draw .35s cubic-bezier(.65,0,.35,1) both; }
+.frame-2095586474:hover .line-1 { animation: nav-line-draw .35s cubic-bezier(.65,0,.35,1) .2s both; }
+@keyframes nav-line-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .frame-2095586474:hover .line-1, .frame-2095586474:hover .line-2 { animation: none; } }
+/* Navbar fixed: sembunyi ke atas setelah hero selesai, muncul lagi saat scroll up (easing & durasi sama) */
+.site-nav > .group-2, .site-nav > .frame-2095586474 { pointer-events: auto; }
+.site-nav > .frame-2095586474 { left: 1342px; top: 40px; width: 64px; height: 13px; }
+.site-nav.is-hidden { transform: translate3d(0, -360px, 0); }
+/* navbar & teks hero dissolve (blur + fade) saat sequence hero ≥ 30% */
+.site-nav { position: fixed; top: 0; left: 0; width: 1440px; height: 120px; z-index: 1000; pointer-events: none; transform: translate3d(0, 0, 0); will-change: transform; transition: transform .8s cubic-bezier(.65, 0, .35, 1), opacity .6s ease, filter .6s ease; }
+.site-nav.nav-gone { opacity: 0; filter: blur(12px); }
+.site-nav.nav-gone > * { pointer-events: none !important; }
+@media (prefers-reduced-motion: reduce) { .site-nav { transition-duration: .01s; } }
+.landing-page, .site-nav { zoom: var(--z); }
+html.hero-pre .site-nav > .group-2, html.hero-pre .site-nav > .frame-2095586474 { opacity: 0; translate: 0 -14px; }
+html.hero-anim .site-nav > .group-2, html.hero-anim .site-nav > .frame-2095586474 { transition: opacity .8s ease calc(var(--nav, .9s) + var(--d, 0s)), translate .8s var(--ez, cubic-bezier(.16, 1, .3, 1)) calc(var(--nav, .9s) + var(--d, 0s)); }
+html.hero-anim .site-nav > .frame-2095586474 { --d: .1s; }
+/* Menu navbar: klik 2 bar → panel hitam 480px setinggi layar masuk dari kanan; bar berubah jadi ikon close */
+.nav-menu { position: fixed; inset: 0; z-index: 999; pointer-events: none; background: rgba(0, 0, 0, 0); transition: background .6s ease; }
+.nav-menu.is-open { pointer-events: auto; background: rgba(0, 0, 0, .35); }
+.nm-panel {
+  position: absolute; zoom: var(--z, 1); top: 0; right: 0; height: calc(100vh / var(--z, 1)); width: 480px; box-sizing: border-box;
+  padding: 120px 40px 40px; background: #000;   /* solid hitam, setinggi layar (tanpa margin hero) */
+  transform: translateX(100%); transition: transform .55s cubic-bezier(.65, 0, .35, 1);
+}
+.nav-menu.is-open .nm-panel { transform: none; transition: transform .8s cubic-bezier(.16, 1, .3, 1) .4s; }   /* ikon jadi X dulu, baru panel masuk */
+.nm-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+.nm-list a {
+  display: inline-block; color: #fff; text-decoration: none; text-transform: uppercase;
+  font: 400 64px/1 "SCHABO", "Anton", Impact, sans-serif; letter-spacing: .01em;   /* 64px di 1440, ikut zoom di layar besar */
+  opacity: 0; translate: 40px 0; filter: blur(10px); transition: color .25s ease, opacity .25s ease, translate .3s ease, filter .25s ease;
+}
+.nm-list a:hover, .nm-list a:focus-visible { color: #fff; outline: none; }   /* hover tetap putih (animasi huruf saja) */
+/* setelah panel masuk, teks menu muncul dari kanan ke kiri dengan dissolve blur, satu per satu */
+.nav-menu.is-open .nm-list a { opacity: 1; translate: 0 0; filter: blur(0);
+  transition: color .25s ease, opacity .6s ease calc(.85s + var(--i) * .06s), translate .8s cubic-bezier(.16, 1, .3, 1) calc(.85s + var(--i) * .06s), filter .7s ease calc(.85s + var(--i) * .06s); }
+/* 2 bar → X (pindah ke pojok kanan atas isi panel) */
+.site-nav > .frame-2095586474 { transition: translate .6s cubic-bezier(.65, 0, .35, 1); }
+.site-nav.menu-open > .frame-2095586474 { translate: 0 0; }   /* X tetap di posisi 2 bar (pojok kanan atas panel) */
+.site-nav > .frame-2095586474 .line-1, .site-nav > .frame-2095586474 .line-2 { transition: transform .45s cubic-bezier(.65, 0, .35, 1); }
+.site-nav:is(.menu-open, .menu-closing) > .frame-2095586474 .line-1, .site-nav:is(.menu-open, .menu-closing) > .frame-2095586474 .line-2 { transform-origin: center; animation: none; }   /* titik putar tetap di tengah saat kembali ke 2 bar (tidak meloncat) */
+.site-nav.menu-open > .frame-2095586474 .line-2 { transform: translateY(6.5px) rotate(45deg) scaleX(.5); }
+.site-nav.menu-open > .frame-2095586474 .line-1 { transform: translateY(-6.5px) rotate(-45deg) scaleX(.5); }
+/* ikon close juga punya hover – tiap garis X digambar ulang dari tengah, satu per satu (sama seperti 2 bar) */
+.site-nav.menu-open > .frame-2095586474:hover .line-2 { animation: nav-x2 .35s cubic-bezier(.65, 0, .35, 1) both; }
+.site-nav.menu-open > .frame-2095586474:hover .line-1 { animation: nav-x1 .35s cubic-bezier(.65, 0, .35, 1) .2s both; }
+@keyframes nav-x2 { from { transform: translateY(6.5px) rotate(45deg) scaleX(0); } to { transform: translateY(6.5px) rotate(45deg) scaleX(.5); } }
+@keyframes nav-x1 { from { transform: translateY(-6.5px) rotate(-45deg) scaleX(0); } to { transform: translateY(-6.5px) rotate(-45deg) scaleX(.5); } }
+@media (prefers-reduced-motion: reduce) { .site-nav.menu-open > .frame-2095586474:hover .line-1, .site-nav.menu-open > .frame-2095586474:hover .line-2 { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .nm-panel, .nav-menu.is-open .nm-panel, .nm-list a, .nav-menu.is-open .nm-list a { filter: none !important; transition-duration: .01s !important; transition-delay: 0s !important; } }
+.nav-cover { position: fixed; inset: 0; z-index: 998; background: rgb(11, 11, 11); opacity: 0; pointer-events: none; transition: opacity .3s ease; }
+.nav-cover.is-on { opacity: 1; pointer-events: auto; }

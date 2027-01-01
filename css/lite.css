@@ -1,0 +1,6 @@
+/* ===== Mode ringan (html.is-lite, lihat js/core/quality.js): blur kaca diperkecil di laptop yang lemah ===== */
+html.is-lite { --rc-blur: 8px; }
+html.is-lite .frame-2095586604 [class^="union-"],
+html.is-lite .option-3 .an-box,
+html.is-lite .nr-glass { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+html.is-lite .frame-2095586508-3 .union-8 { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }

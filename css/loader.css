@@ -1,0 +1,29 @@
+/* ===== Loading screen ===== */
+/* ===== Loading screen: persen = aset hero (frame sequence) + gambar halaman + font yang sudah ter-load =====
+   5 jajargenjang terisi tiap 20% (yang sedang terisi berkedip ala game), garis putih = persen.
+   Keluar: konten loader hilang → latar (potongan jajargenjang) naik bergantian → animasi appear hero. */
+.ld { position: fixed; inset: 0; z-index: 9000; pointer-events: auto; }
+.ld.is-gone { display: none; }
+.ld-bg { position: absolute; inset: 0; overflow: hidden; }
+.ld-bg i { position: absolute; top: 0; height: 100%; background: rgb(11, 11, 11); transform: skewX(-35.7deg);
+  transition: transform .82s cubic-bezier(.7, 0, .2, 1); }
+.ld.is-out .ld-bg i { transform: translateY(-105%) skewX(-35.7deg); }
+.ld-ui { position: absolute; inset: 0; zoom: var(--z, 1); color: #fff; font-family: "Geist", "Helvetica Neue", sans-serif;
+  transition: opacity .32s ease, filter .32s ease; letter-spacing: -0.02em; }
+.ld.is-clear .ld-ui { opacity: 0; filter: blur(6px); }
+.ld-wait, .ld-desc { position: absolute; margin: 0; font-size: 16px; font-weight: 400; line-height: 1.4; letter-spacing: -.02em; white-space: nowrap; }
+.ld-wait { left: 40px; bottom: calc(50% + 32px); }
+.ld-desc { left: calc(100% - 300px); top: calc(50% + 194px); width: 260px; white-space: normal; transition: opacity .4s ease; }
+.ld-desc.is-swap { opacity: 0; }
+.ld-segs { position: absolute; right: 40px; bottom: calc(50% + 24px); width: 263px; height: 32px; overflow: visible;
+  filter: drop-shadow(0 0 5px rgba(0, 245, 208, .7)) drop-shadow(0 0 16px rgba(0, 245, 208, .4)); }   /* glow neon (ikut kedip krn dari alpha item) */
+.ld-segs polygon { fill: transparent; stroke: rgba(255, 255, 255, .14); stroke-width: 1; }
+.ld-segs polygon.is-fill, .ld-segs polygon.is-on { fill: #00F5D0; stroke: #00F5D0; }
+/* kedip = hanya opacity (warna tetap neon), seperti lampu start di sirkuit */
+.ld-segs polygon.is-fill { animation: ld-blink var(--bl, .1333s) steps(1, end) infinite; }   /* 3 kedip per 0,4 dtk */
+.ld.is-done .ld-segs polygon { animation: ld-on .55s steps(1, end); }
+@keyframes ld-blink { 0% { opacity: 1; } 50% { opacity: .15; } }
+@keyframes ld-on { 0% { opacity: .15; } 33% { opacity: 1; } 66% { opacity: .15; } 100% { opacity: 1; } }
+.ld-line { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(255, 255, 255, .14); }
+.ld-line b { position: absolute; left: 0; top: -.5px; height: 2px; width: 100%; background: #fff; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+.ld-pct { position: absolute; left: 40px; bottom: 40px; margin: 0; font: 400 240px/0.9 "SCHABO", "Anton", Impact, sans-serif; text-transform: uppercase; font-variant-numeric: tabular-nums; }
