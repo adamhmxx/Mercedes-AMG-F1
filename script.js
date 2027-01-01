@@ -342,6 +342,12 @@ const L = (() => {
     L.y = anc.y = y;
     if (!L.auto) scrollTo(0, y);
   }); });
+  // kecepatan scroll user (px/ms) sesaat sebelum section mengambil alih → geser otomatis meneruskan kecepatan itu
+  let vY = scrollY, vT = 0, vel = 0;
+  addEventListener('scroll', () => { const n = performance.now(), dt = n - vT; if (dt < 4) return; vel = dt < 100 ? (scrollY - vY) / dt : 0; vY = scrollY; vT = n; }, { capture: true, passive: true });
+  // 31/12 (terasa terburu-buru): kurva halus (Hermite) dengan kecepatan awal m0, melambat ke 0 di akhir. Dulu selalu mulai dari
+  // diam lalu melonjak 3× kecepatan rata-rata
+  const glide = (t, m0) => smooth(t) + m0 * t * (1 - t) * (1 - t);
   L.to = (y, dur, owner = null) => {                   // geser halus ke y lalu kunci di sana; resolve true bila selesai,
     y = Math.max(0, Math.min(Math.round(y), document.documentElement.scrollHeight - innerHeight));
     if (L.auto && L.y === y && toP) return toP;        // tujuan sama & masih bergerak: pakai animasi yang sama (tanpa hentakan)
@@ -354,9 +360,10 @@ const L = (() => {
     L.y = y; L.auto = true; L.owner = owner; anchor(y);
     const from = scrollY;
     dur = dur || Math.min(1100, Math.max(500, Math.abs(y - from) * 0.9));
+    const m0 = y !== from && performance.now() - vT < 100 ? Math.min(2.5, Math.max(0, vel * dur / (y - from))) : 0;
     return toP = new Promise(res => { const t0 = performance.now(); (function step() {
       if (id !== toId) return res(false);
-      const t = Math.min(1, (performance.now() - t0) / dur); scrollTo(0, from + ((L.y ?? y) - from) * inOut(t));
+      const t = Math.min(1, (performance.now() - t0) / dur); scrollTo(0, from + ((L.y ?? y) - from) * glide(t, m0));
       if (t < 1) requestAnimationFrame(step); else { L.auto = false; res(true); } })(); });
   };
   L.release = owner => { if (owner && L.owner !== owner) return; L.y = L.owner = null; };
@@ -396,7 +403,7 @@ const RC = {
   lift: 92, spreadLeft: 172, spreadRight: 177, driftLeft: 0.29, driftRight: 0.1,
   hoverIn: 0.5, hoverOut: 0.45,
   easeIn: 'cubic-bezier(.25, .8, .25, 1)', easeOut: 'cubic-bezier(.45, 0, .25, 1)',
-  enterDur: 0.78, enterStagger: 0.18
+  enterDur: 1.1, enterStagger: 0.1
 };
 
 /* Podium section: 3 fase berurutan
@@ -585,7 +592,7 @@ const RC = {
       const raw = Math.max(LETTERS, latest ? 1.2 + (+latest.dataset.dur || 0) + 0.3 : 0), tk = PHASE2 / raw;
       car.style.setProperty('--tk', tk.toFixed(4));
       car.style.setProperty('--car-d', '0s'); car.classList.add('car-play');
-      setTimeout(() => raceTxt.forEach(s => s.restore()), LETTERS * tk * 1000 + 100);
+      setTimeout(() => raceTxt.forEach(s => s.restore()), (0.85 * tk + 1.1) * 1000 + 100);
       if (latest) { latest.style.setProperty('--lr-d', '1.2s'); latest.classList.add('lr-play'); }
       await wait(PHASE2);
     }
@@ -1161,7 +1168,7 @@ const countdown = (() => {
     io.disconnect();
     sec.classList.add('nr-s1');                        // kartu membesar
     await wait(1.15);
-    countdown(tk);                                     // countdown hitung mundur (±0.8s × tk)
+    countdown();                                       // countdown hitung mundur (±0.8s)
     await wait(1.1);
     sec.classList.add('nr-s2');                        // label, JEDDAH, Length/Distance, tulisan tangan
     // angka Length & Distance di-scramble saat muncul: tiap digit acak lalu terkunci berurutan kiri → kanan
@@ -1448,7 +1455,7 @@ const stickySteps = ({ sec, n, get, set, enterAt, intro, skip, cancel }) => {
   const hint = document.createElement('div'); hint.className = 'sw-label sw-hint'; hint.textContent = 'Scroll now';
   const pct = document.createElement('div'); pct.className = 'sw-label sw-pct'; pct.textContent = '(0%)';
   sec.append(hint, pct);
-  // feedback 24/12: total intro 3 detik = geser masuk 0,5 + urutan 2,5 (tempo asli 4,85 detik dikali tk, urutan & easing sama).
+  // feedback 24/12: total intro 3 detik = geser masuk 0,5 + urutan 2,5 (tempo asli 4,85 detik dikali tk, hanya jeda antar elemen, durasi tiap gerakan tetap penuh).
   // --tk ikut mempercepat transisi CSS, hanya selama intro
   const TOTAL = 3, SLIDE = 0.5, tk = (TOTAL - SLIDE) / 4.85;
   let cur = -1;
@@ -1514,7 +1521,7 @@ const stickySteps = ({ sec, n, get, set, enterAt, intro, skip, cancel }) => {
     sec.querySelector('.sw-cockpit').style.opacity = '0';
     wheel.style.transform = WHEEL;                             // video 2.6–4.2s: setir diam di posisi intro selama kokpit hilang
     await L.wait(1.5 * tk);
-    wheel.style.transition = `transform ${(0.6 * tk).toFixed(3)}s cubic-bezier(.45, 0, .2, 1)`;
+    wheel.style.transition = 'transform .8s cubic-bezier(.45, 0, .25, 1)';
     wheel.style.transform = POSE[0];                           // video 4.2–4.7s: setir miring ke pose fitur 01 (ukuran tetap)
     await L.wait(0.25 * tk);
     setFeature(0, true);
@@ -1695,7 +1702,7 @@ const loopSequence = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
   sec.classList.add('ae-ready');
   onFrame.add(entry); entry();
   // feedback 24/12: total animasi otomatis 2,5 detik = geser masuk 0,45 + urutan setelah mobil mengecil 2,05 (tempo asli 3,6
-  // detik dikali tk, urutan & easing sama). --tk ikut mempercepat transisi CSS, hanya selama intro
+  // detik dikali tk, hanya jeda antar elemen, durasi tiap gerakan tetap penuh). --tk ikut mempercepat transisi CSS, hanya selama intro
   const TOTAL = 2.5, SLIDE = 0.45, tk = (TOTAL - SLIDE) / 3.6;
   async function playIntro() {
     seq.restart();                                             // feedback 3/12: sequence mulai dari awal saat tiba
@@ -1752,7 +1759,7 @@ const loopSequence = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
       if (visible && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); }
     }, { rootMargin: '200px 0px' }).observe(sec);
   }
-  // feedback 24/12: total 2,5 detik (tempo asli 3,55 detik dikali tk, urutan & easing sama; --tk = transisi CSS)
+  // feedback 24/12: total 2,5 detik (tempo asli 3,55 detik dikali tk, hanya jeda antar elemen, durasi tiap gerakan tetap penuh; --tk = transisi CSS)
   const tk = 2.5 / 3.55; sec.style.setProperty('--tk', tk.toFixed(4));
   const title = $('.driven-ecosystem'), stat = $('.frame-2095586405-3'), text = $('[class^="a-showcase-of-confidence"]'), logos = $('.frame-2095586625');
   const at = (e, d) => { if (!e) return; e.style.setProperty('--d', (d * tk).toFixed(3) + 's'); e.classList.add('is-in'); };
@@ -1785,7 +1792,7 @@ const loopSequence = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
   // video: roda berputar selama mobil masuk (frame mengikuti scroll) lalu diam di frame terakhir (ban hitam)
   const seq = loopSequence($('img[class^="magnific-generate-image-ini"]'), 'footer', 180);
   const car = seq.canvas; car.classList.add('jc-car', 'jc-seq');
-  // feedback 24/12: scroll terkunci 3,5 detik (tempo asli 5,5 detik dikali tk, urutan & easing sama; --tk = transisi CSS).
+  // feedback 24/12: scroll terkunci 3,5 detik (tempo asli 5,5 detik dikali tk, hanya jeda antar elemen, durasi tiap gerakan tetap penuh; --tk = transisi CSS).
   // Baris link footer punya animasi sendiri setelah kunci lepas: temponya tetap (--tk 1)
   const tk = 3.5 / 5.5; sec.style.setProperty('--tk', tk.toFixed(4));
   const push = $('.pushing'), move = $('.movement'), news = $('[class^="get-weekly-race"]'), form = $('.frame-2095586580'), foot = $('.frame-2095586634'), foot2 = $('.frame-2095586438');
@@ -1808,10 +1815,11 @@ const loopSequence = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
     await L.to(sec.getBoundingClientRect().top + scrollY, 780 * tk, sec);   // pinned: tunggu mobil sampai & konten muncul
     const t0 = performance.now();
     (function step(now) {
-      const t = Math.min(1, (now - t0) / DRIVE), e = inOut(t);   // ease-in-out: mulai & berhenti halus
+      const t = Math.min(1, (now - t0) / DRIVE), e = (1 - Math.cos(Math.PI * t)) / 2;   // sinus: mulai, melaju & berhenti halus
       car.style.transform = `translate3d(${((1 - e) * 3500).toFixed(1)}px, 0, 0)`;
       seq.frame(Math.round(t * 179));
-      if (t < 1) requestAnimationFrame(step); else { play(); setTimeout(() => { L.release(sec); update(); }, 1600 * tk); }   // konten selesai → lepas pin
+      if (t > 0.9 && !played) play();                  // konten mulai muncul saat mobil hampir berhenti (menyambung)
+      if (t < 1) requestAnimationFrame(step); else setTimeout(() => { L.release(sec); update(); }, 1600 * tk);   // konten selesai → lepas pin
     })(t0);
   }
   function update() {
