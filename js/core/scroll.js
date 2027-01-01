@@ -149,14 +149,15 @@ onResize(() => {
 
 /* ===== Smooth scroll seluruh halaman: wheel/trackpad digerakkan halus dengan easing. Mengalah ke kunci section.
    Touch & prefers-reduced-motion tetap scroll bawaan browser ===== */
-let target = scrollY, cur = scrollY, moving = 0, set = scrollY, lastT = 0;   // set: posisi terakhir yang ditulis di sini
+let target = scrollY, cur = scrollY, moving = 0, set = scrollY, lastT = 0, padT = -1e9, soft = CFG.umum.halus;   // set: posisi terakhir yang ditulis di sini
 L.shift = d => { target += d; cur += d; set = scrollY; };                    // halaman bergeser d px (pin hero dilipat): ikut geser
+L.halt = () => { target = cur = set = scrollY; };                            // hentikan sisa geser halus di posisi sekarang
 function glideStep(now) {
   moving = 0;
   if (L.y !== null || L.auto || Math.abs(scrollY - set) > 2) return;         // section / scrollbar / keyboard mengambil alih
   // berbasis waktu: saat fps turun, scroll tetap secepat biasa (tidak terasa freeze)
   const dt = Math.min(100, lastT ? now - lastT : 16.7); lastT = now;
-  cur += (target - cur) * (1 - Math.pow(1 - CFG.umum.halus, dt / 16.7));
+  cur += (target - cur) * (1 - Math.pow(1 - soft, dt / 16.7));
   if (Math.abs(target - cur) < 0.5) cur = target;
   scrollTo(0, cur); set = scrollY;
   if (cur !== target) moving = rafScroll(glideStep);
@@ -166,6 +167,9 @@ if (!REDUCED) addEventListener('wheel', e => {
   e.preventDefault();
   const d = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
   if (!moving || Math.abs(scrollY - set) > 2) target = cur = set = scrollY;  // mulai dari posisi sekarang
+  // trackpad sudah dihaluskan sistem: dihaluskan lagi sekuat mouse = halaman tertinggal dari jari (lag)
+  const n = performance.now(); if (e.wheelDeltaY % 120) padT = n;
+  soft = n - padT < 500 ? CFG.umum.trackpad : CFG.umum.halus;
   target = Math.max(0, Math.min(maxY(), target + d));
   if (!moving) { lastT = 0; moving = rafScroll(glideStep); }
 }, { passive: false });

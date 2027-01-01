@@ -82,7 +82,7 @@ export default function steering() {
     sec.style.setProperty('--sw2y', ((y0 + y1) / 2 - 328).toFixed(1) + 'px');
   };
   fitPose(); onResize(fitPose);
-  const steps = stickySteps({ sec, n: FEAT.length, get: () => cur, set: setFeature, enterAt: 0.6, intro: playIntro, skip: showFeatures });
+  const steps = stickySteps({ sec, n: FEAT.length, get: () => cur, set: setFeature, enterAt: 0.6, intro: playIntro, skip: showFeatures, perScroll: true });
   thumbs.forEach((g, k) => asButton(g, () => steps.goTo(k), FEAT[k][0]));
   const finish = () => { steps.ready(); sec.classList.remove('sw-intro'); ui.forEach(e => e.classList.remove('sw-hidden')); hands.forEach(h => h.classList.add('is-in')); setFeature(0, true); };
   if (REDUCED || sec.getBoundingClientRect().top < innerHeight * 0.6) { finish(); return; }

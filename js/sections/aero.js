@@ -1,9 +1,9 @@
 import { EASES, CFG } from '../config.js';
-import { raf, caf, onFrame, onResize } from '../core/ticker.js';
+import { raf, onFrame, onResize } from '../core/ticker.js';
 import { loopSequence } from '../core/sequence.js';
 import { L } from '../core/scroll.js';
 import { stickySteps } from '../core/sticky.js';
-import { ZM, REDUCED, isTyping, ease60, setVars, fit, timeline, asButton, handwriting } from '../core/utils.js';
+import { ZM, REDUCED, isTyping, clamp01, inOut, setVars, fit, timeline, asButton, handwriting } from '../core/utils.js';
 
 /* ===== Aero-12: masuk → mobil mengecil ke posisinya → judul → tulisan tangan → gauge → 5 nilai mengikuti posisi scroll (sticky) ===== */
 export default function aero() {
@@ -30,48 +30,44 @@ export default function aero() {
     return { s, x: (sec.offsetWidth + W * s) / 2 - R, y: (vh + H * s) / 2 - B };
   };
   // saat section masuk, sequence tetap full screen (cover); mengecil ke posisinya baru setelah section ter-pin,
-  // mengikuti scroll user (lihat shrink()). k: 1 = full screen, 0 = ukuran akhir
+  // setelah satu scroll (lihat shrink()). k: 1 = full screen, 0 = ukuran akhir
   const setShrink = k => {
     const C = cover();
     car.style.transform = k <= 0 ? 'none' : `translate(${(C.x * k).toFixed(1)}px, ${(C.y * k).toFixed(1)}px) scale(${(1 + (C.s - 1) * k).toFixed(4)})`;
   };
   const entry = () => setShrink(1);
-  // fase mengecil saat ter-pin: wheel/touch/keyboard menggerakkan progres 0→1 (±1 layar scroll), dihaluskan per frame.
-  // resolve 1 = selesai mengecil, -1 = user scroll ke atas di awal (keluar ke atas, kembali full screen)
+  // ter-pin & full screen: satu scroll ke bawah → mobil mengecil sendiri ke posisinya (CFG.aero.kecil detik).
+  // resolve 1 = selesai mengecil, -1 = user scroll ke atas (keluar ke atas, tetap full screen)
   const shrink = () => new Promise(res => {
     if (L.ff) { setShrink(0); return res(1); }
     if (L.up()) return res(-1);
-    const SPAN = CFG.aero.kecil;                       // jarak scroll (px delta) untuk mengecil penuh
-    let pt = 0, pc = 0, frame = 0, last = 0, ty = null, done = false;
+    let ty = null, going = false, done = false;
     L.inter++; L.drag = d => push(d);                                         // fase interaktif: menangani scroll ke atas sendiri
-    const finish = d => { if (done) return; done = true; L.inter--; L.drag = null; off(); offP(); caf(frame); res(d); };
+    const finish = d => { if (done) return; done = true; L.inter--; L.drag = null; off(); offP(); res(d); };
     const offP = L.phase(() => { if (done) return; setShrink(0); finish(1); });   // menu melompat: selesai
     const push = dy => {
-      if (dy < 0 && pt <= 0 && pc < 0.02) return finish(-1);
-      pt = Math.min(1, Math.max(0, pt + dy / SPAN));
-      if (!frame) { last = 0; frame = raf(tick); }
+      if (going || done || Math.abs(dy) < 1) return;
+      if (dy < 0) return finish(-1);
+      going = true; const t0 = performance.now(), D = CFG.aero.kecil * 1000;
+      (function tick(now) {
+        if (done) return;
+        const t = clamp01((now - t0) / D); setShrink(1 - inOut(t));
+        if (t < 1) raf(tick); else finish(1);
+      })(t0);
     };
-    const tick = now => {
-      pc += (pt - pc) * ease60(0.14, last ? now - last : 16.7); last = now; if (Math.abs(pt - pc) < 0.002) pc = pt;
-      setShrink(1 - pc);   // linear: ukuran benar-benar mengikuti jarak scroll
-      if (pc >= 1) { setShrink(0); return finish(1); }
-      frame = pc !== pt ? raf(tick) : 0;
-    };
-    // hanya gesture yang dimulai setelah section terkunci (sisa momentum dari Steering diabaikan →
-    // mobil tidak mengecil & nilai tidak maju sendiri)
+    // hanya gesture yang dimulai setelah section terkunci (sisa momentum dari Steering diabaikan)
     const armed = performance.now();
     const onWheel = e => { if (e.ctrlKey) return; if (e.cancelable) e.preventDefault();
       // sisa momentum diabaikan paling lama 1,2 dtk: roda mouse yang diputar tanpa jeda tidak terasa macet
       if (L.gesture() < armed && performance.now() - armed < 1200) return;
-      push(e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY);
+      push(e.deltaY);
     };
     const onTS = e => { ty = e.touches[0].clientY; };
-    const onTM = e => { if (ty === null) return; if (e.cancelable) e.preventDefault(); const y = e.touches[0].clientY; push((ty - y) * 1.5); ty = y; };
+    const onTM = e => { if (ty === null) return; if (e.cancelable) e.preventDefault(); const d = ty - e.touches[0].clientY; if (Math.abs(d) > 8) push(d); };
     const onKey = e => {
       if (isTyping(e)) return;
-      if (['ArrowDown', 'PageDown', ' ', 'Spacebar'].includes(e.key)) { e.preventDefault(); push(SPAN / 4); }
-      else if (e.key === 'End') push(SPAN); else if (e.key === 'Home') push(-SPAN);
-      else if (['ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); push(-SPAN / 4); }
+      if (['ArrowDown', 'PageDown', ' ', 'Spacebar', 'End'].includes(e.key)) { e.preventDefault(); push(1); }
+      else if (['ArrowUp', 'PageUp', 'Home'].includes(e.key)) { e.preventDefault(); push(-1); }
     };
     const off = () => { removeEventListener('wheel', onWheel); removeEventListener('touchstart', onTS); removeEventListener('touchmove', onTM); removeEventListener('keydown', onKey); };
     addEventListener('wheel', onWheel, { passive: false }); addEventListener('touchstart', onTS, { passive: true });
@@ -118,7 +114,7 @@ export default function aero() {
   if (REDUCED || sec.getBoundingClientRect().top < innerHeight * 0.6) { steps.ready(); finish(); return; }
   sec.classList.add('ae-ready');
   onFrame.add(entry); entry();
-  // total = geser + urutan setelah mobil mengecil (lama mengecil mengikuti scroll user, di luar total)
+  // total = geser + urutan setelah mobil mengecil (menunggu scroll + lama mengecil di luar total)
   const plan = () => {
     const c = CFG.aero, g = c.gerak;
     const p = fit(c.total, c.geser, [[c.judul, 0.7 * g], [c.tulisan + 0.4, 0.5 * g], [c.busur, 1.1 * g], [c.busur + 1, 0.25], [c.busur + 0.2 + 4 * c.jarak, 0.5], [c.angka, 0.8]]);

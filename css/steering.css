@@ -30,7 +30,7 @@
 /* section setinggi layar (100vh); foto kokpit tidak dipaksa menutup (kiri-kanan tidak terpotong) → tepi atas & bawah
    dibaurkan ke latar dengan gradient supaya transisinya halus */
 .option-4 { flex-shrink: 0; width: 1440px; position: relative; background-color: rgb(11, 11, 11); z-index: 7; overflow: hidden; height: calc(100vh / var(--z)) !important; min-height: 0 !important; }
-/* scroll bebas. Section menempel di layar selama 2 layar scroll, fitur 01–05 berganti mengikuti posisi scroll */
+/* scroll bebas. Section menempel di layar, satu scroll = satu fitur (js/core/sticky.js, perScroll) */
 .sw-pin { position: relative; width: 1440px; height: calc((var(--layar, 2) + 1) * 100vh / var(--z)); flex-shrink: 0; z-index: 7; }
 .sw-pin > .option-4 { position: sticky; top: 0; }
 @media (prefers-reduced-motion: reduce) { .sw-pin { height: auto; } }

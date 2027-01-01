@@ -97,6 +97,12 @@ export default function anatomy() {
   const finish = () => { writeTitle(); sec.classList.add('an-ready', 'an-car'); C.forEach(c => Object.entries(c).forEach(([k, e]) => e && e.classList && k !== 'hlEl' && e.classList.add('an-show'))); };
   if (REDUCED || sec.getBoundingClientRect().top < innerHeight * 0.6) { finish(); return; }
   sec.classList.add('an-ready');
+  // tembok & mobil = 2 gambar 13 megapiksel: di-decode ±2 layar sebelum terlihat. Kalau baru di-decode saat masuk layar, halaman tersendat
+  const near = new IntersectionObserver(es => {
+    if (!es.some(e => e.isIntersecting)) return; near.disconnect();
+    sec.querySelectorAll('img.bg, img.f1').forEach(im => { im.loading = 'eager'; im.decode().catch(() => {}); });
+  }, { rootMargin: '200% 0px' });
+  near.observe(sec);
   // tanpa step per scroll & tanpa kunci. Callout yang kotaknya paling dekat ke tengah layar aktif (satu
   // sekaligus), dua arah; di luar section semuanya padam (dan sorotan berhenti berputar)
   let idx = -1, intro = false, ready = false, it = 0;

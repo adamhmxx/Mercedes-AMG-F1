@@ -19,7 +19,7 @@ export default function statement() {
   let want = 0, lastFrame = -1, fdir = 1;
   const F = frameLoader(i => `helmet/frame_${String(i + 1).padStart(4, '0')}.avif`, N,
     { ahead: 14, behind: 4, onReady: i => { if (lastFrame !== want && !seen) draw(want); } });
-  const fio = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { fio.disconnect(); F.want(0, 1); F.load(); } }, { rootMargin: '2500px 0px' });
+  const fio = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { fio.disconnect(); F.want(0, 1); F.hot(true); F.load(); } }, { rootMargin: '2500px 0px' });
   fio.observe(sec);
   function draw(i) {
     i = F.q(i);
