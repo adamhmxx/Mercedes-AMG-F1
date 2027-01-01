@@ -74,6 +74,54 @@ const SCROLL_KEYS = new Set(['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home
 const clamp01 = v => Math.min(1, Math.max(0, v));
 const smooth = t => t * t * (3 - 2 * t);
 const inOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+/* ===== Angka semua animasi (detik, kecuali disebut lain). Bisa dicoba langsung lewat control panel: buka halaman dengan ?panel=1
+   total = elemen TERAKHIR selesai bergerak • awal = scroll dibuka sekian detik sebelum total • geser = halaman digeser ke section.
+   Waktu mulai tiap elemen ditulis dalam tempo asli video, lalu dikali tk (dihitung fit()) supaya totalnya tepat; lama gerak tiap
+   elemen tidak ikut dipadatkan, jadi tetap halus. gerak = pengali lama gerak elemen ===== */
+const EASES = { lembut: 'cubic-bezier(.2, .75, .25, 1)', cepat: 'cubic-bezier(.16, 1, .3, 1)', dua: 'cubic-bezier(.45, 0, .25, 1)', pantul: 'cubic-bezier(.34, 1.3, .64, 1)', rata: 'linear' };
+const CFG0 = {
+  umum: { halus: 0.1 },
+  loader: { total: 4, potongan: 0.064 },
+  hero: { huruf: 1.1, jarak: 0.06, zoom: 1.8, nav: 0.9, kartu: 1.1, layar: 2, hilang: 0.3, ease: 'cepat' },
+  podium1: { total: 3, roda: 1.56, garis: 0.7, jarak: 0.1, putar: 14 },
+  podium2: { total: 1.7, awal: 0.3, mobil: 0.7, teks: 0.55, jarak: 0.06, huruf: 1.1, tulisan: 1.2, ease: 'lembut' },
+  kartu: { total: 2, awal: 0.3, jarak: 0.2, ease: 'lembut' },
+  next: { total: 3, besar: 1, hitung: 1.15, angka: 0.8, teks: 2.25, tulisan: 0.5, gerak: 1 },
+  statement: { total: 2, awal: 0.3, tahan: 0.35, jarak: 90, blur: 8, layar: 3 },
+  anatomy: { mobil: 1.3, garis: 0.05, kotak: 0.45, teks: 0.6, gambar: 0.85, gerak: 1, putar: 4.5, ease: 'cepat' },
+  teams: { total: 3.5, awal: 0.4, geser: 0.7, pembalap: 0.9, selisih: 0.1, ttd: 0.8, gerak: 1, ease: 'lembut' },
+  steering: { total: 3.4, awal: 0.4, geser: 0.5, cincin: 2, kokpit: 1.5, putar: 0.8, jarak: 0.08, gerak: 1, layar: 2, ease: 'lembut' },
+  aero: { total: 3, awal: 0.5, geser: 0.45, kecil: 900, judul: 0.5, tulisan: 1, busur: 1.9, jarak: 0.09, angka: 3, gerak: 1, layar: 2, ease: 'lembut' },
+  driven: { total: 2.9, tulisan: 0.7, angka: 1.4, teks: 1.6, logo: 2, lamaLogo: 1.4, kiri: 32, kanan: 28, gerak: 1, ease: 'lembut' },
+  footer: { total: 4.2, awal: 0.5, geser: 0.78, mobil: 3.12, konten: 0.9, tulisan: 0.55, form: 1.1, gerak: 1, ease: 'lembut' },
+};
+const PANEL = new URLSearchParams(location.search).get('panel') === '1';
+const CFG = JSON.parse(JSON.stringify(CFG0));
+// nilai dari panel (tersimpan di browser ini) hanya dipakai saat panel dibuka; pengunjung biasa selalu memakai angka di atas
+if (PANEL) try {
+  const o = JSON.parse(localStorage.getItem('amg-anim') || '{}');
+  for (const a in CFG) for (const b in CFG[a]) { const v = o[a] && o[a][b]; if (typeof v === typeof CFG[a][b] && (b === 'ease' ? v in EASES : Number.isFinite(v))) CFG[a][b] = v; }
+} catch (e) {}
+// PLAY[id] = { y, reset, run } untuk memutar ulang section • INFO[id]() = waktu nyata { end, lock, tk, base }
+const PLAY = {}, INFO = {}, varFns = [];
+const cssVars = f => { varFns.push(f); f(); };
+const setVars = (el, o) => { if (el) for (const k in o) el.style.setProperty(k, o[k]); };
+// items: [mulai (tempo asli), lama gerak (detik)] → tk supaya elemen terakhir selesai tepat di total
+const fit = (total, base, items) => {
+  const tk = Math.min(3, Math.max(0.15, Math.min(...items.filter(i => i[0] > 0).map(([d, dur]) => (total - base - dur) / d))));
+  return { tk, base, end: Math.max(...items.map(([d, dur]) => base + d * tk + dur)) };
+};
+// jalankan langkah [waktu (tempo asli), fungsi] berurutan; ok() false = diputar ulang / dibatalkan
+const timeline = async (steps, tk, ok, wait) => {
+  const t0 = performance.now();
+  for (const [t, f] of steps.sort((a, b) => a[0] - b[0])) { await wait(Math.max(0, t * tk - (performance.now() - t0) / 1000)); if (!ok()) return false; f(); }
+  return true;
+};
+const sleep = t => new Promise(r => setTimeout(r, t * 1000));
+// kembali ke keadaan awal seketika (tanpa transisi)
+const snap = (els, f) => { els = [els].flat().filter(Boolean); els.forEach(e => e.classList.add('no-tr')); f(); els.forEach(e => { void e.getBoundingClientRect(); }); els.forEach(e => e.classList.remove('no-tr')); };
+
 // baris teks yang dipisah <br> (tag Figma di dalamnya dibuang)
 const linesOf = el => el.innerHTML.split(/<br\s*\/?>/i).map(t => t.replace(/<[^>]+>/g, '').trim()).filter(Boolean);
 // ulang animasi CSS: lepas class, paksa layout, pasang lagi
@@ -94,13 +142,13 @@ const onFrame = (() => {
 
 /* ===== helper: pecah teks besar per huruf untuk animasi masuk dari balik mask kotaknya (SILVER/ARROWS di hero, RACE/PODIUM di podium).
    Huruf terdepan bergerak duluan supaya tidak saling tumpuk; restore() mengembalikan teks asli (kerning tetap). ===== */
-const splitLetters = (el, box, d0, fromRight) => {
+const splitLetters = (el, box, d0, fromRight, gap = 0.06) => {
   if (!el || !box) return null;
   const t = el.textContent, n = t.length;
   el.textContent = '';
   [...t].forEach((ch, i) => {
     const s = document.createElement('span'); s.className = 'hl-ch'; s.textContent = ch;
-    s.style.setProperty('--d', (d0 + (fromRight ? i : n - 1 - i) * 0.06).toFixed(2) + 's'); el.appendChild(s);
+    s.style.setProperty('--d', (d0 + (fromRight ? i : n - 1 - i) * gap).toFixed(2) + 's'); el.appendChild(s);
   });
   const measure = () => box.style.setProperty('--w', (fromRight ? 1 : -1) * Math.ceil(box.offsetWidth + 8) + 'px');
   measure();
@@ -184,20 +232,23 @@ const frameLoader = (url, n, { ahead = 12, behind = 4, loop = false, onReady } =
   // SILVER & ARROWS dipecah per huruf untuk animasi appear (teks asli dikembalikan setelahnya → kerning tetap)
   // feedback: huruf masuk dari samping sesuai posisinya (SILVER dari kanan, ARROWS dari kiri) dari balik mask kotak teksnya;
   // huruf terdepan bergerak duluan supaya tidak saling tumpuk
-  const sideMeasures = [];
-  const split = (el, box, d0, fromRight) => { const s = splitLetters(el, box, d0, fromRight); if (!s) return null; sideMeasures.push(s.measure); return s.restore; };
   const silver = document.querySelector('.april-16th'), arrows = document.querySelector('.saudi-arabia');
-  const restore = [split(silver && silver.querySelector('.april-16th__j8ctig'), silver, 0.2, true), split(arrows, arrows, 0.35, false)];
+  const heroEls = [document.querySelector('.hero-secition'), document.querySelector('.site-nav')];
+  const split = () => { const j = CFG.hero.jarak; return [splitLetters(silver && silver.querySelector('.april-16th__j8ctig'), silver, 0.2, true, j), splitLetters(arrows, arrows, 0.35, false, j)].filter(Boolean); };
+  let letters = split();
+  cssVars(() => { const c = CFG.hero; heroEls.forEach(e => setVars(e, { '--ld': c.huruf + 's', '--zoom': c.zoom + 's', '--nav': c.nav + 's', '--kartu': c.kartu + 's', '--ez': EASES[c.ease] }));
+    setVars(document.querySelector('.hero-pin'), { '--layar': c.layar }); });
+  INFO.hero = () => { const c = CFG.hero; return { end: Math.max(c.zoom, c.nav + 0.9, c.kartu + 0.9, 0.35 + 5 * c.jarak + c.huruf) }; };
 
   // latar loader = potongan jajargenjang (miring sama dengan indikator: 23px per 32px) yang menutup layar
-  const bg = ld.querySelector('.ld-bg'), N = 8, TAN = 23 / 32, STAG = 0.064;
+  const bg = ld.querySelector('.ld-bg'), N = 8, TAN = 23 / 32;
   function slices() {
     const W = innerWidth, off = innerHeight * TAN, step = (W + off) / N;
     bg.innerHTML = '';
     for (let i = 0; i < N; i++) {
       const e = document.createElement('i');
       e.style.left = (i * step - off / 2 - 1).toFixed(1) + 'px'; e.style.width = (step + 2).toFixed(1) + 'px';
-      e.style.transitionDelay = (i * STAG).toFixed(2) + 's'; bg.appendChild(e);
+      e.style.transitionDelay = (i * CFG.loader.potongan).toFixed(3) + 's'; bg.appendChild(e);
     }
   }
   slices();
@@ -227,9 +278,15 @@ const frameLoader = (url, n, { ahead = 12, behind = 4, loop = false, onReady } =
     'Tyre warmers bring the rubber up to temperature before it hits the track.',
   ];
   desc.textContent = FACTS[Math.floor(Math.random() * FACTS.length)];
-  // jajargenjang berjalan kiri → kanan: item k berkedip 3× (SEG ms) lalu menyala; garis & persen mengikuti waktu
-  const SEG = 400, RUN = SEG * polys.length, t0 = performance.now();
-  let seg = 0, lastPct = -1;
+  // jajargenjang berjalan kiri → kanan: item k berkedip 3× lalu menyala; garis & persen mengikuti waktu
+  const plan = () => { const c = CFG.loader, out = 0.82 + (N - 1) * c.potongan - 0.18, run = Math.max(0.5, c.total - 0.91 - out); return { run, out, end: run + 0.91 + out }; };
+  INFO.loader = plan;
+  let gen = 0, RUN = 0, t0 = 0, seg = 0, lastPct = -1;
+  function start() {
+    gen++; RUN = plan().run * 1000; t0 = performance.now(); seg = 0; lastPct = -1;
+    ld.style.setProperty('--bl', (RUN / polys.length / 3000).toFixed(4) + 's');
+    requestAnimationFrame(tick);
+  }
   function tick() {
     const t = Math.min(1, (performance.now() - t0) / RUN);
     const s = Math.min(polys.length, Math.floor(t * polys.length + 1e-6));
@@ -252,26 +309,40 @@ const frameLoader = (url, n, { ahead = 12, behind = 4, loop = false, onReady } =
     setTimeout(next, 1200);
   }
   async function exit() {
-    sideMeasures.forEach(m => m());                                    // ukur ulang lebar teks (font sudah ter-load)
+    const id = gen;
+    letters.forEach(s => s.measure());                                 // ukur ulang lebar teks (font sudah ter-load)
     ld.classList.add('is-done');                                       // semua jajargenjang berkedip
-    await wait(550);
+    await wait(550); if (id !== gen) return;
     ld.classList.add('is-clear');                // konten loader hilang
-    await wait(360);
+    await wait(360); if (id !== gen) return;
     ld.classList.add('is-out');                                        // potongan jajargenjang naik bergantian
-    await wait(REDUCED ? 360 : 820 + (N - 1) * STAG * 1000 - 180);
+    await wait(REDUCED ? 360 : plan().out * 1000); if (id !== gen) return;
     root.classList.remove('is-loading');
     removeEventListener('resize', onResize);
-    warmUp();
-    if (REDUCED) { root.classList.remove('hero-pre'); restore.forEach(f => f && f()); ld.classList.add('is-gone'); return; }
-    root.classList.add('hero-anim');                                   // appear hero
-    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('hero-pre')));
-    await wait(300);
-    ld.classList.add('is-gone');
-    await wait(2200);
-    root.classList.remove('hero-anim'); restore.forEach(f => f && f());
+    if (!warm) { warm = true; warmUp(); }
+    if (REDUCED) { root.classList.remove('hero-pre'); letters.forEach(s => s.restore()); ld.classList.add('is-gone'); return; }
+    setTimeout(() => { if (id === gen) ld.classList.add('is-gone'); }, 300);
+    await appear();
   }
-  requestAnimationFrame(tick);
+  let warm = false, hg = 0;
+  async function appear() {                                            // appear hero
+    const id = ++hg;
+    root.classList.add('hero-anim');
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('hero-pre')));
+    await wait(INFO.hero().end * 1000 + 400); if (id !== hg) return;
+    root.classList.remove('hero-anim'); letters.forEach(s => s.restore());
+  }
+  const heroReset = () => { hg++; HERO.unfold(); scrollTo(0, 0);
+    snap([root, ...heroEls], () => { root.classList.remove('hero-anim'); letters.forEach(s => s.restore()); letters = split(); root.classList.add('hero-pre'); }); };
+  PLAY.hero = { y: () => 0, reset: heroReset, run: appear };
+  PLAY.loader = { y: () => 0, reset() {
+    heroReset(); root.classList.add('is-loading');
+    ld.classList.remove('is-done', 'is-clear', 'is-out', 'is-gone'); polys.forEach(p => p.classList.remove('is-on', 'is-fill'));
+    line.style.setProperty('--p', 0); pctEl.textContent = 0; slices();
+  }, async run() { start(); const id = gen; await wait(plan().end * 1000 + 100); while (id === gen && loading()) await wait(50); await wait(INFO.hero().end * 1000); } };
+  start();
 })();
+const HERO = { unfold() {} };                          // diisi script hero sequence
 
 /* ===== Kunci scroll bersama (Podium, Statement, Teams, Steering, Aero, Footer) =====
    L.to(y, dur, owner): geser halus lalu kunci • L.release(owner) • L.wait(detik): jeda yang bisa diselesaikan seketika.
@@ -368,13 +439,15 @@ const L = (() => {
   };
   L.release = owner => { if (owner && L.owner !== owner) return; L.y = L.owner = null; };
   L.cancel = () => { toId++; L.auto = false; L.y = L.owner = null; };   // hentikan geser otomatis + lepas kunci seketika
+  const finals = new WeakMap();                       // teks asli + putaran terakhir (diputar ulang di tengah acakan: teks asli tetap benar)
   L.scramble = (el, delay = 0, dur = 0.9) => {
     if (!el) return;
-    const final = el.textContent;
+    const rec = finals.get(el) || { text: el.textContent, n: 0 }, final = rec.text, n = ++rec.n; finals.set(el, rec);
     const idx = [...final].map((ch, i) => /\d/.test(ch) ? i : -1).filter(i => i >= 0);
     setTimeout(() => {
       const t0 = performance.now(); let last = 0;
       (function tick(now) {
+        if (n !== rec.n) return;
         const t = Math.min(1, (now - t0) / (dur * 1000));
         if (now - last > 45 || t === 1) {
           last = now; const chars = [...final];
@@ -402,9 +475,10 @@ const handwriting = (el, cls, times) => {
 const RC = {
   lift: 92, spreadLeft: 172, spreadRight: 177, driftLeft: 0.29, driftRight: 0.1,
   hoverIn: 0.5, hoverOut: 0.45,
-  easeIn: 'cubic-bezier(.25, .8, .25, 1)', easeOut: 'cubic-bezier(.45, 0, .25, 1)',
-  enterDur: 1.1, enterStagger: 0.1
+  easeIn: 'cubic-bezier(.25, .8, .25, 1)', easeOut: 'cubic-bezier(.45, 0, .25, 1)'
 };
+// kartu masuk: jarak antar kartu dari CFG, lama gerak tiap kartu = sisa dari total (5 kartu)
+const cardPlan = () => { const c = CFG.kartu, dur = Math.max(0.3, c.total - 4 * c.jarak), end = dur + 4 * c.jarak; return { dur, end, lock: Math.max(0.3, end - c.awal) }; };
 
 /* Podium section: 3 fase berurutan
    1) roda 320px berputar -> mengecil; garis gradient memanjang dari roda ke kiri/kanan + bendera & negara muncul
@@ -432,16 +506,10 @@ const RC = {
   setupHover();
   if (REDUCED) return;
 
-  // feedback 24/12: total durasi fase 1 (roda → garis → negara) & fase 2 (mobil, RACE/PODIUM, Latest Races), detik.
-  // Semua waktu di dalam fase ditulis dalam tempo asli video, lalu dikali --tk supaya totalnya tepat sebesar ini.
-  // Fase 3 (5 kartu, total 1,5 detik): RC enterDur + 4 × enterStagger
-  const PHASE1 = 2.5, PHASE2 = 1.2;
-
   // ---------- Fase 1: roda ----------
   // PNG 308x308: ban ada di x 68-239, y 46-218 -> poros (153.5, 132); sisanya bayangan bawaan (dipotong lewat CSS)
   const origin = `${(153.5 / 308 * 100).toFixed(2)}% ${(132 / 308 * 100).toFixed(2)}%`;
   const TIRE_RATIO = 172 / 308;                        // diameter ban yang terlihat / lebar PNG
-  const WHEEL_END = 1.56, LINE_DUR = 0.7;             // detik: roda selesai, garis memanjang (video)
   const tcs = getComputedStyle(tire);
   const wheel = document.createElement('div');         // pembungkus: skala; gambar ban: rotasi di porosnya
   wheel.className = 'pi-wheel-wrap pi-wheel';
@@ -456,10 +524,22 @@ const RC = {
     .map(q => row.querySelector(q)).filter(Boolean);
   const car = document.querySelector('.frame-2095586473');
   const latest = car && car.querySelector('.latest-races');
-  const raceTxt = car && [splitLetters(car.querySelector('.race'), car.querySelector('.race'), 0, false),
-    splitLetters(car.querySelector('.podium'), car.querySelector('.podium'), 0, true)].filter(Boolean);
+  const splitRace = () => car ? [['.race', false], ['.podium', true]].map(([q, r]) => splitLetters(car.querySelector(q), car.querySelector(q), 0, r, CFG.podium2.jarak)).filter(Boolean) : [];
+  let raceTxt = splitRace();
   if (car) car.classList.add('car-ready');
   if (latest) buildLatestRaces(latest);
+  const plan2 = () => {
+    const c = CFG.podium2, lr = latest ? [...latest.querySelectorAll('.lr-line')].map(l => [c.tulisan + parseFloat(l.style.getPropertyValue('--lr-off')), parseFloat(l.style.getPropertyValue('--lr-dur'))]) : [];
+    const p = fit(c.total, 0, [[c.teks + 5 * c.jarak, c.huruf], [c.mobil, 0], ...lr]); p.lock = Math.max(0.3, p.end - c.awal); return p;
+  };
+  INFO.podium1 = () => ({ end: CFG.podium1.total, lock: CFG.podium1.total });
+  INFO.podium2 = plan2; INFO.kartu = cardPlan;
+  cssVars(() => {
+    const a = CFG.podium1, b = CFG.podium2, k = CFG.kartu;
+    setVars(row, { '--wd': a.roda + 's', '--pj': a.jarak + 's', '--idle': a.putar + 's' });
+    setVars(car, { '--cd': b.mobil + 's', '--lt': b.teks + 's', '--ld': b.huruf + 's', '--ez': EASES[b.ease] });
+    setVars(deck, { '--rcd': cardPlan().dur + 's', '--rcs': k.jarak + 's', '--ez': EASES[k.ease] });
+  });
   row.classList.add('pi-ready');
   if (line) line.classList.add('pi-line');
   items.forEach(i => {
@@ -482,7 +562,7 @@ const RC = {
 
   function setupPhase1(scrollAhead = 0) {          // scrollAhead: sisa scroll otomatis yang sedang berjalan
     const rr = row.getBoundingClientRect(), W = row.offsetWidth;
-    const cx = placeLine();
+    const cx = placeLine(), { total: PHASE1, roda: WHEEL_END, garis: LINE_DUR, jarak } = CFG.podium1;
     wheel.style.setProperty('--ws', (320 / (wheel.offsetWidth * TIRE_RATIO)).toFixed(3));
     // roda masuk dari bawah layar, berputar besar di tengah layar, lalu mengecil sambil naik ke garis
     const wr = wheel.getBoundingClientRect(), wc = wr.top + wr.height * (132 / 308) - scrollAhead;
@@ -494,7 +574,7 @@ const RC = {
       const side = x < cx ? cx : W - cx;
       i.style.setProperty('--d', (WHEEL_END + Math.abs(x - cx) / side * LINE_DUR).toFixed(3) + 's');
     });
-    const raw = Math.max(WHEEL_END + LINE_DUR, ...items.map(i => parseFloat(i.style.getPropertyValue('--d')) + 1.12));   // bendera + 3 teks bertahap
+    const raw = Math.max(WHEEL_END + LINE_DUR, ...items.map(i => parseFloat(i.style.getPropertyValue('--d')) + 0.92 + 2 * jarak));   // bendera + 3 teks bertahap
     row.style.setProperty('--tk', (PHASE1 / raw).toFixed(4));
     return PHASE1;
   }
@@ -572,41 +652,50 @@ const RC = {
     });
   }
 
-  (async () => {
-    // Fase 1: roda -> garis -> bendera & negara (dipicu saat user scroll sampai baris race)
-    // dipicu begitu section podium masuk layar (tidak perlu melewati area hitam kosong dulu)
-    await whenReached(section, () => innerHeight * 0.9);
-    // roda langsung jalan bersamaan dengan scroll otomatis ke posisi section (100px dari atas layar)
-    const p1 = setupPhase1(targetY(section, 100, 0, true) - scrollY);
+  const ahead = () => targetY(section, 100, 0, true) - scrollY;
+  let rt = 0;
+  // Fase 1: roda -> garis -> bendera & negara. Roda langsung jalan bersamaan dengan scroll otomatis ke posisi section (100px dari atas layar)
+  async function phase1() {
+    const p1 = setupPhase1(ahead());
     row.classList.add('pi-play');
     await Promise.all([focusAndLock(section, 100, 0, true, true), wait(p1)]);
-
-    // Fase 2: mobil, RACE/PODIUM, Latest Races (langsung setelah fase 1, seperti video; scroll tetap terkunci)
-    if (car) {
-      await focusAndLock(section, 100, 0, true);       // posisi sama dengan fase 1 (tidak bergeser)
-      raceTxt.forEach(s => s.measure());                // ukur ulang lebar teks (font sudah ter-load)
-      // gradient teks (background-clip: text) tidak menembus huruf inline-block → tiap huruf membawa potongan gradient-nya
-      ['.race', '.podium'].forEach(q => { const t = car.querySelector(q); if (!t) return; t.style.setProperty('--bw', t.offsetWidth + 'px');
-        t.querySelectorAll('.hl-ch').forEach(s => s.style.setProperty('--bx', -s.offsetLeft + 'px')); });
-      const LETTERS = 0.55 + 1.1 + 0.3;                 // huruf terakhir PODIUM selesai
-      const raw = Math.max(LETTERS, latest ? 1.2 + (+latest.dataset.dur || 0) + 0.3 : 0), tk = PHASE2 / raw;
-      car.style.setProperty('--tk', tk.toFixed(4));
-      car.style.setProperty('--car-d', '0s'); car.classList.add('car-play');
-      setTimeout(() => raceTxt.forEach(s => s.restore()), (0.85 * tk + 1.1) * 1000 + 100);
-      if (latest) { latest.style.setProperty('--lr-d', '1.2s'); latest.classList.add('lr-play'); }
-      await wait(PHASE2);
-    }
+  }
+  // Fase 2: mobil, RACE/PODIUM, Latest Races (langsung setelah fase 1, seperti video; scroll tetap terkunci)
+  async function phase2() {
+    if (!car) return;
+    await focusAndLock(section, 100, 0, true);         // posisi sama dengan fase 1 (tidak bergeser)
+    raceTxt.forEach(s => s.measure());                  // ukur ulang lebar teks (font sudah ter-load)
+    // gradient teks (background-clip: text) tidak menembus huruf inline-block → tiap huruf membawa potongan gradient-nya
+    ['.race', '.podium'].forEach(q => { const t = car.querySelector(q); if (!t) return; t.style.setProperty('--bw', t.offsetWidth + 'px');
+      t.querySelectorAll('.hl-ch').forEach(s => s.style.setProperty('--bx', -s.offsetLeft + 'px')); });
+    const c = CFG.podium2, p = plan2();
+    car.style.setProperty('--tk', p.tk.toFixed(4));
+    car.style.setProperty('--car-d', '0s'); car.classList.add('car-play');
+    clearTimeout(rt); rt = setTimeout(() => raceTxt.forEach(s => s.restore()), ((c.teks + 5 * c.jarak) * p.tk + c.huruf) * 1000 + 100);
+    if (latest) { latest.style.setProperty('--lr-d', c.tulisan + 's'); latest.classList.add('lr-play'); }
+    await wait(p.lock);
+  }
+  // Fase 3: kartu race masuk dari kanan, lalu hover aktif
+  async function phase3() {
+    const p = cardPlan(); setVars(deck, { '--rcd': p.dur + 's' });
+    deck.classList.add('rc-play');                      // feedback: tanpa jeda – kartu langsung masuk begitu user scroll
+    await Promise.all([focusAndLock(cards[0], 122, 0, true), wait(p.lock)]);   // bagian atas kartu ~158px dari atas layar
     unlock();
+    await wait(p.end - p.lock);
+    deck.classList.add('rc-live');
+  }
+  const carReset = () => snap(car, () => { if (!car) return; clearTimeout(rt); car.classList.remove('car-play'); if (latest) latest.classList.remove('lr-play'); raceTxt.forEach(s => s.restore()); raceTxt = splitRace(); });
+  const secY = () => targetY(section, 100, 0, true);
+  PLAY.podium1 = { y: secY, from: 0.6, reset() { carReset(); row.classList.remove('pi-play'); void row.offsetWidth; }, async run() { await phase1(); await phase2(); unlock(); } };
+  PLAY.podium2 = { y: secY, reset: carReset, async run() { await phase2(); unlock(); } };
+  if (deck && cards.length) PLAY.kartu = { y: () => targetY(cards[0], 122, 0, true), from: 0.3, reset() { deck.classList.remove('rc-play', 'rc-live'); void deck.offsetWidth; }, run: phase3 };
 
-    // Fase 3: kartu race masuk dari kanan, lalu hover aktif (dipicu scroll berikutnya)
-    if (deck && cards.length) {
-      await waitScrollDown();
-      deck.classList.add('rc-play');                    // feedback: tanpa jeda – kartu langsung masuk begitu user scroll
-      await Promise.all([focusAndLock(cards[0], 122, 0, true),   // bagian atas kartu ~158px dari atas layar
-        wait((cards.length - 1) * RC.enterStagger + RC.enterDur)]);
-      deck.classList.add('rc-live');
-      unlock();
-    }
+  (async () => {
+    // dipicu begitu section podium masuk layar (tidak perlu melewati area hitam kosong dulu)
+    await whenReached(section, () => innerHeight * 0.9);
+    await phase1(); await phase2();
+    unlock();
+    if (deck && cards.length) { await waitScrollDown(); await phase3(); }   // kartu dipicu scroll berikutnya
   })();
 
   // ---------- Hover kartu (sesuai video) ----------
@@ -772,14 +861,14 @@ const RC = {
    sambil menghitung mundur cepat dari angka lebih besar (±+25 hari / +20 jam) lalu melambat sampai nilai asli; setelah itu live */
 const countdown = (() => {
   const els = [...document.querySelectorAll('.nr-count')];
-  if (!els.length) return () => {};
+  if (!els.length) return Object.assign(() => {}, { hide() {} });
   const target = Date.now() + ((30 * 24 + 23) * 3600 + 59 * 60 + 59) * 1000;   // 30 hari 23 jam dari saat halaman dibuka
   const parts = () => {
     const ms = Math.max(0, target - Date.now());
     return { DAYS: Math.floor(ms / 864e5), HRS: Math.floor(ms / 36e5) % 24 };
   };
   const EXTRA = { DAYS: 25, HRS: 20 };                // angka awal = nilai asli + EXTRA (video: 55→30, 43→23)
-  const DUR = 800;                                    // ms (video: 55 → 30 dalam ±0.8s)
+  let live = 0, gen = 0;
   const pad = v => String(v).padStart(2, '0');
   els.forEach(el => {
     el.innerHTML = `<span class="cd-num">00</span><span class="cd-unit">${el.dataset.unit}</span>`;
@@ -794,22 +883,25 @@ const countdown = (() => {
       el.setAttribute('aria-label', `${v[u]} ${u.toLowerCase()}`);
     });
   }
-  function play(k = 1) {                             // k: pengali tempo (urutan Next Races)
+  function play() {
+    const DUR = CFG.next.angka * 1000, id = ++gen; clearInterval(live);   // video: 55 → 30 dalam ±0.8s
     const end = parts();
     if (REDUCED) { set(end); els.forEach(el => el.style.opacity = '1'); return; }
     const t0 = performance.now();
     const ease = t => 1 - Math.pow(1 - t, 3);         // cepat di awal, melambat di akhir
     (function step(now) {
-      const t = Math.min(1, (now - t0) / (DUR * k)), e = ease(t);
+      if (id !== gen) return;
+      const t = Math.min(1, (now - t0) / DUR), e = ease(t);
       const v = {};
       for (const u in end) v[u] = Math.round(end[u] + EXTRA[u] * (1 - e));
       set(v);
-      const f = ease(Math.min(1, (now - t0) / (350 * k)));   // video: redup (±25%) → putih penuh dalam ±0.35s, hitungan tetap jalan
+      const f = ease(Math.min(1, (now - t0) / 350));   // video: redup (±25%) → putih penuh dalam ±0.35s, hitungan tetap jalan
       els.forEach(el => el.style.opacity = (0.25 + 0.75 * f).toFixed(3));
       if (t < 1) requestAnimationFrame(step);
-      else { set(parts()); setInterval(() => set(parts()), 1000); }   // live
+      else { set(parts()); live = setInterval(() => set(parts()), 1000); }   // live
     })(t0);
   }
+  play.hide = () => { gen++; clearInterval(live); els.forEach(el => el.style.opacity = '0'); };
   return play;                                       // dipanggil oleh urutan section Next Races
 })();
 
@@ -869,7 +961,7 @@ const countdown = (() => {
   function onScroll() {
     const y = scrollY, dy = y - lastY;
     if (nav.classList.contains('menu-open')) { lastY = y; return; }
-    if (y <= heroEnd() && heroP() < 0.3) nav.classList.remove('is-hidden', 'nav-gone');   // awal hero: selalu tampil
+    if (y <= heroEnd() && heroP() < CFG.hero.hilang) nav.classList.remove('is-hidden', 'nav-gone');   // awal hero: selalu tampil
     else if (y <= heroEnd()) { if (dy > 4) nav.classList.add('nav-gone'); else if (dy < -4) nav.classList.remove('nav-gone', 'is-hidden'); }
     else if (dy > 4 || aeroPinned()) nav.classList.add('is-hidden');   // scroll ke bawah: sembunyi
     else if (dy < -4) nav.classList.remove('is-hidden', 'nav-gone');   // scroll ke atas: muncul
@@ -943,7 +1035,7 @@ const countdown = (() => {
 
     // feedback 4/12: SILVER, ARROWS & Closest Races dissolve begitu sequence mencapai 30% (muncul lagi di bawah 30%);
     // setelah dilipat: muncul saat lebih dari separuh hero terlihat
-    const gone = folded && armed ? fade < 0.5 : p >= 0.3;
+    const gone = folded && armed ? fade < 0.5 : p >= CFG.hero.hilang;
     if (movers.gone !== gone) { movers.gone = gone; movers.forEach(el => el.classList.toggle('hero-gone', gone)); }
   }
 
@@ -961,6 +1053,8 @@ const countdown = (() => {
     if (L.shift && scrollY !== y0) L.shift(scrollY - y0);
   }
 
+  // putar ulang (panel): pin hero dibuka lagi, sequence mulai dari awal
+  HERO.unfold = () => { pin.classList.remove('hero-done'); folded = armed = heroDone = false; scrollTo(0, 0); update(true); };
   onFrame.add(() => { fold(); update(); });
   addEventListener('resize', () => { sizeCanvas(); update(true); });
   F.want(0, 1); F.load(); update(true);
@@ -993,25 +1087,34 @@ const countdown = (() => {
   const FRAME_H = 1600, SHIFT_FROM = 330, SHIFT_TO = -360, HELMET_W = 920;
   let cur = 0;
   // teks kiri & kanan: begitu helmet utuh (p = 0.4) scroll ditahan, teks masuk ke posisinya dulu, baru bisa lanjut scroll
-  const ENTER_P = 0.4, ENTER_DUR = 1100;
-  let textIn = 0, played = false, entering = false, seen = false;
+  const ENTER_P = 0.4;
+  cssVars(() => setVars(sec, { '--layar': CFG.statement.layar }));
+  const plan = () => { const c = CFG.statement, dur = Math.max(0.3, c.total - c.tahan), end = c.tahan + dur; return { dur, end, lock: Math.max(c.tahan, end - c.awal) }; };
+  INFO.statement = plan;
+  let textIn = 0, played = false, entering = false, seen = false, gen = 0;
   const vDone = [false, false];
   async function enterText() {
     if (L.ff) { cur = ENTER_P; textIn = 1; played = seen = true; render(cur); return; }
     entering = true;
+    const p = plan(), id = ++gen;
     // feedback 3/12 (freeze): selama teks masuk scroll dikunci ±1,5 dtk; scroll ke ATAS (kunci bersama) membatalkan kunci
     // seketika dan teks langsung utuh, supaya user bisa kembali ke section di atas tanpa tertahan
     let abort = false;
     const offUp = L.onUp(() => { abort = true; });
-    await L.to(scrollY, 350, sec);                      // audit 24/12: ditahan di posisi user, tidak ditarik balik ke 0.4
+    await L.to(scrollY, CFG.statement.tahan * 1000, sec);                      // audit 24/12: ditahan di posisi user, tidak ditarik balik ke 0.4
     const t0 = performance.now();
     await new Promise(res => (function anim(now) {
-      textIn = abort ? 1 : inOut(Math.min(1, (now - t0) / ENTER_DUR)); render(cur);
+      if (id !== gen) return res();
+      const t = (now - t0) / 1000;
+      if (!abort && t >= p.lock - CFG.statement.tahan) L.release(sec);   // scroll dibuka sedikit sebelum teks berhenti
+      if (L.owner !== sec) cur = progress();
+      textIn = abort ? 1 : inOut(Math.min(1, t / p.dur)); render(cur);
       if (textIn < 1) requestAnimationFrame(anim); else res();
     })(t0));
-    offUp();
+    offUp(); if (id !== gen) return;
     played = seen = true; entering = false;
     if (!abort) L.release(sec);
+    onScroll();
   }
   function render(p) {
     const vh = stage.clientHeight;
@@ -1028,9 +1131,9 @@ const countdown = (() => {
     const frameTop = vh / 2 - FRAME_H / 2 + shift;
     const lTop = frameTop + FRAME_H / 2 - left.offsetHeight / 2;          // Figma: teks kiri di tengah vertikal frame
     const rTop = frameTop + 1448 - right.offsetHeight;                     // Figma: teks kanan rata bawah di y 1448
-    const blur = (8 * (1 - inT)).toFixed(2);
-    left.style.transform = `translate3d(${(-90 * (1 - inT)).toFixed(1)}px, ${lTop.toFixed(1)}px, 0)`;
-    right.style.transform = `translate3d(${(90 * (1 - inT)).toFixed(1)}px, ${rTop.toFixed(1)}px, 0)`;
+    const { blur: BL, jarak: DX } = CFG.statement, blur = (BL * (1 - inT)).toFixed(2);
+    left.style.transform = `translate3d(${(-DX * (1 - inT)).toFixed(1)}px, ${lTop.toFixed(1)}px, 0)`;
+    right.style.transform = `translate3d(${(DX * (1 - inT)).toFixed(1)}px, ${rTop.toFixed(1)}px, 0)`;
     left.style.opacity = right.style.opacity = inT.toFixed(3);
     left.style.filter = right.style.filter = +blur > 0.05 ? `blur(${blur}px)` : 'none';
     // 4) "Vision & Misson" ditulis kiri → kanan, baris demi baris
@@ -1076,6 +1179,11 @@ const countdown = (() => {
     [v1, v2].forEach(el => { el.style.clipPath = 'none'; el.classList.add('is-done'); });
     return;
   }
+  PLAY.statement = {                                   // mulai tepat di titik helmet utuh: teks langsung masuk
+    y: () => sec.getBoundingClientRect().top + scrollY + (sec.getBoundingClientRect().height - innerHeight) * (ENTER_P + 0.01),
+    reset() { gen++; entering = true; played = seen = false; textIn = 0; vDone.fill(false); want = lastFrame = -1; F.load(); cur = ENTER_P; render(cur); },
+    async run() { entering = false; cur = progress(); await enterText(); },
+  };
   alignCanvas();
   onFrame.add(onScroll);
   addEventListener('resize', () => { alignCanvas(); onScroll(); });
@@ -1105,12 +1213,13 @@ const countdown = (() => {
   };
   prep(); addEventListener('load', prep); addEventListener('resize', prep);
   // entrance: ikut urutan & jeda kartu masuk
+  let inn = false;
   const mo = new MutationObserver(() => {
-    if (!deck.classList.contains('rc-play')) return;
-    mo.disconnect();
+    const on = deck.classList.contains('rc-play'); if (on === inn) return;
+    inn = on; if (!on) return;
     const order = ['.frame-2095586505', '.frame-2095586506', '.frame-2095586507', '.frame-2095586508', '.frame-2095586509'];
     // feedback: garis tiap kartu selesai tepat saat kartunya selesai menumpuk (mulai & durasi = entrance kartu)
-    order.forEach((sel, i) => { const svg = deck.querySelector(sel + ' .track-line'); if (svg) draw(svg, i * RC.enterStagger, RC.enterDur); });
+    order.forEach((sel, i) => { const svg = deck.querySelector(sel + ' .track-line'); if (svg) draw(svg, i * CFG.kartu.jarak, cardPlan().dur); });
   });
   mo.observe(deck, { attributes: true, attributeFilter: ['class'] });
   // hover: kartu yang jadi aktif menggambar ulang lintasannya
@@ -1138,8 +1247,8 @@ const countdown = (() => {
   if (hand) {
     const lines = linesOf(hand);
     hand.setAttribute('aria-label', lines.join(' '));
-    const HW = [[0.5, 0.65], [1.2, 0.45]];          // video: "CLOSEST" mulai +0.5s (0.65s), "RACE" mulai +1.2s (0.45s)
-    hand.innerHTML = lines.map((t, i) => { const [d, du] = HW[i] || [1.2 + i * 0.5, 0.45]; return `<span class="cr-hand" aria-hidden="true" style="--hdl:${d}s;--hd:${du}s">${t}</span>`; }).join('<br>');
+    const HW = [[0, 0.65], [0.7, 0.45]];            // ditambah CFG.next.tulisan. video: "CLOSEST" mulai +0.5s (0.65s), "RACE" mulai +1.2s (0.45s)
+    hand.innerHTML = lines.map((t, i) => { const [d, du] = HW[i] || [1.2 + i * 0.5, 0.45]; return `<span class="cr-hand" aria-hidden="true" style="--hdl:calc(var(--ht, .5s) + ${d}s);--hd:${du}s">${t}</span>`; }).join('<br>');
   }
   // parallax saat keluar section (aktif setelah semua animasi selesai): countdown & tekstur bergerak lebih lambat
   // feedback 4/12 (freeze statement → countdown): dihitung sekali per frame (bukan tiap event scroll) dan hanya saat
@@ -1159,25 +1268,27 @@ const countdown = (() => {
   if (REDUCED || sec.getBoundingClientRect().top < innerHeight * 0.6) { finish(); return; }
   sec.classList.add('nr-ready');
   // tanpa pin: animasi jalan begitu section terlihat (kartu membesar → countdown → konten), scroll tetap bebas
-  // feedback 24/12: total 2,5 detik. Waktu di bawah ditulis dalam tempo asli video (3,9 detik), lalu dikali tk (CSS: --tk)
-  const TOTAL = 2.5, tk = TOTAL / 3.9;
-  sec.style.setProperty('--tk', tk.toFixed(4));
-  const wait = t => new Promise(r => setTimeout(r, t * tk * 1000));
-  const io = new IntersectionObserver(async es => {
-    if (!es.some(e => e.isIntersecting)) return;
-    io.disconnect();
-    sec.classList.add('nr-s1');                        // kartu membesar
-    await wait(1.15);
-    countdown();                                       // countdown hitung mundur (±0.8s)
-    await wait(1.1);
-    sec.classList.add('nr-s2');                        // label, JEDDAH, Length/Distance, tulisan tangan
-    // angka Length & Distance di-scramble saat muncul: tiap digit acak lalu terkunci berurutan kiri → kanan
-    L.scramble(sec.querySelector('.node-152662'), 0.2 * tk, 0.9 * tk);
-    L.scramble(sec.querySelector('.node-152667'), 0.4 * tk, 0.9 * tk);
-    await wait(1.65);
-    sec.classList.add('nr-done');
-    onFrame.add(parallax); parallax();
-  }, { threshold: 0.55 });
+  // waktu mulai = CFG.next dalam tempo asli video, dikali tk (CSS: --tk) supaya elemen terakhir selesai tepat di total
+  const plan = () => { const c = CFG.next, g = c.gerak; return fit(c.total, 0, [[0, c.besar], [c.hitung, c.angka], [c.teks + 0.4, 0.5 * g], [c.teks + 1.3, 0], [c.teks + c.tulisan, 0.65 * g], [c.teks + c.tulisan + 0.7, 0.45 * g]]); };
+  INFO.next = plan;
+  cssVars(() => { const c = CFG.next; setVars(sec, { '--tk': plan().tk.toFixed(4), '--grow': c.besar + 's', '--ht': c.tulisan + 's', '--fs': c.gerak }); });
+  let gen = 0;
+  async function run() {
+    const id = ++gen, c = CFG.next, { tk, end } = plan();
+    await timeline([
+      [0, () => sec.classList.add('nr-s1')],           // kartu membesar
+      [c.hitung, () => countdown()],                   // countdown hitung mundur
+      [c.teks, () => {
+        sec.classList.add('nr-s2');                    // label, JEDDAH, Length/Distance, tulisan tangan
+        // angka Length & Distance di-scramble saat muncul: tiap digit acak lalu terkunci berurutan kiri → kanan
+        L.scramble(sec.querySelector('.node-152662'), 0.2 * tk, 0.9 * tk);
+        L.scramble(sec.querySelector('.node-152667'), 0.4 * tk, 0.9 * tk);
+      }],
+      [end / tk, () => { sec.classList.add('nr-done'); onFrame.add(parallax); parallax(); }],
+    ], tk, () => id === gen, sleep);
+  }
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); run(); } }, { threshold: 0.55 });
+  PLAY.next = { y: () => sec.getBoundingClientRect().top + scrollY, reset() { gen++; io.disconnect(); onFrame.off(parallax); countdown.hide(); snap(sec, () => sec.classList.remove('nr-s1', 'nr-s2', 'nr-done')); }, run };
   io.observe(sec);
 })();
 
@@ -1259,23 +1370,26 @@ const countdown = (() => {
   let lit = null, spinRaf = 0;
   function spin(now) {
     if (!lit) { spinRaf = 0; return; }
-    lit.querySelectorAll('.hl-spot').forEach(el => el.style.setProperty('--hl-a', ((now / 4500 * 360) % 360).toFixed(1) + 'deg'));
+    lit.querySelectorAll('.hl-spot').forEach(el => el.style.setProperty('--hl-a', ((now / (CFG.anatomy.putar * 1000) * 360) % 360).toFixed(1) + 'deg'));
     spinRaf = requestAnimationFrame(spin);
   }
   function playCallout(c) {                            // timing dari video
     if (lit && lit !== c.hlEl) lit.classList.remove('an-hl');          // highlight sebelumnya padam
     if (c.hlEl) { replay(c.hlEl, 'an-hl'); lit = c.hlEl; }
     if (lit && !spinRaf) spinRaf = requestAnimationFrame(spin);
-    show(c.car, 0); show(c.line, 0.05); show(c.end, 0.42);
-    show(c.box, 0.45); show(c.num, 0.5); show(c.text, 0.6); show(c.illu, 0.85);
+    const t = CFG.anatomy;
+    show(c.car, 0); show(c.line, t.garis); show(c.end, t.garis + 0.37 * t.gerak);
+    show(c.box, t.kotak); show(c.num, t.kotak + 0.05); show(c.text, t.teks); show(c.illu, t.gambar);
   }
   const hideCallout = c => ['car', 'line', 'end', 'box', 'num', 'text', 'illu'].forEach(k => { if (!c[k]) return; clearTimeout(timers.get(c[k])); timers.delete(c[k]); c[k].classList.remove('an-show'); });
+  cssVars(() => { const c = CFG.anatomy; setVars(sec, { '--card': c.mobil + 's', '--fs': c.gerak, '--ez': EASES[c.ease] }); });
+  INFO.anatomy = () => { const c = CFG.anatomy; return { end: c.mobil + Math.max(c.gambar + 0.8 + 1.3 * c.gerak, c.teks + 0.7 * c.gerak) }; };
   const finish = () => { writeTitle(); sec.classList.add('an-ready', 'an-car'); C.forEach(c => Object.entries(c).forEach(([k, e]) => e && e.classList && k !== 'hlEl' && e.classList.add('an-show'))); };
   if (REDUCED || sec.getBoundingClientRect().top < innerHeight * 0.6) { finish(); return; }
   sec.classList.add('an-ready');
   // feedback 24/12: tanpa step per scroll & tanpa kunci. Callout yang kotaknya paling dekat ke tengah layar aktif (satu
   // sekaligus), dua arah; di luar section semuanya padam (dan sorotan berhenti berputar)
-  let idx = -1, intro = false, ready = false;
+  let idx = -1, intro = false, ready = false, it = 0;
   const offAll = () => { if (lit) lit.classList.remove('an-hl'); lit = null; };
   const activate = i => {
     if (i === idx) return;
@@ -1287,7 +1401,7 @@ const countdown = (() => {
     if (!intro) {                                      // pertama kali: judul ditulis, mobil naik; callout setelah mobil sampai
       if (r.top > vh * 0.6) return;
       intro = true; writeTitle(); sec.classList.add('an-car');
-      setTimeout(() => { ready = true; update(); }, L.ff ? 0 : 1300);
+      it = setTimeout(() => { ready = true; update(); }, L.ff ? 0 : CFG.anatomy.mobil * 1000);
     }
     if (!ready) return;
     if (r.top > vh * 0.35 || r.bottom < vh * 0.15) return activate(-1);
@@ -1295,6 +1409,11 @@ const countdown = (() => {
     const near = dist.indexOf(Math.min(...dist));
     if (idx < 0 || dist[idx] - dist[near] > vh * 0.08) activate(near);   // selisih kecil: tidak bolak-balik di perbatasan
   }
+  PLAY.anatomy = {
+    y: () => sec.getBoundingClientRect().top + scrollY,
+    reset() { clearTimeout(it); activate(-1); intro = true; ready = false; snap(sec, () => { sec.classList.remove('an-car'); sec.querySelectorAll('.an-hand').forEach(h => h.classList.remove('an-show')); }); },
+    async run() { intro = false; update(); await sleep(INFO.anatomy().end); },
+  };
   onFrame.add(update); addEventListener('resize', update);
   update();
 })();
@@ -1321,17 +1440,24 @@ const countdown = (() => {
   [gPts, kPts].forEach(e => e && e.classList.add('tl-p', 'tl-blur'));            // video: poin muncul dari blur sambil scramble
   [gSign, kSign].forEach(e => e && e.classList.add('tl-sign'));
   const at = (el, d, extra) => { if (!el) return; el.style.setProperty('--d', d + 's'); if (extra) el.style.setProperty('--sd', extra + 's'); el.classList.add('tl-show'); };
-  // feedback 24/12: total 2,8 detik = luncuran ke section (SLIDE) + isi. Waktu isi di bawah ditulis dalam tempo asli
+  // waktu isi di bawah ditulis dalam tempo asli
   // video (3,6 detik), lalu dikali tk (CSS: --tk)
-  const TOTAL = 2.8, SLIDE = 0.7, tk = (TOTAL - SLIDE) / 3.6;
-  sec.style.setProperty('--tk', tk.toFixed(4));
+  const plan = () => {
+    const c = CFG.teams, g = c.gerak, k = c.pembalap, j = c.selisih;
+    const p = fit(c.total, c.geser, [[0.15, 0.8 * g], [0.65, 0.3 * g], [k + c.ttd, 0.6 * g], [k + 1.35, 0.8 * g], [k + c.ttd + 0.55, 0.65 * g], [k + 1.9 + j, 0.8 * g], [k + 1.9 + j, 0]]);
+    p.lock = Math.max(c.geser + k * p.tk, p.end - c.awal); return p;
+  };
+  INFO.teams = plan;
+  let tk = 1;
+  cssVars(() => { const c = CFG.teams; tk = plan().tk; setVars(sec, { '--tk': tk.toFixed(4), '--fs': c.gerak, '--ez': EASES[c.ease] }); });
   const arrive = () => { sec.classList.add('tl-in'); at(title, 0.15); hands.forEach(h => h.classList.add('tl-show')); };
   const drivers = () => {                              // timing dari video (George dulu, lalu Kimi)
-    at(gGlass, 0); at(gPhoto, 0); at(kGlass, 0.1); at(kPhoto, 0.1);   // video (0 = scroll): kaca + foto dari blur ±0.5s
-    at(gSign, 0.8, 0.6);                               // tanda tangan George 0.8–1.4
+    const { selisih: j, ttd } = CFG.teams;
+    at(gGlass, 0); at(gPhoto, 0); at(kGlass, j); at(kPhoto, j);   // video (0 = scroll): kaca + foto dari blur ±0.5s
+    at(gSign, ttd, 0.6);                               // tanda tangan George
     at(gPts, 1.2); L.scramble(gPts && gPts.querySelector('h1'), 1.2 * tk, 0.5 * tk); at(gName, 1.35);
     at(kPts, 1.3); L.scramble(kPts && kPts.querySelector('h1'), 1.3 * tk, 0.7 * tk);
-    at(kSign, 1.35, 0.65); at(kName, 2.0);             // Kimi selesai ±2.0s
+    at(kSign, ttd + 0.55, 0.65); at(kName, 1.9 + j);             // Kimi selesai ±2.0s
   };
   // parallax setelah animasi muncul selesai: tiap lapis bergerak dengan kecepatan berbeda saat discroll
   // (latar helmet lebih lambat, judul sedikit, George lebih cepat, Kimi paling cepat); 0 = posisi terkunci
@@ -1340,7 +1466,9 @@ const countdown = (() => {
     ['.frame-2095586360', 0.32], ['.george-rusell', 0.32], ['.vector-201', 0.32], ['.frame-2095586390', 0.32],
     ['.frame-2095586359', 0.48], ['.subtract-2', 0.48], ['.frame-2095586389', 0.48]];
   PAR.forEach(([q, k]) => sec.querySelectorAll(q).forEach(e => { e.classList.add('tl-par'); e.style.setProperty('--k', k); }));
+  let parUpd = null;
   const parallax = () => {
+    if (parUpd) onFrame.off(parUpd);
     const r0 = () => -240 * ZM();                     // posisi terkunci: tepi atas section 240px (desain) di atas layar
     const upd = () => {                                // di luar layar tidak menyentuh style
       const r = sec.getBoundingClientRect();
@@ -1348,22 +1476,27 @@ const countdown = (() => {
       sec.style.setProperty('--tl-d', ((r0() - r.top)).toFixed(1));
     };
     sec.classList.add('tl-par-on'); upd();
-    onFrame.add(upd);
+    onFrame.add(parUpd = upd);
   };
   const finish = () => { sec.classList.add('tl-ready'); arrive(); drivers(); parallax(); };
   if (REDUCED) { sec.classList.add('tl-ready'); arrive(); drivers(); return; }
   if (sec.getBoundingClientRect().top < innerHeight * 0.6) { finish(); return; }
   sec.classList.add('tl-ready');
-  (async () => {
-    await L.reached(sec);
-    await L.to(sec.getBoundingClientRect().top + scrollY + 240 * ZM(), SLIDE * 1000, sec);   // masuk: section terkunci
-    arrive();                                          // video 17.0s: latar, judul, "Our Drivers"
-    await L.wait(0.9 * tk);
-    drivers();                                         // video 17.9s: langsung lanjut tanpa scroll
-    await L.wait(2.3 * tk);
-    parallax();                                        // animasi muncul selesai → parallax aktif
-    L.release(sec);
-  })();
+  let gen = 0;
+  const y = () => sec.getBoundingClientRect().top + scrollY + 240 * ZM();
+  async function run() {
+    const id = ++gen, c = CFG.teams, p = plan();
+    await L.to(y(), c.geser * 1000, sec);              // masuk: section terkunci
+    if (id !== gen) return;
+    await timeline([
+      [0, arrive],                                     // video 17.0s: latar, judul, "Our Drivers"
+      [c.pembalap, drivers],                           // video 17.9s: langsung lanjut tanpa scroll
+      [(p.lock - p.base) / p.tk, () => { parallax(); L.release(sec); }],   // parallax aktif begitu scroll dibuka
+    ], p.tk, () => id === gen, L.wait);
+  }
+  PLAY.teams = { y, from: 0.5, run, reset() { gen++; if (parUpd) onFrame.off(parUpd);
+    snap(sec, () => { sec.classList.add('tl-ready'); sec.classList.remove('tl-in', 'tl-par-on'); sec.querySelectorAll('.tl-show').forEach(e => e.classList.remove('tl-show')); }); } };
+  L.reached(sec).then(run);
 })();
 
 /* ===== Section sticky dengan n langkah yang mengikuti posisi scroll (Steering 5 fitur, Aero 5 nilai) =====
@@ -1382,6 +1515,8 @@ const stickySteps = ({ sec, n, get, set, enterAt, intro, skip, cancel }) => {
       L.to(S.top() + travel() * (k + 0.5) / n, 600).then(ok => { if (ok) L.release(); });
     },
     start: () => addEventListener('scroll', onScroll, { passive: true }),
+    replay() { removeEventListener('scroll', onScroll); ready = false; return run(); },
+    hold() { started = true; ready = false; },         // selama direset (panel): posisi scroll tidak mengubah langkah
   };
   function update() {
     const t = travel(); if (!ready || t <= 10) return;
@@ -1455,9 +1590,14 @@ const stickySteps = ({ sec, n, get, set, enterAt, intro, skip, cancel }) => {
   const hint = document.createElement('div'); hint.className = 'sw-label sw-hint'; hint.textContent = 'Scroll now';
   const pct = document.createElement('div'); pct.className = 'sw-label sw-pct'; pct.textContent = '(0%)';
   sec.append(hint, pct);
-  // feedback 24/12: total intro 3 detik = geser masuk 0,5 + urutan 2,5 (tempo asli 4,85 detik dikali tk, hanya jeda antar elemen, durasi tiap gerakan tetap penuh).
-  // --tk ikut mempercepat transisi CSS, hanya selama intro
-  const TOTAL = 3, SLIDE = 0.5, tk = (TOTAL - SLIDE) / 4.85;
+  // urutan: geser → cincin → jeda 0,35 → kokpit memudar → setir berputar (S) → judul/garis/thumbnail/teks → tulisan tangan
+  const plan = () => {
+    const c = CFG.steering, g = c.gerak, S = c.cincin + 0.35 + c.kokpit;
+    const p = fit(c.total, c.geser, [[S, c.putar], [S + 0.25 + 3 * c.jarak, 0.7 * g], [S + 0.7, 0.4 * g]]);
+    p.S = S; p.lock = Math.max(c.geser + (S + 0.4) * p.tk, p.end - c.awal); return p;
+  };
+  INFO.steering = plan;
+  cssVars(() => { const c = CFG.steering; setVars(sec, { '--fs': c.gerak, '--ez': EASES[c.ease] }); setVars(sec.parentElement, { '--layar': c.layar }); });
   let cur = -1;
   function setFeature(i, first) {
     cur = i;
@@ -1490,13 +1630,14 @@ const stickySteps = ({ sec, n, get, set, enterAt, intro, skip, cancel }) => {
   setFeature(0, true); track.style.transform += ' translateX(160px)';
   // feedback 3/12: cincin kokpit bukan scroll animation lagi. Begitu user tiba, cincin terisi 0→100% sendiri selama 3 detik
   // (feedback 4/12: 2 detik; scroll tetap terkunci), lalu lanjut ke fitur steering (pinned)
-  const fillRing = () => new Promise(res => {
-    const render = p => { fg.style.strokeDashoffset = (1 - p).toFixed(4); tickEls.forEach(t => t.classList.toggle('is-on', p > 0 && +t.dataset.a <= p * 360 + 0.5)); pct.textContent = `(${Math.round(p * 100)}%)`; };
+  const renderRing = p => { fg.style.strokeDashoffset = (1 - p).toFixed(4); tickEls.forEach(t => t.classList.toggle('is-on', p > 0 && +t.dataset.a <= p * 360 + 0.5)); pct.textContent = `(${Math.round(p * 100)}%)`; };
+  const fillRing = (ms, ok) => new Promise(res => {
+    const render = renderRing;
     if (L.ff || L.up()) { render(1); return res(); }
-    const DUR = 2000 * tk, t0 = performance.now(), ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    const DUR = ms, t0 = performance.now(), ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
     hint.classList.add('is-gone');
     let up = false; const off = L.onUp(() => { up = true; });     // scroll ke atas: cincin langsung penuh
-    (function tick(now) { const t = up ? 1 : Math.min(1, (now - t0) / DUR); render(ease(t)); if (t < 1) requestAnimationFrame(tick); else { off(); res(); } })(t0);
+    (function tick(now) { if (!ok()) { off(); return res(); } const t = up ? 1 : Math.min(1, (now - t0) / DUR); render(ease(t)); if (t < 1) requestAnimationFrame(tick); else { off(); res(); } })(t0);
   });
   // cincin + label dalam bingkai 900px yang diskalakan agar muat tinggi section (layar besar: dulu terpotong atas/bawah)
   const ringWrap = document.createElement('div'); ringWrap.className = 'sw-ringwrap'; sec.appendChild(ringWrap); ringWrap.append(ring, hint, pct);
@@ -1511,31 +1652,39 @@ const stickySteps = ({ sec, n, get, set, enterAt, intro, skip, cancel }) => {
   fitRing(); addEventListener('resize', fitRing);
   // alur (video): masuk & terkunci → cincin 0→100% (3 dtk) → cincin hilang → kokpit blur & memudar (setir diam) → setir naik ke
   // tengah (ukuran sama, tanpa putar) → setir miring ke pose fitur 01 + judul/konten → kunci dilepas, fitur mengikuti posisi scroll
+  let gen = 0;
   async function playIntro() {
+    const id = ++gen, ok = () => id === gen, c = CFG.steering, p = plan(), { tk, S } = p, R = c.cincin;
     sec.style.setProperty('--tk', tk.toFixed(4));
-    await L.to(steps.top(), SLIDE * 1000, sec);                                         // masuk: terkunci, tampilan kokpit
-    await fillRing();                                          // cincin 0% → 100% (3 detik, otomatis)
-    sec.classList.add('sw-out');                               // video 2.6s: cincin & label hilang
-    await L.wait(0.35 * tk);
-    sec.classList.remove('sw-intro');                          // video 2.8–3.4s: kokpit blur + memudar
-    sec.querySelector('.sw-cockpit').style.opacity = '0';
-    wheel.style.transform = WHEEL;                             // video 2.6–4.2s: setir diam di posisi intro selama kokpit hilang
-    await L.wait(1.5 * tk);
-    wheel.style.transition = 'transform .8s cubic-bezier(.45, 0, .25, 1)';
-    wheel.style.transform = POSE[0];                           // video 4.2–4.7s: setir miring ke pose fitur 01 (ukuran tetap)
-    await L.wait(0.25 * tk);
-    setFeature(0, true);
-    ui.forEach((e, k) => setTimeout(() => e.classList.remove('sw-hidden'), k * 80 * tk));   // video 4.5s: judul, garis, thumbnail, teks
-    await L.wait(0.15 * tk);
-    hands.forEach(h => h.classList.add('is-in'));              // video 4.6s: "Steering Systems" ditulis
-    await L.wait(0.6 * tk);
-    wheel.style.transition = ''; sec.style.removeProperty('--tk');
+    await L.to(steps.top(), c.geser * 1000, sec);              // masuk: terkunci, tampilan kokpit
+    await fillRing(R * tk * 1000, ok); if (!ok()) return;      // cincin 0% → 100% (otomatis)
+    const t = S - R;                                           // dihitung sejak cincin penuh
+    await timeline([
+      [0, () => sec.classList.add('sw-out')],                  // video 2.6s: cincin & label hilang
+      [0.35, () => {
+        sec.classList.remove('sw-intro');                      // video 2.8–3.4s: kokpit blur + memudar
+        sec.querySelector('.sw-cockpit').style.opacity = '0';
+        wheel.style.transform = WHEEL;                         // video 2.6–4.2s: setir diam di posisi intro selama kokpit hilang
+      }],
+      [t, () => {
+        wheel.style.transition = `transform ${c.putar}s cubic-bezier(.45, 0, .25, 1)`;
+        wheel.style.transform = POSE[0];                       // video 4.2–4.7s: setir miring ke pose fitur 01 (ukuran tetap)
+      }],
+      [t + 0.25, () => { setFeature(0, true); ui.forEach((e, k) => setTimeout(() => { if (ok()) e.classList.remove('sw-hidden'); }, k * c.jarak * tk * 1000)); }],   // video 4.5s: judul, garis, thumbnail, teks
+      [t + 0.4, () => hands.forEach(h => h.classList.add('is-in'))],   // video 4.6s: "Steering Systems" ditulis
+      [(p.lock - p.base) / tk - R, () => { wheel.style.transition = ''; sec.style.removeProperty('--tk'); }],   // scroll dibuka
+    ], tk, ok, L.wait);
   }
   function showFeatures() {                                    // belum pernah masuk, datang dari bawah: tanpa intro
     sec.classList.add('sw-out'); sec.classList.remove('sw-intro'); sec.querySelector('.sw-cockpit').style.opacity = '0';
     hands.forEach(h => h.classList.add('is-in')); ui.forEach(e => e.classList.remove('sw-hidden'));
     setFeature(FEAT.length - 1, true);
   }
+  PLAY.steering = { y: steps.top, from: 0.5, run: steps.replay, reset() { gen++; steps.hold(); snap(sec, () => {
+    sec.classList.remove('sw-out'); sec.classList.add('sw-intro'); sec.querySelector('.sw-cockpit').style.opacity = '';
+    wheel.style.transition = wheel.style.transform = ''; hint.classList.remove('is-gone'); renderRing(0);
+    ui.forEach(e => e.classList.add('sw-hidden')); hands.forEach(h => h.classList.remove('is-in'));
+    setFeature(0, true); track.style.transform += ' translateX(160px)'; }); } };
   steps.start();
 })();
 
@@ -1625,10 +1774,11 @@ const loopSequence = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
   const shrink = () => new Promise(res => {
     if (L.ff) { setShrink(0); return res(1); }
     if (L.up()) return res(-1);
-    const SPAN = 900;                                  // jarak scroll (px delta) untuk mengecil penuh
+    const SPAN = CFG.aero.kecil;                       // jarak scroll (px delta) untuk mengecil penuh
     let pt = 0, pc = 0, raf = 0, ty = null, done = false;
     L.inter++;                                         // fase interaktif: menangani scroll ke atas sendiri
-    const finish = d => { if (done) return; done = true; L.inter--; off(); offP(); cancelAnimationFrame(raf); res(d); };
+    let demo = 0;
+    const finish = d => { if (done) return; done = true; clearInterval(demo); L.inter--; off(); offP(); cancelAnimationFrame(raf); res(d); };
     const offP = L.phase(() => { if (done) return; setShrink(0); finish(1); });   // menu melompat: selesai
     const push = dy => {
       if (dy < 0 && pt <= 0 && pc < 0.02) return finish(-1);
@@ -1656,6 +1806,7 @@ const loopSequence = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
       else if (e.key === 'End') push(SPAN); else if (e.key === 'Home') push(-SPAN);
       else if (['ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); push(-SPAN / 4); }
     };
+    if (L.demo) demo = setInterval(() => push(18), 20);   // tombol Play di panel: scroll disimulasikan (±900px per detik)
     const off = () => { removeEventListener('wheel', onWheel); removeEventListener('touchstart', onTS); removeEventListener('touchmove', onTM); removeEventListener('keydown', onKey); };
     addEventListener('wheel', onWheel, { passive: false }); addEventListener('touchstart', onTS, { passive: true });
     addEventListener('touchmove', onTM, { passive: false }); addEventListener('keydown', onKey);
@@ -1701,27 +1852,35 @@ const loopSequence = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
   if (REDUCED || sec.getBoundingClientRect().top < innerHeight * 0.6) { steps.ready(); finish(); return; }
   sec.classList.add('ae-ready');
   onFrame.add(entry); entry();
-  // feedback 24/12: total animasi otomatis 2,5 detik = geser masuk 0,45 + urutan setelah mobil mengecil 2,05 (tempo asli 3,6
-  // detik dikali tk, hanya jeda antar elemen, durasi tiap gerakan tetap penuh). --tk ikut mempercepat transisi CSS, hanya selama intro
-  const TOTAL = 2.5, SLIDE = 0.45, tk = (TOTAL - SLIDE) / 3.6;
+  // total = geser + urutan setelah mobil mengecil (lama mengecil mengikuti scroll user, di luar total)
+  const plan = () => {
+    const c = CFG.aero, g = c.gerak;
+    const p = fit(c.total, c.geser, [[c.judul, 0.7 * g], [c.tulisan + 0.4, 0.5 * g], [c.busur, 1.1 * g], [c.busur + 1, 0.25], [c.busur + 0.2 + 4 * c.jarak, 0.5], [c.angka, 0.8]]);
+    p.lock = Math.max(c.geser + Math.max(c.angka, c.busur) * p.tk, p.end - c.awal); return p;
+  };
+  INFO.aero = plan;
+  cssVars(() => { const c = CFG.aero; setVars(sec, { '--fs': c.gerak, '--ez': EASES[c.ease] }); setVars(sec.parentElement, { '--layar': c.layar }); });
+  let gen = 0;
   async function playIntro() {
+    const id = ++gen, ok = () => id === gen, c = CFG.aero, p = plan(), tk = p.tk;
     seq.restart();                                             // feedback 3/12: sequence mulai dari awal saat tiba
-    await L.to(steps.top(), SLIDE * 1000, sec);
+    await L.to(steps.top(), c.geser * 1000, sec);
     onFrame.off(entry); setShrink(1);
     if (await shrink() < 0) return false;               // scroll ke atas sebelum mengecil: keluar ke atas
+    if (!ok()) return;
     sec.style.setProperty('--tk', tk.toFixed(4)); sec.classList.add('ae-in');
-    await L.wait(0.5 * tk);
-    title.classList.add('is-in');                              // AERO-12 blur → tajam
-    await L.wait(0.5 * tk);
-    hands.forEach(h => h.classList.add('is-in'));              // "Aerodynamic Mechanism"
-    await L.wait(0.9 * tk);
-    g.classList.add('is-in');                                  // gauge tergambar
-    vals.forEach((v, k) => setTimeout(() => v.classList.add('is-in'), (200 + k * 90) * tk));
-    await L.wait(1.1 * tk);
-    vi = 0; setVal(0, true); desc.classList.add('is-in');      // 5.0G
-    await L.wait(0.6 * tk);
-    sec.style.removeProperty('--tk');
+    await timeline([
+      [c.judul, () => title.classList.add('is-in')],           // AERO-12 blur → tajam
+      [c.tulisan, () => hands.forEach(h => h.classList.add('is-in'))],   // "Aerodynamic Mechanism"
+      [c.busur, () => { g.classList.add('is-in');              // gauge tergambar
+        vals.forEach((v, k) => setTimeout(() => { if (ok()) v.classList.add('is-in'); }, (0.2 + k * c.jarak) * tk * 1000)); }],
+      [c.angka, () => { vi = 0; setVal(0, true); desc.classList.add('is-in'); }],   // 5.0G
+      [(p.lock - p.base) / tk, () => sec.style.removeProperty('--tk')],   // scroll dibuka
+    ], tk, ok, L.wait);
   }
+  PLAY.aero = { y: steps.top, from: 0.5, run: steps.replay, reset() { gen++; steps.hold(); onFrame.add(entry); setShrink(1); snap(sec, () => {
+    sec.classList.add('ae-ready'); sec.classList.remove('ae-in'); [title, desc, ...vals, g, ...hands].forEach(e => e.classList.remove('is-in'));
+    prog.style.strokeDashoffset = 180; [...tickEls, ...vals].forEach(e => e.classList.remove('is-on')); vi = 0; }); } };
   steps.start();
 })();
 
@@ -1736,7 +1895,7 @@ const loopSequence = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
     for (let k = 0; k < 2; k++) orig.forEach(ch => { const d = ch.cloneNode(true); d.setAttribute('aria-hidden', 'true'); c.appendChild(d); }); });
   // guliran tanpa batas sesuai arah munculnya: kolom kiri terus turun, kolom kanan terus naik
   if (!REDUCED) {
-    const cols = [[$('.frame-2095586622'), 1, 32], [$('.frame-2095586624'), -1, 28]].filter(c => c[0]);   // [kolom, arah, px/detik]
+    const cols = [[$('.frame-2095586622'), 1, 'kiri'], [$('.frame-2095586624'), -1, 'kanan']].filter(c => c[0]);   // [kolom, arah, kecepatan (px/detik) di CFG.driven]
     const off = cols.map(() => 0);
     // feedback 3/12: saat user scroll, kecepatan kedua kolom naik 20% lalu perlahan kembali ke kecepatan normal
     let last = 0, visible = false, raf = 0, boost = 1, act = -1e9;
@@ -1749,7 +1908,7 @@ const loopSequence = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
       boost += (goal - boost) * (1 - Math.exp(-dt / (goal > boost ? 0.25 : 1.4)));
       cols.forEach(([c, dir, v], k) => {
         const half = c.scrollHeight / 3; if (!half) return;   // satu periode = satu set logo
-        off[k] = (off[k] + v * boost * dt) % half;
+        off[k] = (off[k] + CFG.driven[v] * boost * dt) % half;
         c.style.transform = `translate3d(0, ${(dir > 0 ? off[k] - half : -off[k]).toFixed(1)}px, 0)`;
       });
       raf = requestAnimationFrame(loop);
@@ -1759,8 +1918,10 @@ const loopSequence = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
       if (visible && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); }
     }, { rootMargin: '200px 0px' }).observe(sec);
   }
-  // feedback 24/12: total 2,5 detik (tempo asli 3,55 detik dikali tk, hanya jeda antar elemen, durasi tiap gerakan tetap penuh; --tk = transisi CSS)
-  const tk = 2.5 / 3.55; sec.style.setProperty('--tk', tk.toFixed(4));
+  const plan = () => { const c = CFG.driven, g = c.gerak; return fit(c.total, 0, [[0, 0.8 * g], [c.tulisan + 0.3, 0.45 * g], [c.angka, 0.8 * g], [c.angka + 0.8, 0], [c.teks, 0.8 * g], [c.logo + 0.15, c.lamaLogo]]); };
+  INFO.driven = plan;
+  let tk = 1, ht = 0;
+  cssVars(() => { const c = CFG.driven; tk = plan().tk; setVars(sec, { '--tk': tk.toFixed(4), '--fs': c.gerak, '--ez': EASES[c.ease], '--logo': c.lamaLogo + 's' }); });
   const title = $('.driven-ecosystem'), stat = $('.frame-2095586405-3'), text = $('[class^="a-showcase-of-confidence"]'), logos = $('.frame-2095586625');
   const at = (e, d) => { if (!e) return; e.style.setProperty('--d', (d * tk).toFixed(3) + 's'); e.classList.add('is-in'); };
   [title, stat, text, logos].forEach(e => e && e.classList.add('de-p'));
@@ -1772,13 +1933,16 @@ const loopSequence = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
   }
   const hands = handwriting($('.our-partner'), 'de-hand', [[0, .3], [.3, .45]]);
   const play = () => {
-    at(title, 0); hands.forEach(h => setTimeout(() => h.classList.add('is-in'), 700 * tk));
-    at(stat, 1.4); L.scramble(stat && stat.querySelector('h1'), 1.4 * tk, 0.8 * tk); at(text, 1.6);
-    at(logos, 2.0); at($('.frame-2095586622'), 2.0); at($('.frame-2095586624'), 2.15);   // logo masuk dari atas & bawah
+    const c = CFG.driven;
+    at(title, 0); ht = setTimeout(() => hands.forEach(h => h.classList.add('is-in')), c.tulisan * tk * 1000);
+    at(stat, c.angka); L.scramble(stat && stat.querySelector('h1'), c.angka * tk, 0.8 * tk); at(text, c.teks);
+    at(logos, c.logo); at($('.frame-2095586622'), c.logo); at($('.frame-2095586624'), c.logo + 0.15);   // logo masuk dari atas & bawah
   };
   if (sec.getBoundingClientRect().top < innerHeight * 0.5) { at(title, 0); [stat, text, logos, $('.frame-2095586622'), $('.frame-2095586624')].forEach(e => at(e, 0)); hands.forEach(h => h.classList.add('is-in')); return; }
   sec.classList.add('de-ready');
   const io = new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting)) return; io.disconnect(); play(); }, { rootMargin: '0px 0px -35% 0px' });
+  PLAY.driven = { y: () => sec.getBoundingClientRect().top + scrollY, reset() { io.disconnect(); clearTimeout(ht); snap(sec, () => { sec.classList.add('de-ready'); sec.querySelectorAll('.is-in').forEach(e => e.classList.remove('is-in')); }); },
+    async run() { play(); await sleep(plan().end); } };
   io.observe(sec);
 })();
 
@@ -1792,9 +1956,16 @@ const loopSequence = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
   // video: roda berputar selama mobil masuk (frame mengikuti scroll) lalu diam di frame terakhir (ban hitam)
   const seq = loopSequence($('img[class^="magnific-generate-image-ini"]'), 'footer', 180);
   const car = seq.canvas; car.classList.add('jc-car', 'jc-seq');
-  // feedback 24/12: scroll terkunci 3,5 detik (tempo asli 5,5 detik dikali tk, hanya jeda antar elemen, durasi tiap gerakan tetap penuh; --tk = transisi CSS).
+  // urutan: geser → mobil melaju → teks mulai saat mobil hampir berhenti (konten) → tulisan tangan → form.
   // Baris link footer punya animasi sendiri setelah kunci lepas: temponya tetap (--tk 1)
-  const tk = 3.5 / 5.5; sec.style.setProperty('--tk', tk.toFixed(4));
+  const plan = () => {
+    const c = CFG.footer, g = c.gerak, K = c.geser + c.mobil * c.konten;
+    const p = fit(c.total, 0, [[c.geser + c.mobil, 0], [K + 0.2, 0.9 * g], [K + c.tulisan + 0.35, 0.55 * g], [K + c.form + 0.15, 0.9 * g]]);
+    p.lock = Math.max((c.geser + c.mobil) * p.tk, p.end - c.awal); return p;
+  };
+  INFO.footer = plan;
+  let tk = 1, ht = 0, gen = 0;
+  cssVars(() => { const c = CFG.footer; tk = plan().tk; setVars(sec, { '--tk': tk.toFixed(4), '--fs': c.gerak, '--ez': EASES[c.ease] }); });
   const push = $('.pushing'), move = $('.movement'), news = $('[class^="get-weekly-race"]'), form = $('.frame-2095586580'), foot = $('.frame-2095586634'), foot2 = $('.frame-2095586438');
   [push, move].forEach(e => e && e.classList.add('jc-p'));
   [news, form, foot, foot2].forEach(e => e && e.classList.add('jc-p', 'jc-up'));
@@ -1802,31 +1973,37 @@ const loopSequence = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
   const hands = handwriting($('.join-our-community'), 'jc-hand', [[0, .4], [.35, .55]]);
   const at = (e, d) => { if (!e) return; e.style.setProperty('--d', d + 's'); e.classList.add('is-in'); };
   let played = false;
-  const play = () => { played = true; at(push, 0); at(move, 0.2 * tk); hands.forEach(h => setTimeout(() => h.classList.add('is-in'), 550 * tk)); at(news, 1.1 * tk); at(form, 1.25 * tk); };
+  const play = () => { played = true; at(push, 0); at(move, 0.2 * tk); const c = CFG.footer; ht = setTimeout(() => hands.forEach(h => h.classList.add('is-in')), c.tulisan * tk * 1000); at(news, c.form * tk); at(form, (c.form + 0.15) * tk); };
   if (REDUCED || sec.getBoundingClientRect().top < innerHeight * 0.2) { seq.load(); seq.frame(179); play(); [foot, foot2].forEach(e => at(e, 0)); return; }
   sec.classList.add('jc-ready');
   // masuk: hidung mobil muncul dari kanan → mobil melaju ke posisi akhir sambil image sequence diputar (ban berputar,
   // berhenti di frame terakhir/ban hitam) → setelah sampai, baru konten (PUSHING/MOVEMENT, tulisan tangan, form) muncul
   car.style.transform = 'translate3d(3500px, 0, 0)';
   let started = false;
-  const DRIVE = 3120 * tk;                             // ms
+  const y = () => sec.getBoundingClientRect().top + scrollY;
   async function drive() {
     started = true; seq.load();
-    await L.to(sec.getBoundingClientRect().top + scrollY, 780 * tk, sec);   // pinned: tunggu mobil sampai & konten muncul
+    const id = ++gen, c = CFG.footer, p = plan(), DRIVE = c.mobil * tk * 1000;
+    await L.to(y(), c.geser * tk * 1000, sec);   // pinned: tunggu mobil sampai & konten muncul
     const t0 = performance.now();
-    (function step(now) {
+    await new Promise(res => (function step(now) {
+      if (id !== gen) return res();
       const t = Math.min(1, (now - t0) / DRIVE), e = (1 - Math.cos(Math.PI * t)) / 2;   // sinus: mulai, melaju & berhenti halus
       car.style.transform = `translate3d(${((1 - e) * 3500).toFixed(1)}px, 0, 0)`;
       seq.frame(Math.round(t * 179));
-      if (t > 0.9 && !played) play();                  // konten mulai muncul saat mobil hampir berhenti (menyambung)
-      if (t < 1) requestAnimationFrame(step); else setTimeout(() => { L.release(sec); update(); }, 1600 * tk);   // konten selesai → lepas pin
-    })(t0);
+      if (t >= c.konten && !played) play();            // konten mulai muncul saat mobil hampir berhenti (menyambung)
+      if (t < 1) requestAnimationFrame(step); else res();
+    })(t0));
+    await sleep(p.lock - (c.geser + c.mobil) * tk);    // konten hampir selesai → lepas pin
+    if (id === gen) { L.release(sec); update(); }
   }
   function update() {
     const r = sec.getBoundingClientRect();
     if (!started && r.top < innerHeight * 0.45) drive();
     if (played && foot && foot.getBoundingClientRect().top < innerHeight * 0.92) { at(foot, 0); at(foot2, 0.12); }
   }
+  PLAY.footer = { y, from: 0.5, run: drive, reset() { gen++; started = true; played = false; clearTimeout(ht); car.style.transform = 'translate3d(3500px, 0, 0)'; seq.frame(0);
+    snap(sec, () => { sec.classList.add('jc-ready'); sec.querySelectorAll('.is-in').forEach(e => e.classList.remove('is-in')); }); } };
   onFrame.add(update); update();
 })();
 
@@ -1835,7 +2012,7 @@ const loopSequence = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
    Touch & prefers-reduced-motion tetap scroll bawaan browser. ===== */
 (() => {
   if (REDUCED) return;
-  const EASE = 0.1;                                    // makin kecil makin halus/lambat
+  INFO.umum = () => ({});
   let target = scrollY, cur = scrollY, raf = 0, set = scrollY;   // set: posisi terakhir yang ditulis di sini
   L.shift = d => { target += d; cur += d; set = scrollY; };           // halaman bergeser d px (mis. pin hero dilipat): ikut geser
   const max = () => document.documentElement.scrollHeight - innerHeight;
@@ -1847,7 +2024,7 @@ const loopSequence = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
     if (Math.abs(scrollY - set) > 2) { raf = 0; return; }
     // berbasis waktu (bukan per frame): saat fps turun di section berat, scroll tetap secepat biasa (tidak terasa freeze)
     const dt = Math.min(100, lastT ? now - lastT : 16.7); lastT = now;
-    cur += (target - cur) * (1 - Math.pow(1 - EASE, dt / 16.7));
+    cur += (target - cur) * (1 - Math.pow(1 - CFG.umum.halus, dt / 16.7)   /* makin kecil makin halus/lambat */);
     if (Math.abs(target - cur) < 0.5) cur = target;
     scrollTo(0, cur); set = scrollY;
     raf = cur !== target ? requestAnimationFrame(step) : 0;
@@ -1958,4 +2135,10 @@ const loopSequence = (img, dir, n, { fps = 24, xfade = 0 } = {}) => {
     el.addEventListener('mouseenter', () => replay(el, 'lk-play'));
   });
 })();
+
+/* Control panel animasi (?panel=1): panel.js hanya diunduh saat panel dibuka */
+if (PANEL) {
+  window.__amg = { CFG, CFG0, EASES, PLAY, INFO, L, apply: () => varFns.forEach(f => f()) };
+  const s = document.createElement('script'); s.src = 'panel.js?v=' + (document.currentScript.src.split('v=')[1] || ''); document.body.appendChild(s);
+}
 }
